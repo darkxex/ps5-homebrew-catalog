@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99137",
+  "name": "Garlic Save Companion",
+  "kind": "app",
+  "category": "utilities",
+  "description": "Controller-first PS5 save backup and restore with encrypted and decrypted USB exports, artwork, and account switching.",
+  "license": "GPL-3.0",
+  "author": "earthonion",
+  "version": "01.000.011",
+  "source_repo": "https://github.com/earthonion/garlic-save-companion",
+  "artifact_url": "https://github.com/earthonion/garlic-save-companion/releases/download/01.000.011/PPSA99137.zip",
+  "sha256": "9ec902a4cb819ba737061cb77302a56a9bdb36ab409112af864d844b91a6e795",
+  "icon_url": "https://raw.githubusercontent.com/earthonion/garlic-save-companion/01.000.011/sce_sys/icon0.png"
+}
