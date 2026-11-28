@@ -6,9 +6,9 @@
   "description": "FuckDLPSGame Store is a scraper for DLPSGame.",
   "license": "MIT",
   "author": "AngelXex",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "source_repo": "https://github.com/ProsperoApps/FuckDLPSGame-Store",
-  "artifact_url": "https://github.com/ProsperoApps/FuckDLPSGame-Store/releases/download/v1.0.0/PPSA98520.zip",
-  "sha256": "42bc3fd526fbee21cbadf43343f9a186434160b302092791e7f87be98fde4450",
+  "artifact_url": "https://github.com/ProsperoApps/FuckDLPSGame-Store/releases/download/v1.0.1/PPSA98520.zip",
+  "sha256": "c8b7f3afdc31ae5c5b09d84ce4feccbfd9355d262cab63f1f0e53ea24e4b78b0",
   "icon_url": "https://raw.githubusercontent.com/ProsperoApps/FuckDLPSGame-Store/18aab7ac7643437ad2cd5ba7f6b8c21ef871d9c5/app/sce_sys/icon0.png"
 }
