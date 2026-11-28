@@ -1,0 +1,14 @@
+{
+  "titleid": "LAPY69432",
+  "name": "EliVier Explorer",
+  "kind": "app",
+  "category": "utilities",
+  "description": "A dual-pane file explorer for the controller: copy, move and delete with a safety net, and viewers for text, pictures (also DDS), hex and MP3 with playlists.",
+  "license": "GPL-3.0-or-later",
+  "author": "Marice",
+  "version": "00.003.000",
+  "source_repo": "https://github.com/Marice/ps5-elivier-explorer",
+  "artifact_url": "https://github.com/Marice/ps5-elivier-explorer/releases/download/v00.003.000/LAPY69432.zip",
+  "sha256": "f415991bafc710788b93b1a4bc19becfe9afaa4150a60b932667fb3b57818b47",
+  "icon_url": "https://raw.githubusercontent.com/Marice/ps5-elivier-explorer/v00.003.000/sce_sys/icon0.png"
+}

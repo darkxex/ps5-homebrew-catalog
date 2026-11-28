@@ -3,12 +3,13 @@
   "name": "Parasite Eve 2 PS5",
   "kind": "game",
   "category": "console-ports",
-  "description": "A native PS5 port of Parasite Eve II in development. Bring your own game discs.",
-  "license": null,
+  "description": "Discord: https://discord.gg/Yg88tHYXK. PS5 beta with save-reading fix. Requires your own USA discs and writable USB. Setup instructions and known limitations are in the release notes.",
+  "license": "CC0-1.0",
   "author": "GUMMIBRI",
-  "version": null,
-  "source_repo": null,
-  "artifact_url": null,
-  "sha256": null,
-  "icon_url": null
+  "version": "v0.3.9.1-ps5-beta",
+  "source_repo": "https://github.com/GUMMIBRI/parasite-eve-ii-pc",
+  "artifact_url": "https://github.com/GUMMIBRI/parasite-eve-ii-pc/releases/download/v0.3.9.1-ps5-beta/Parasite-Eve-2-PS5-0.3.9.1-beta.zip",
+  "sha256": "3d4ca32c7df957c635654c4eee4e3ff3caa00e84de51cdd13682c1fdaf2fe491",
+  "icon_url": null,
+  "icon_member": "PPSA77023/sce_sys/icon0.png"
 }
