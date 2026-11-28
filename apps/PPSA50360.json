@@ -6,10 +6,10 @@
   "description": "Xbox 360 emulator for PS5 homebrew, based on PS5X360 1.2.0.",
   "license": "Unlicensed",
   "author": "SuckerPunchj",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "source_repo": "https://github.com/suckerpunchjj/PX360",
-  "artifact_url": "https://github.com/suckerpunchjj/PX360/releases/download/v3.2.0/PX360-v3.2.0-PPSA50360.zip",
-  "sha256": "a0705b583772ccce1afd2c70df1f836be2fdb54cc1c08b9dd51105cc3ab23c21",
+  "artifact_url": "https://github.com/suckerpunchjj/PX360/releases/download/v3.2.1/PX360-v3.2.1-PPSA50360-ProsperoStore.zip",
+  "sha256": "aad8b6d430d911d44f6e53275d1a28e53102052306f0729c9933f6214d563f4d",
   "icon_url": null,
   "icon_member": "PPSA50360/sce_sys/icon0.png"
 }
