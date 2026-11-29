@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99555",
   "name": "TokenStation5",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Private AI server on your PS5: Qwen, Llama, Mistral and Gemma on its GPU behind an OpenAI-compatible API, with API keys, Tailscale, voice in and out, chat on the TV and Hugging Face downloads.",
   "license": "Unlicensed",

@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99770",
   "name": "Photo Splat VR",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Turns your photos into 3D Gaussian splat scenes on the console and lets you view them in PSVR2. Works offline; photos and scenes can also live on SMB or NFS shares.",
   "license": "GPL-3.0",

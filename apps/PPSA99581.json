@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99581",
   "name": "PS5LM Plus",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Runs local language models (GGUF, llama.cpp) on the PS5's GPU, with a dashboard on the TV, model downloads, and a chat and OpenAI-compatible API for your network.",
   "license": "GPL-3.0-or-later",

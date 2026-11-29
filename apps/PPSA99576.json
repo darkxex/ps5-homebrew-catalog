@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99576",
   "name": "PS5SD",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Stable Diffusion, SDXL and FLUX image generation on the PS5 GPU, with a web UI, A1111 and OpenAI compatible APIs and a built-in model downloader.",
   "license": "GPL-3.0",

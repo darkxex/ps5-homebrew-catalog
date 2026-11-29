@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99004",
   "name": "ProsperoAI",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Local LLM chat app for PS5.",
   "license": "GPL-3.0",
