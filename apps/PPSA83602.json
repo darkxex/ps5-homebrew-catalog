@@ -6,9 +6,9 @@
   "description": "Standalone full-duplex voice AI companion running Haru-4B and Qwen3-ASR locally on the PS5 GPU, with a TV HUD, QR setup, smartphone browser calls and built-in model downloads.",
   "license": "MIT",
   "author": "grzegorz2047",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "source_repo": "https://github.com/grzegorz2047/PS5Buddy",
-  "artifact_url": "https://github.com/grzegorz2047/PS5Buddy/releases/download/v1.0.0/PPSA83602.zip",
-  "sha256": "888457884632ab65c12194f881614aeb287721307da558e0045dbc52ce18b37d",
-  "icon_url": "https://raw.githubusercontent.com/grzegorz2047/PS5Buddy/v1.0.0/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/grzegorz2047/PS5Buddy/releases/download/v1.0.1/PPSA83602.zip",
+  "sha256": "713f6dd4fb4dff73813cc5cb3b102e72bc58c906c3476052ab1ab1832fd12a7b",
+  "icon_url": "https://raw.githubusercontent.com/grzegorz2047/PS5Buddy/v1.0.1/sce_sys/icon0.png"
 }
