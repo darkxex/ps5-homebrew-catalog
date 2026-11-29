@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA58201",
+  "name": "Furry5ZX",
+  "kind": "app",
+  "category": "emulators",
+  "description": "A ZX Spectrum for jailbroken PS5, with USB keyboard support",
+  "license": "GPL-3.0",
+  "author": "Superfurry",
+  "version": "0.9.0-beta",
+  "source_repo": "https://github.com/RedHotBallBag/furry5zx-ps5",
+  "artifact_url": "https://github.com/RedHotBallBag/furry5zx-ps5/releases/download/v0.9.0-beta/Furry5ZX-v0.9.0-beta.zip",
+  "sha256": "b4b1e2b472d6941321c74e1e979c6abac01471c62a5abbb1dcd13df7be8e3c91",
+  "icon_url": "https://raw.githubusercontent.com/RedHotBallBag/furry5zx-ps5/1706e7a6d7aed6e7e05b081b62fa6625aa28de55/sce_sys/icon0.png"
+}
