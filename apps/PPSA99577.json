@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99577",
   "name": "PS5MG",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Picture to textured 3D mesh (TRELLIS.2) on the PS5 GPU, with a web page and TV dashboard. Model files not included: one command on your PC fetches and copies them, see the README.",
   "license": "GPL-3.0",

@@ -79,9 +79,9 @@ GITHUB_LOGIN_URL = "https://prosperostore-login.darkxex.workers.dev"
 ZIP_PEEK_URL = "https://prosperostore-zip.darkxex.workers.dev"
 # The categories the submit page offers for each kind (what the listed apps do; the check doesn't enforce it).
 KIND_CATEGORIES = {
-    "app": ("emulators", "streaming", "video", "music", "ai"),
+    "app": ("emulators", "streaming", "video", "music"),
     "game": ("console-ports", "pc-ports", "homebrew-games"),
-    "tool": ("utilities", "tools", "showcases"),
+    "tool": ("utilities", "ai", "tools", "showcases"),
 }
 
 
