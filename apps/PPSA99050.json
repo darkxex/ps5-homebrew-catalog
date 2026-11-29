@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99050",
   "name": "Homebrew UI Lab",
-  "kind": "app",
+  "kind": "tool",
   "category": "showcases",
   "description": "Explore themes and animated widgets for PS5 homebrew apps with your controller, from browsing the Cinema Library shelves to picking a country on the World Atlas.",
   "license": "GPL-3.0-or-later",

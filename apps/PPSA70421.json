@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA70421",
   "name": "Pixel Museum",
-  "kind": "app",
+  "kind": "tool",
   "category": "showcases",
   "description": "An interactive museum of video game history and culture, with illustrated stories, soundtracks, collectible pins, playable experiences and creative workshops.",
   "license": "GPL-3.0",
