@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98371",
+  "name": "Engstrom",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "An open reimplementation of Juiced (2005); needs your own copy of the game.",
+  "license": "GPL-3.0",
+  "author": "Fatih Doğan",
+  "version": null,
+  "source_repo": null,
+  "artifact_url": null,
+  "sha256": null,
+  "icon_url": null
+}
