@@ -6,9 +6,9 @@
   "description": "A Battle Network roguelike: a new net every run, with viruses, Navis and chips from BN4, BN5 and BN6, and the Net Square online. It plays the original games from your own ROMs.",
   "license": "MIT",
   "author": "Saschb2b",
-  "version": "0.24.1",
+  "version": "0.24.2",
   "source_repo": "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless",
-  "artifact_url": "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/releases/download/v0.24.1/cyberworld-endless-ps5.zip",
-  "sha256": "bfab4c6ddecf8acca5e8a4cb3a8474301f19d7ba2c325dd2f7ff1a54e6ee8f46",
-  "icon_url": "https://raw.githubusercontent.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/v0.24.1/ps5/icon0.png"
+  "artifact_url": "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/releases/download/v0.24.2/cyberworld-endless-ps5.zip",
+  "sha256": "22e1a9421aeb6808d3b2e63d7399713f981f389f8b19a73b8ae544a291604b29",
+  "icon_url": "https://raw.githubusercontent.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/v0.24.2/ps5/icon0.png"
 }
