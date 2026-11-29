@@ -6,9 +6,9 @@
   "description": "An unofficial Steam Remote Play client for PS5.",
   "license": "GPL-3.0",
   "author": "jmelovich",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source_repo": "https://github.com/jmelovich/Steam-Link-PS5",
-  "artifact_url": "https://github.com/jmelovich/Steam-Link-PS5/releases/download/v1.1.0/PPSA99350.zip",
-  "sha256": "df43bb26798bad8a6f14fb66c5b91723ecb05f5ab5029f6d8f858c8828888bb2",
-  "icon_url": "https://raw.githubusercontent.com/jmelovich/Steam-Link-PS5/v1.1.0/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/jmelovich/Steam-Link-PS5/releases/download/v1.2.0/PPSA99350.zip",
+  "sha256": "2d728ab455ddba3b66b713cc0f0ec5db6f2742596fda1cfaa397c4d1d0e382ec",
+  "icon_url": "https://raw.githubusercontent.com/jmelovich/Steam-Link-PS5/v1.2.0/sce_sys/icon0.png"
 }
