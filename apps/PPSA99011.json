@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99011",
   "name": "PS5 FSR4 Showcase",
-  "kind": "app",
+  "kind": "tool",
   "category": "showcases",
   "description": "Explore a city at dusk and compare FSR4 upscaling with native and bilinear rendering in split-screen views at 1080p, 1440p and 4K.",
   "license": "GPL-3.0-or-later",

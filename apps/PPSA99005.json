@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99005",
   "name": "PS5 OpenGL Showcase",
-  "kind": "app",
+  "kind": "tool",
   "category": "showcases",
   "description": "Watch particles trace a glowing knot above a field of gems in this OpenGL 4.6 demo, with live frame-rate and resolution readouts.",
   "license": "GPL-3.0-or-later",
