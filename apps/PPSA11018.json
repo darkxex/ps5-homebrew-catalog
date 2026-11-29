@@ -6,9 +6,9 @@
   "description": "Launcher for your own PC games via Wine, DXVK and VKD3D-Proton: console or USB installs, Steam emulator, covers, DualSense, up to four players, web page, crash reports and updates.",
   "license": "LGPL-2.1",
   "author": "bornaradusin",
-  "version": "2.5.5",
+  "version": "2.5.8",
   "source_repo": "https://github.com/bornaradusin/PC5",
-  "artifact_url": "https://github.com/bornaradusin/PC5/releases/download/v2.5.5/PPSA11018.zip",
-  "sha256": "4004ce27d7969a22b3cb5bf23d279db448b4c44a52d87f2aa0424fbaf9df1179",
-  "icon_url": "https://raw.githubusercontent.com/bornaradusin/PC5/v2.5.5/art/icon0.png"
+  "artifact_url": "https://github.com/bornaradusin/PC5/releases/download/v2.5.8/PPSA11018.zip",
+  "sha256": "3aacfa48317de4439179b8660383cd5b91781803465fb1d83ed20549105338ed",
+  "icon_url": "https://raw.githubusercontent.com/bornaradusin/PC5/v2.5.8/art/icon0.png"
 }
