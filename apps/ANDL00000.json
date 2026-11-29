@@ -1,7 +1,7 @@
 {
   "titleid": "ANDL00000",
   "name": "Droid Station 5",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Use your Android phone's apps on the PS5 with the DualSense, over USB or Wi-Fi: apps on the TV, screen mirroring, files both ways, and the phone's notifications and sound on the TV.",
   "license": "Unlicensed",

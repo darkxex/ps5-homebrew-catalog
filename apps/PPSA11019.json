@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA11019",
   "name": "Home5",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Home Assistant on the PS5: your own rooms of lights, blinds, thermostats, scenes and sensors, with the DualSense. L2/R2 dim lights and the light bar follows them.",
   "license": "GPL-3.0-or-later",

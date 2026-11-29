@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99850",
   "name": "Vitrine",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Needs Elf Arsenal running. A native PS5 shelf of 3D game cases, one tab per platform, with real box art and your emulator libraries. Based on Boxshelf. EN/PT/ES.",
   "license": "GPL-3.0",

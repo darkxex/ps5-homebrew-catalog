@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99841",
   "name": "Estante",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Native PS5 library organizer: 3D shelf and catalogue, collections, favourites and emulator libraries with covers. EN/PT/ES.",
   "license": "GPL-3.0",

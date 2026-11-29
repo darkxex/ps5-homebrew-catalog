@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99062",
   "name": "ORION Media Center",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "A launcher that shows your PS5 and PS4 games, homebrew, media apps and emulated games in one library, with box art, tabs, themes and autoboot.",
   "license": "GPL-3.0",

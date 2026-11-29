@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99541",
   "name": "isShelf",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "A native PS5 library front end with 52 system categories, saved layouts and clearly labelled emulator launch routes.",
   "license": "GPL-3.0",

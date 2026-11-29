@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA93475",
   "name": "Prospero Disk",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Shows what is using your PS5's storage as an interactive sunburst and a sorted list, with game names and icons, and never changes anything.",
   "license": "GPL-3.0",

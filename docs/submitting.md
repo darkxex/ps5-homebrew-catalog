@@ -127,7 +127,7 @@ you in with GitHub, which raises it, and asks for no permissions.
 {
   "titleid": "PPSA01234",
   "name": "Example App",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "One short sentence about the app.",
   "license": "GPL-3.0",

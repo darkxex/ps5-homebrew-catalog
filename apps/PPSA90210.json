@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA90210",
   "name": "Prospero Themes",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Theme manager for the PS5 home screen: download community themes, preview and apply .p5theme packs, import them from USB and restore the originals.",
   "license": "GPL-3.0",

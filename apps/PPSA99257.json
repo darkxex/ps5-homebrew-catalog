@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99257",
   "name": "PS5 Browser",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "A PS5 web browser with tabbed browsing, a download manager, archive extraction, supported exFAT conversion, TorBox integration, media playback, CAPTCHA tools and in-app updates.",
   "license": "Unlicensed",

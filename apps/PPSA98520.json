@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA98520",
   "name": "FuckDLPSGame Store",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "FuckDLPSGame Store is a scraper for DLPSGame.",
   "license": "MIT",

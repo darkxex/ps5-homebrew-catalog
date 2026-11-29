@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA76700",
   "name": "RipperPS",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Rip your game, movie and music discs right on your PS5. Still experimental and getting better over time, and you can help by running the drive test in Settings with different kinds of discs.",
   "license": "GPL-3.0",
