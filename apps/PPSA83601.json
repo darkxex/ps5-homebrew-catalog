@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA83601",
+  "name": "TrinityXSX",
+  "kind": "app",
+  "category": "emulators",
+  "description": "Standalone Xbox Series X|S (GDK) & DRM-free PC/GOG game library and runtime for PS5 with on-console GOG installer, Wine Mono, Touchpad HUD & Mouse+KB toggle, LAN PC input, Web Companion & FrameGen.",
+  "license": "GPL-2.0",
+  "author": "grzegorz2047",
+  "version": "v0.2.21",
+  "source_repo": "https://github.com/grzegorz2047/TrinityXSX",
+  "artifact_url": "https://github.com/grzegorz2047/TrinityXSX/releases/download/v0.2.21/PPSA83601.zip",
+  "sha256": "96ae9e74120799022e20abfc3e294a9267ed64b9e524a8c59259f0bfc156e359",
+  "icon_url": "https://raw.githubusercontent.com/grzegorz2047/TrinityXSX/v0.2.21/sce_sys/icon0.png"
+}

@@ -3,12 +3,12 @@
   "name": "Cyberworld Endless",
   "kind": "game",
   "category": "homebrew-games",
-  "description": "A roguelike built on the real Mega Man Battle Network 6, from your own ROM: every run jacks MegaMan into a newly generated net of battles, loot and guardian Navis.",
+  "description": "A Battle Network roguelike: a new net every run, with viruses, Navis and chips from BN4, BN5 and BN6, and the Net Square online. It plays the original games from your own ROMs.",
   "license": "MIT",
   "author": "Saschb2b",
-  "version": "0.19.0",
+  "version": "0.24.2",
   "source_repo": "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless",
-  "artifact_url": "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/releases/download/v0.19.0/cyberworld-endless-ps5.zip",
-  "sha256": "2e9105ad7d9c9dab8ab53c79127b6f58957fbc166aef744b1f1ce29d7ec474e7",
-  "icon_url": "https://raw.githubusercontent.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/v0.19.0/ps5/icon0.png"
+  "artifact_url": "https://github.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/releases/download/v0.24.2/cyberworld-endless-ps5.zip",
+  "sha256": "22e1a9421aeb6808d3b2e63d7399713f981f389f8b19a73b8ae544a291604b29",
+  "icon_url": "https://raw.githubusercontent.com/saschb2b/Mega-Man-Battle-Network-Cyberworld-Endless/v0.24.2/ps5/icon0.png"
 }

@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99180",
   "name": "PKG Folderizer",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Converts PS5 and PS4 debug .pkg files on the console into ShadowMount folders or .ffpkg / .ffpfs / .ffpfsc / .exfat images.",
   "license": "GPL-3.0-or-later",

@@ -1,14 +1,14 @@
 {
   "titleid": "PPSA67670",
   "name": "PayLoader",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "A controller front-end for Payload Manager (pldmgr), which it brings: start, install and update payloads, edit your boot chain with a USB safety net, and install the Signal suite.",
   "license": "GPL-3.0-or-later",
   "author": "Marice",
-  "version": "00.001.001",
+  "version": "00.001.004",
   "source_repo": "https://github.com/Marice/ps5-payloader",
-  "artifact_url": "https://github.com/Marice/ps5-payloader/releases/download/v00.001.001/PPSA67670.zip",
-  "sha256": "18cff33e98b967f711c69a6d9f3f49a616d150651770cf5b6f2c9ac540325e3e",
-  "icon_url": "https://raw.githubusercontent.com/Marice/ps5-payloader/v00.001.001/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Marice/ps5-payloader/releases/download/v00.001.004/PPSA67670.zip",
+  "sha256": "eaf901598b0a2334f27b0d556dc789b881f2927ed4798d8dbeb9daa1be317126",
+  "icon_url": "https://raw.githubusercontent.com/Marice/ps5-payloader/v00.001.004/sce_sys/icon0.png"
 }

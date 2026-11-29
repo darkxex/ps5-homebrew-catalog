@@ -1,14 +1,14 @@
 {
   "titleid": "PPSA99000",
   "name": "ProsperoStore",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Native app store for PS5 homebrew: browse this catalog, install apps and keep them up to date.",
   "license": "GPL-3.0",
   "author": "AngelXex",
-  "version": "1.000.116",
+  "version": "1.000.121",
   "source_repo": "https://github.com/darkxex/ProsperoStore",
-  "artifact_url": "https://github.com/darkxex/ProsperoStore/releases/download/v1.000.116/PPSA99000.zip",
-  "sha256": "c2b5d18b9eba3daf1395729dd2b410ea6a6161542b49ce415d4b4c84b986cbb4",
-  "icon_url": "https://raw.githubusercontent.com/darkxex/ProsperoStore/v1.000.116/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/darkxex/ProsperoStore/releases/download/v1.000.121/PPSA99000.zip",
+  "sha256": "9de6b7a6780e0e97afc4a462a1cd3014e1f799a7d7e17bd07081eb574ead9f3a",
+  "icon_url": "https://raw.githubusercontent.com/darkxex/ProsperoStore/v1.000.121/sce_sys/icon0.png"
 }

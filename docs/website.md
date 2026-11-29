@@ -14,7 +14,8 @@ dist/
 ├── index.html                  the catalog: Discover, and a section each for apps, games, tools and coming soon
 ├── tv/                         TV mode: the catalog as a 10-foot interface
 ├── app/<ID>/                   one page per app (<ID> is the title ID, or <TITLEID>-<owner> when shared): download, install steps, sha256
-├── dev/<owner>/                one page per developer: their apps, downloads, likes, comments and an Edit listing button
+├── dev/<owner>/                one page per developer: their apps, downloads, likes, comments, an Edit listing button and the badge window
+├── press/                      the "Get it on ProsperoStore" badges (PNG, dark and light) at fixed addresses
 ├── submit/                     the submit page: from a GitHub repository to a listing file and a pull request
 ├── api/v1/                     the store API: per-app files, index, versions, PNG icons, signed manifest
 ├── catalog/v1.json             the older single-file feed
@@ -25,7 +26,7 @@ dist/
   that shows one app big (the five newest in turn, eight seconds each, or the
   tile under the pointer) over shelves: New in the catalog (apps listed in the
   last thirty days), Recently updated (apps with a release published after
-  they were listed, by the release's date), Most liked, one shelf per
+  they were listed, by the release's date, new apps included), Most liked, one shelf per
   category (the apps listed last first), Coming soon. Editing a listing, such as a new category or a
   corrected description, doesn't make an app "updated". The tabs in the top bar switch to a section, which is a grid of
   the same tiles. The section, the search and the order live in the URL
@@ -45,6 +46,10 @@ dist/
   hue in the stylesheet as that app's accent. This is the picture ProsperoStore
   makes on the console, by the same rules. A grey icon gets the theme's violet.
   It needs Pillow; without it every app gets the theme's own picture.
+- **An app's own picture on the stage.** When the app ships a `pic0.dds` (or, failing that, a `pic1.dds`)
+  in the same folder as its icon (`.../sce_sys/`, in the repository or in the release ZIP), the build converts
+  it to a WebP (quality 94) of at most 1920 x 1080 and the stage shows it behind the app instead of the soft
+  field made from the icon. It is looked for on every build, so it follows the release the record names. It needs Pillow.
 - **Languages.** A flag at the top right (a button in TV mode's rail) changes the
   page between English, Spanish, French, Portuguese, Japanese, German, Dutch, Turkish and
   Simplified Chinese. Only the
@@ -119,19 +124,35 @@ dist/
   Each lists the owner's apps with version, update date, downloads, likes and comments (the last two read like
   the app page's) and an **Edit listing** button that opens `apps/<ID>.json` in GitHub's editor. An app's
   developer name links to its page. Reservations have no owner, so no page.
+  Each app's **Badge** button opens a window that makes the "Get it on ProsperoStore" badge for that app (its
+  selector can switch to another of the owner's apps): pick a dark or light badge, and copy the snippet for a
+  README (Markdown), a web page (HTML) or a forum (BBCode). Each snippet links to the app's page. The badges are
+  PNG files only: `site/shared/press/badge-{dark,light}.png` (916 x 224, shown at a height of 56 px by the README
+  and HTML snippets, so they stay sharp on dense screens and when enlarged) and `badge-{dark,light}-forum.png`
+  (458 x 112, for BBCode, since a forum shows an image at its own size). They are published unchanged under
+  `/press/`: fixed addresses, because developers paste them into pages the store does not control. The PNGs are
+  renderings of the drawings in `site/shared/press-source/` (not published), whose words are outlines of the
+  theme's faces (Inter for "GET IT ON", Montserrat for the name, both under the SIL Open Font License).
 - **The submit page** (`/submit/`) turns a GitHub repository into a listing file and a pull request, in the
   visitor's browser. It asks GitHub's API for the repository, its recent releases and the files of the release's tag, and
   fetches `sce_sys/param.json` and the icon from raw.githubusercontent.com: the facts `python3 -m catalog draft` finds.
   The developer chooses the release (the newest that has a file to list; if it lacks `param.json`, the next ones are
   tried) and the file of that release, and fills in what needs judgement: type, category (only the ones that suit the
   type), description (the repository's, or the README's first paragraph, as a start), name and license. The icon is
-  always a link: the repository's `sce_sys/icon0.png` at the tag when it exists, or one pasted (any PNG, JPEG or WebP
+  always a link: the `icon0.png` beside the chosen `param.json` (default branch's latest commit first, then the tag) when it exists, or one pasted (any PNG, JPEG or WebP
   will do); the field is marked and the button stays off until there is a valid one. A repository that is already
   listed is stopped, with a link to its developer page.
-  - *No `param.json` in the repository:* the page asks for the release's `.zip` from the developer's disk, reads it there
-    (its directory and `sce_sys/param.json`, inflated with the browser's `DecompressionStream`), and checks that its
-    SHA-256 equals the digest GitHub reports for one of the release's files. Nothing is uploaded. The browser can't read
-    the ZIP from GitHub itself, because the download's redirect sends no CORS headers.
+  - *No `param.json` in the repository:* the page reads it, and the `icon0.png` beside it, from the release's `.zip`
+    without downloading the archive: a few ranged reads (its end, the index, the two files, inflated with the browser's
+    `DecompressionStream`) through a small Cloudflare Worker ([`worker/zip-peek/`](../worker/zip-peek/README.md)), because
+    GitHub's download servers send no CORS headers. The file's SHA-256 can't be compared that way, so the page warns, and
+    the catalog's checks read the release file again. An icon found in the ZIP is listed as `icon_member` (`icon_url` null).
+    The Worker's address is `ZIP_PEEK_URL` in `catalog/site.py` (and in the content security policy). Without the Worker,
+    or when it fails, the page asks for the `.zip` from the developer's disk, reads it there, and checks that its SHA-256
+    equals the digest GitHub reports for one of the release's files. Nothing is uploaded.
+  - *A RecompStore link* (`recompstore.com/game/PPSA12345`, which blocks CORS too): the same Worker reads that page and
+    gives back only the GitHub repository it names (its schema.org `sameAs`); the check goes on from that repository.
+    Without the Worker the page asks for the repository instead.
   - *Limits:* requests go without sign-in, which GitHub caps at 60 an hour per address; answers are kept for ten
     minutes in the tab, and a check costs about three. The only address the content security policy allows besides
     raw.githubusercontent.com is `https://api.github.com`. Nothing is sent to the site.

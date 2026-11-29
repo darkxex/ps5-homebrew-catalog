@@ -89,6 +89,12 @@
     return match ? [match[1], match[2]] : null;
   }
 
+  /* The title ID of a RecompStore address (recompstore.com/game/PPSA12345), or "". */
+  function recompId(value) {
+    var match = String(value || "").trim().match(/^(?:https?:\/\/)?(?:www\.)?recompstore\.com\/game\/(PPSA\d{5})(?:[\/?#].*)?$/i);
+    return match ? match[1].toUpperCase() : "";
+  }
+
   function tagVersion(tag) { return /^[vV][0-9]/.test(tag) ? tag.slice(1) : tag; }
 
   /* Width and height of a PNG, or null when the bytes are not one. */
@@ -171,12 +177,15 @@
     });
   }
 
-  /* param.json files of native titles, the repository root's first. */
+  /* param.json files of native titles: those with an icon0.png beside them first (the app's own sce_sys, not a
+     sample's or a stale copy), then the nearest the repository root. */
   function paramFiles(tree) {
-    return (tree.tree || []).filter(function (item) {
-      return item.type === "blob" && /(^|\/)sce_sys\/param\.json$/.test(item.path);
-    }).map(function (item) { return item.path; }).sort(function (a, b) {
-      return (a.split("/").length - b.split("/").length) || (a < b ? -1 : a > b ? 1 : 0);
+    var blobs = (tree.tree || []).filter(function (item) { return item.type === "blob"; }).map(function (item) { return item.path; });
+    var icons = {};
+    blobs.forEach(function (path) { icons[path] = true; });
+    return blobs.filter(function (path) { return /(^|\/)sce_sys\/param\.json$/.test(path); }).sort(function (a, b) {
+      var withIcon = function (path) { return icons[path.replace(/param\.json$/, "icon0.png")] ? 0 : 1; };
+      return (withIcon(a) - withIcon(b)) || (a.split("/").length - b.split("/").length) || (a < b ? -1 : a > b ? 1 : 0);
     });
   }
 
@@ -200,6 +209,12 @@
     var count = view.getUint16(end + 10, true);
     var at = view.getUint32(end + 16, true);
     if (count === 0xffff || at === 0xffffffff) return null;             // ZIP64: not read here
+    return centralEntries(buffer, at, count);
+  }
+
+  /* The `count` entries of a ZIP's central directory, which starts at `at` in `buffer`; null when it is not one. */
+  function centralEntries(buffer, at, count) {
+    var view = new DataView(buffer);
     var decoder = new TextDecoder();
     var entries = [];
     for (var n = 0; n < count; n++) {
@@ -228,6 +243,60 @@
     return new Response(stream).arrayBuffer().catch(function () { return null; });
   }
 
+  /* ---- Reading a release ZIP through the ZIP reader Worker (worker/zip-peek): the index and two small files ---- */
+
+  var MAX_DIRECTORY = 3 * 1024 * 1024 - 1;
+
+  /* One byte range of the release file, with the file's whole size when the answer says it. */
+  function peekRange(base, file, range) {
+    var url = base + "/zip?repo=" + encodeURIComponent(file.repo) + "&tag=" + encodeURIComponent(file.tag) + "&file=" + encodeURIComponent(file.name);
+    return window.fetch(url, { headers: { Range: range } }).then(function (answer) {
+      if (answer.status !== 206) throw new Error("range");
+      var total = /\/(\d+)$/.exec(answer.headers.get("Content-Range") || "");
+      return answer.arrayBuffer().then(function (data) { return { data: data, total: total ? Number(total[1]) : 0 }; });
+    });
+  }
+
+  /* The files of the release ZIP and a way to read one of them, or a rejection when the Worker can't give them. */
+  function peekZip(base, file) {
+    // The size first (one byte; GitHub's storage can't give "the last N bytes"), then the end of the file, where the index is.
+    return peekRange(base, file, "bytes=0-0").then(function (first) {
+      if (!first.total) throw new Error("zip");
+      var from = Math.max(0, first.total - 65557);
+      return peekRange(base, file, "bytes=" + from + "-" + (first.total - 1));
+    }).then(function (tail) {
+      var buffer = tail.data;
+      var view = new DataView(buffer);
+      var end = -1;
+      for (var i = buffer.byteLength - 22; i >= 0; i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { end = i; break; }
+      }
+      if (end < 0 || !tail.total) throw new Error("zip");
+      var count = view.getUint16(end + 10, true);
+      var size = view.getUint32(end + 12, true);
+      var at = view.getUint32(end + 16, true);
+      if (count === 0xffff || at === 0xffffffff || size === 0xffffffff || size > MAX_DIRECTORY) throw new Error("zip");
+      var start = tail.total - buffer.byteLength;                      // where the tail begins in the file
+      var directory = at >= start ? Promise.resolve(buffer.slice(at - start, at - start + size))
+        : peekRange(base, file, "bytes=" + at + "-" + (at + size - 1)).then(function (part) { return part.data; });
+      return directory.then(function (data) {
+        var entries = centralEntries(data, 0, count);
+        if (!entries) throw new Error("zip");
+        return {
+          entries: entries,
+          /* One file of the ZIP, as an ArrayBuffer, or null when it can't be read. */
+          read: function (entry, limit) {
+            if (entry.encrypted || entry.size > limit || entry.packed > limit + 1024) return Promise.resolve(null);
+            var last = Math.min(tail.total, entry.local + 30 + 1024 + entry.packed) - 1;
+            return peekRange(base, file, "bytes=" + entry.local + "-" + last).then(function (part) {
+              return zipFile(part.data, { encrypted: false, method: entry.method, packed: entry.packed, size: entry.size, local: 0 }, limit);
+            }).then(function (out) { return out && out.byteLength === entry.size ? out : null; });
+          }
+        };
+      });
+    });
+  }
+
   /* The entry whose path ends with `suffix`, the one nearest the top first. */
   function zipEntry(entries, suffix) {
     var found = entries.filter(function (entry) {
@@ -249,6 +318,7 @@
       state.owner = repo.full_name.split("/")[0];
       state.name = repo.full_name.split("/")[1];
       state.sourceRepo = "https://github.com/" + repo.full_name;
+      state.branch = repo.default_branch || "";
       // The repository's own description is a starting point; the developer edits it.
       state.description = typeof repo.description === "string" ? repo.description.replace(/\s+/g, " ").trim().slice(0, 200) : "";
       var spdx = repo.license && repo.license.spdx_id;
@@ -283,17 +353,29 @@
     state.tag = release.tag_name;
     state.assets = (release.assets || []).filter(function (a) { return ARTIFACTS.test(a.name); });
     state.zipAsset = null;
-    var at = RAW + "/" + state.fullName + "/" + encodeURIComponent(state.tag) + "/";
-    // The usual place first (no API request); the repository's tree only when it isn't there.
-    return raw(at + "sce_sys/param.json").then(function (text) {
-      if (text) { state.paramPath = "sce_sys/param.json"; return text; }
-      return get("/repos/" + state.fullName + "/git/trees/" + encodeURIComponent(state.tag) + "?recursive=1").then(function (tree) {
+    state.ref = state.tag;
+    // The default branch first (its latest commit, pinned by SHA), then the release's tag; the tree is always read, since the
+    // app's own sce_sys/ (with its icon) may sit in a folder such as kit/ while the root holds a stale copy.
+    var look = function (ref) {
+      return get("/repos/" + state.fullName + "/git/trees/" + encodeURIComponent(ref) + "?recursive=1").then(function (tree) {
         var params = paramFiles(tree || {});
-        if (!params.length) throw new NeedZip();
-        if (params.length > 1) state.warnings.push(problem("submit.warn.params", { path: params[0] }));
-        state.paramPath = params[0];
-        return raw(at + segments(params[0]));
+        if (!params.length) return null;
+        return { ref: ref, params: params };
       });
+    };
+    var onBranch = state.branch
+      ? get("/repos/" + state.fullName + "/commits/" + encodeURIComponent(state.branch)).then(function (commit) {
+          return commit && commit.sha ? look(commit.sha) : null;
+        })
+      : Promise.resolve(null);
+    return onBranch.then(function (found) {
+      return found || look(state.tag);
+    }).then(function (found) {
+      if (!found) throw new NeedZip();
+      if (found.params.length > 1) state.warnings.push(problem("submit.warn.params", { path: found.params[0] }));
+      state.ref = found.ref;
+      state.paramPath = found.params[0];
+      return raw(RAW + "/" + state.fullName + "/" + encodeURIComponent(found.ref) + "/" + segments(found.params[0]));
     }).then(function (text) {
       return completeRelease(state, text, null);
     });
@@ -315,15 +397,20 @@
     state.title = ((localized[language] || {}).titleName || "").trim();
     state.iconUrl = "";
     state.iconData = "";
+    state.iconMember = "";
     // The icon is a link, and the listing needs one; the repository's icon0.png is only where to start looking.
     // When param.json came from the ZIP its folder in the repository is unknown: the usual sce_sys/ at the root is tried.
     var base = zip ? zip.param.slice(Math.max(0, zip.param.indexOf("sce_sys/"))) : state.paramPath;
     var iconPath = base.replace(/param\.json$/, "icon0.png");
-    state.iconUrl = RAW + "/" + state.fullName + "/" + encodeURIComponent(state.tag) + "/" + segments(iconPath);
-    var icon = raw(state.iconUrl, true);
+    state.iconMember = "";
+    state.iconUrl = RAW + "/" + state.fullName + "/" + encodeURIComponent(state.ref || state.tag) + "/" + segments(iconPath);
+    // The icon inside the release's ZIP (same folder as its param.json) is listed as icon_member, with icon_url null.
+    var fromZip = zip && zip.icon && zip.icon.byteLength <= MAX_ICON && imageType(zip.icon) ? zip.icon : null;
+    var icon = fromZip ? Promise.resolve(fromZip) : raw(state.iconUrl, true);
     return icon.then(function (icon) {
       var type = icon && icon.byteLength <= MAX_ICON ? imageType(icon) : "";
       var size = type === "png" ? pngSize(icon) : null;
+      if (fromZip) { state.iconMember = zip.iconName; state.iconUrl = ""; }
       if (!type) {
         state.iconUrl = "";
         state.warnings.push(problem("submit.warn.noicon"));
@@ -332,7 +419,7 @@
         if (size && (size[0] !== size[1] || size[0] < 256)) state.warnings.push(problem("submit.warn.icon", { w: size[0], h: size[1] }));
       }
       if (state.description) return null;
-      return raw(RAW + "/" + state.fullName + "/" + encodeURIComponent(state.tag) + "/README.md").then(function (readme) {
+      return raw(RAW + "/" + state.fullName + "/" + encodeURIComponent(state.ref || state.tag) + "/README.md").then(function (readme) {
         state.description = firstParagraph(readme);
       });
     }).then(function () {
@@ -410,6 +497,8 @@
     var copy = $("[data-submit-copy]", box);
     // "Sign in with GitHub", when the site was built with the address of its Worker (worker/github-login).
     var loginUrl = box.getAttribute("data-login") || "";
+    // The ZIP reader Worker (worker/zip-peek), when the site was built with its address; without it the ZIP is asked for.
+    var zipUrl = (box.getAttribute("data-zip") || "").replace(/\/+$/, "");
     var loginBox = $("[data-submit-login]", box);
     var loginButton = $("[data-submit-login-button]", box);
     var loginWho = $("[data-submit-login-who]", box);
@@ -512,8 +601,9 @@
         description: description.value.trim(), license: license.value.trim(), author: author.value.trim(),
         version: tagVersion(state.tag), source_repo: state.sourceRepo,
         artifact_url: state.sourceRepo + "/releases/download/" + encodeURIComponent(state.tag) + "/" + (file ? file.name : ""),
-        sha256: digest, icon_url: iconUrl.value.trim()
+        sha256: digest, icon_url: state.iconMember ? null : iconUrl.value.trim()
       };
+      if (state.iconMember) data.icon_member = state.iconMember;
       return data;
     }
 
@@ -603,7 +693,8 @@
       found.iconProblem = null;
       zipBox.hidden = true;
       iconUrl.value = found.iconUrl;
-      iconNote.textContent = "";
+      iconUrl.disabled = !!found.iconMember;
+      iconNote.textContent = found.iconMember ? t("submit.icon.member", { path: found.iconMember }) : "";
       iconNote.classList.remove("is-warn");
       showIcon(found.iconData);
       facts.textContent = "";
@@ -634,7 +725,7 @@
       warnings.hidden = !found.warnings.length;
       releaseSelect.parentNode.hidden = repoState.releases.length < 2;
       detail.hidden = false;
-      if (!found.iconUrl) checkIcon();      // no icon to start from: the link field is marked until there is one
+      if (!found.iconUrl && !found.iconMember) checkIcon();      // no icon to start from: the link field is marked until there is one
       else refresh();
     }
 
@@ -679,12 +770,35 @@
     function offerZip(index) {
       var release = repoState.releases[index];
       repoState.tag = release.tag_name;
+      repoState.ref = repoState.tag;
       repoState.assets = (release.assets || []).filter(function (a) { return ARTIFACTS.test(a.name); });
       repoState.warnings = repoState.repoWarnings.slice();
       if (!repoState.assets.some(function (a) { return /\.zip$/i.test(a.name); })) {      // only a ZIP can be read
         stopRelease([problem("submit.err.param", { tag: repoState.tag, repo: repoState.fullName })]);
         return;
       }
+      zipPending = index;
+      if (!zipUrl) { askZip(index); return; }
+      // The ZIP reader Worker may give param.json and the icon without the developer choosing the file.
+      var mine = ++ticket;
+      state = null;
+      detail.hidden = true;
+      blockers.hidden = true;
+      zipBox.hidden = true;
+      window.setTimeout(function () { if (mine === ticket) status.textContent = t("submit.checking"); }, 0);
+      peekRelease().then(function (done) {
+        if (mine !== ticket) return;
+        status.textContent = "";
+        show(done, false);
+      }, function (error) {
+        if (mine !== ticket) return;
+        status.textContent = "";
+        if (error instanceof Stop) stopRelease(error.list); else askZip(index);
+      });
+    }
+
+    /* The release's ZIP is asked for: the developer chooses it from their computer. */
+    function askZip(index) {
       state = null;
       zipPending = index;
       detail.hidden = true;
@@ -696,6 +810,33 @@
       releaseSelect.parentNode.hidden = repoState.releases.length < 2;
       zipBox.hidden = false;
       step.hidden = false;
+    }
+
+    /* The release's param.json and icon, read through the Worker from the first of its ZIPs (three at most) that has them. */
+    function peekRelease() {
+      var zips = repoState.assets.filter(function (a) { return /\.zip$/i.test(a.name); }).slice(0, 3);
+      var attempt = function (at) {
+        if (at >= zips.length) return Promise.reject(new Error("none"));
+        var one = zips[at];
+        return peekZip(zipUrl, { repo: repoState.fullName, tag: repoState.tag, name: one.name }).then(function (zip) {
+          var paramEntry = zipEntry(zip.entries, "sce_sys/param.json");
+          if (!paramEntry) throw new Error("param");
+          var iconEntry = zipEntry(zip.entries, "sce_sys/icon0.png");
+          var iconRead = iconEntry && iconEntry.name.slice(0, -9) === paramEntry.name.slice(0, -10) ? zip.read(iconEntry, MAX_ICON) : Promise.resolve(null);
+          return Promise.all([zip.read(paramEntry, MAX_PARAM), iconRead]).then(function (both) {
+            if (!both[0]) throw new Error("param");
+            return { asset: one, name: paramEntry.name, data: both[0], icon: both[1], iconName: iconEntry ? iconEntry.name : "" };
+          });
+        }).then(null, function () { return attempt(at + 1); });
+      };
+      return attempt(0).then(function (found) {
+        repoState.warnings = repoState.repoWarnings.slice();
+        repoState.warnings.push(problem("submit.warn.inzip", { file: found.asset.name }));
+        repoState.warnings.push(problem("submit.warn.peek"));
+        repoState.paramPath = found.name;
+        repoState.zipAsset = repoState.assets.indexOf(found.asset);
+        return completeRelease(repoState, new TextDecoder().decode(found.data), { param: found.name, icon: found.icon, iconName: found.iconName });
+      });
     }
 
     /* Reads a release. When the newest fails for a reason of its own (`auto`), the next ones are tried, a few at most,
@@ -750,14 +891,19 @@
         if (!entries) throw new Stop([problem("submit.zip.fail")]);
         var paramEntry = zipEntry(entries, "sce_sys/param.json");
         if (!paramEntry) throw new Stop([problem("submit.zip.nofile")]);
-        return zipFile(buffer, paramEntry, MAX_PARAM).then(function (data) { return { data: data, name: paramEntry.name }; });
+        var iconEntry = zipEntry(entries, "sce_sys/icon0.png");
+        var iconRead = iconEntry && iconEntry.name.slice(0, iconEntry.name.length - 9) === paramEntry.name.slice(0, paramEntry.name.length - 10)
+          ? zipFile(buffer, iconEntry, MAX_ICON) : Promise.resolve(null);
+        return Promise.all([zipFile(buffer, paramEntry, MAX_PARAM), iconRead]).then(function (both) {
+          return { data: both[0], icon: both[1], iconName: iconEntry ? iconEntry.name : "", name: paramEntry.name };
+        });
       }).then(function (param) {
         if (!param.data) throw new Stop([problem("submit.zip.fail")]);
         repoState.warnings = repoState.repoWarnings.slice();
         repoState.warnings.push(problem("submit.warn.inzip", { file: repoState.assets[found].name }));
         repoState.paramPath = param.name;
         repoState.zipAsset = found;
-        return completeRelease(repoState, new TextDecoder().decode(param.data), { param: param.name });
+        return completeRelease(repoState, new TextDecoder().decode(param.data), { param: param.name, icon: param.icon, iconName: param.iconName });
       }).then(function (done) {
         if (mine !== ticket) return;
         zipStatus.textContent = "";
@@ -774,7 +920,34 @@
       });
     }
 
+    /* A RecompStore link: the Worker says which GitHub repository the app's page there names, and the check goes on from it. */
+    function resolveRecomp(id) {
+      var mine = ++ticket;
+      if (!zipUrl) { stop([problem("submit.err.recomp")]); return; }
+      button.disabled = true;
+      status.textContent = t("submit.checking");
+      blockers.hidden = true;
+      window.fetch(zipUrl + "/recomp?id=" + encodeURIComponent(id)).then(function (answer) {
+        if (!answer.ok) throw new Error("recomp");
+        return answer.json();
+      }).then(function (data) {
+        if (mine !== ticket) return;
+        if (!data || typeof data.repo !== "string" || !parseRepo(data.repo)) throw new Error("recomp");
+        input.value = data.repo;
+        run();
+      }, function () {
+        if (mine !== ticket) return;
+        stop([problem("submit.err.recomp")]);
+      }).then(function () {
+        if (mine !== ticket) return;
+        button.disabled = false;
+        status.textContent = "";
+      });
+    }
+
     function run() {
+      var recomp = recompId(input.value);
+      if (recomp) { resolveRecomp(recomp); return; }
       var parsed = parseRepo(input.value);
       status.textContent = "";
       if (!parsed) { stop([problem("submit.err.repo")]); return; }
@@ -839,7 +1012,7 @@
     // ?repo=owner/name (from a link) fills the box and checks it.
     try {
       var wanted = new URLSearchParams(window.location.search).get("repo");
-      if (wanted && parseRepo(wanted)) { input.value = wanted; run(); }
+      if (wanted && (parseRepo(wanted) || recompId(wanted))) { input.value = wanted; run(); }
     } catch (error) { /* no URL API: the box stays empty */ }
   }
 

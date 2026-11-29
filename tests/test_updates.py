@@ -10,7 +10,7 @@ import catalog.__main__ as cli
 from catalog.policy import check_publisher
 from catalog.records import Record
 from catalog.report import Report
-from catalog.updates import find_gone, find_update, is_release_bump, new_version, pick_asset
+from catalog.updates import find_gone, find_update, is_older, is_release_bump, new_version, pick_asset
 
 from helpers import record, reservation, write_record
 
@@ -26,8 +26,11 @@ def asset(name, digest="sha256:" + "c" * 64):
     return {"name": name, "digest": digest, "size": 1000}
 
 
-def release(tag, assets, prerelease=False, draft=False):
-    return {"tag_name": tag, "assets": assets, "prerelease": prerelease, "draft": draft}
+def release(tag, assets, prerelease=False, draft=False, published=None):
+    made = {"tag_name": tag, "assets": assets, "prerelease": prerelease, "draft": draft}
+    if published:
+        made["published_at"] = published
+    return made
 
 
 class FakeGitHub:
@@ -52,6 +55,15 @@ class PickAssetTests(unittest.TestCase):
         chosen, how = pick_asset([asset("renamed.zip"), asset("notes.txt")], "old.zip", "1", "1", "2")
         self.assertEqual(chosen["name"], "renamed.zip")
 
+    def test_a_lone_file_of_another_title_id_is_not_the_successor(self):
+        chosen, how = pick_asset([asset("PPSA26371.-.Geometry.Dash.Lite.zip")],
+                                 "PPSA26370.-.Subway.Surfers.v2.zip", "1.0.0", "1.0.0", "1.0.1")
+        self.assertIsNone(chosen)
+        self.assertIn("another title ID", how)
+        chosen, _ = pick_asset([asset("PPSA26370.-.Subway.Surfers.v3.zip")],
+                               "PPSA26370.-.Subway.Surfers.v2.zip", "1.0.0", "1.0.0", "1.0.1")
+        self.assertEqual(chosen["name"], "PPSA26370.-.Subway.Surfers.v3.zip")
+
     def test_ambiguous_or_missing(self):
         self.assertIsNone(pick_asset([asset("a.zip"), asset("b.zip")], "old.zip", "1", "1", "2")[0])
         self.assertIsNone(pick_asset([asset("a.ffpkg")], "old.zip", "1", "1", "2")[0])
@@ -73,10 +85,36 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(new_version("vk-285-112", "vk-285-112", "vk-290-001"), "vk-290-001")
 
 
+class IsOlderTests(unittest.TestCase):
+    def test_compares_versions_not_text(self):
+        self.assertTrue(is_older("v1.9.0", "v1.10.0"))
+        self.assertFalse(is_older("v1.10.0", "v1.9.0"))
+        self.assertTrue(is_older("build-76", "build-135"))
+        self.assertTrue(is_older("ps5-v1.0.0", "ps5-v1.0.6"))
+
+    def test_prereleases_and_unlike_tags_are_never_older(self):
+        self.assertFalse(is_older("1.0.0", "1.0.0-beta.5"))
+        self.assertFalse(is_older("v8.1.0-alpha-8", "v8.0.0-alpha-8"))
+        self.assertFalse(is_older("build-5", "v1.0.0"))
+        self.assertFalse(is_older("nightly", "v1.0.0"))
+
+
 class FindUpdateTests(unittest.TestCase):
-    def find(self, releases, data=OLD, icon_exists=True):
+    def find(self, releases, data=OLD, icon_exists=True, archive_ok=True):
         return find_update(Record(Path("PPSA01234.json"), data), FakeGitHub(releases),
-                           icon_exists=lambda url: icon_exists)
+                           icon_exists=lambda url: icon_exists, archive_ok=lambda url, titleid: archive_ok)
+
+    def test_the_newest_release_is_the_one_published_last_not_the_first_GitHub_lists(self):
+        # A repository whose tags were moved can have the listed release first even though a later
+        # one was published after it (Nuvio Max'd: v1.0.0.8 first, v1.0.0.11 second).
+        update, reason = self.find([
+            release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip", digest="sha256:" + "a" * 64)],
+                    published="2026-11-05T01:20:10Z"),
+            release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")], published="2026-11-05T15:47:12Z"),
+            release("v0.5.5", [asset("example-0.5.5-PPSA01234.zip")], published="2026-11-05T02:46:04Z"),
+        ])
+        self.assertEqual(reason, "")
+        self.assertEqual(update.data["version"], "0.6.0")
 
     def test_proposes_the_newest_release_including_prereleases(self):
         update, reason = self.find([
@@ -94,8 +132,55 @@ class FindUpdateTests(unittest.TestCase):
 
     def test_skips_drafts_and_up_to_date(self):
         update, reason = self.find([release("v0.9.0", [asset("x.zip")], draft=True),
-                                    release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip")])])
+                                    release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip", digest="sha256:" + "a" * 64)])])
         self.assertEqual((update, reason), (None, "up to date"))
+
+    def test_same_tag_with_a_replaced_file_is_reported(self):
+        update, reason = self.find([release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip")])])
+        self.assertIsNone(update)
+        self.assertIn("file was replaced", reason)
+
+    def test_an_older_newest_release_is_not_proposed(self):
+        update, reason = self.find([release("v0.4.9", [asset("example-0.4.9-PPSA01234.zip")])])
+        self.assertIsNone(update)
+        self.assertIn("older than the listed", reason)
+
+    def test_a_newer_data_release_does_not_hide_the_apps_release(self):
+        update, reason = self.find([
+            release("database-2026.11.03-r5", [asset("database.json")]),
+            release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")]),
+            release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip", digest="sha256:" + "a" * 64)]),
+        ])
+        self.assertEqual(reason, "")
+        self.assertEqual(update.tag, "v0.6.0")
+
+    def test_a_desktop_only_release_falls_back_to_the_previous_one(self):
+        update, reason = self.find([
+            release("v0.7.0", [asset("example-Windows-0.7.0.zip")]),
+            release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")]),
+            release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip")]),
+        ])
+        self.assertEqual(update.tag, "v0.6.0")
+
+    def test_no_usable_release_keeps_the_newest_ones_reason(self):
+        update, reason = self.find([
+            release("v0.7.0", [asset("example-Windows-0.7.0.zip")]),
+            release("v0.6.0", [asset("notes.txt")]),
+            release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip", digest="sha256:" + "a" * 64)]),
+        ])
+        self.assertIsNone(update)
+        self.assertIn("v0.7.0", reason)
+        self.assertIn("desktop", reason)
+
+    def test_unprefixed_tags_after_a_ps5_prefix_are_still_followed(self):
+        ps5 = dict(OLD, version="1.0.0", artifact_url=OLD["artifact_url"].replace(
+            "v0.5.0/example-0.5.0-PPSA01234.zip", "ps5-v1.0.0/PPSA01234.zip"),
+            icon_url=OLD["icon_url"].replace("v0.5.0", "ps5-v1.0.0"))
+        update, reason = self.find([release("1.5.5", [asset("PPSA01234.zip")]),
+                                    release("ps5-v1.0.0", [asset("PPSA01234.zip", digest="sha256:" + "a" * 64)])],
+                                   data=ps5)
+        self.assertEqual(reason, "")
+        self.assertEqual(update.tag, "1.5.5")
 
     def test_skips_releases_that_are_not_versions(self):
         update, reason = self.find([release("build-cache", [asset("ccache-clang18.tar")], prerelease=True),
@@ -115,6 +200,37 @@ class FindUpdateTests(unittest.TestCase):
         update, _ = self.find([release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")])], icon_exists=False)
         self.assertEqual(update.data["icon_url"], OLD["icon_url"])
         self.assertTrue(any("icon kept" in note for note in update.notes))
+
+    def test_a_zip_without_eboot_is_passed_over_for_the_previous_release(self):
+        # A release of something else in the same repository (a front end, a data pack) ships a
+        # lone .zip that is "the only one of its type", but it holds no eboot.bin.
+        update, reason = self.find([
+            release("es-data-1", [asset("front-end.zip")], prerelease=True, published="2026-11-06T00:00:00Z"),
+            release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")], published="2026-11-05T00:00:00Z"),
+        ], archive_ok=False)
+        self.assertIsNone(update)
+        self.assertIn("eboot.bin", reason)
+
+    def test_the_eboot_check_reads_the_chosen_file_and_the_title_id(self):
+        seen = []
+        find_update(Record(Path("PPSA01234.json"), OLD),
+                    FakeGitHub([release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")])]),
+                    icon_exists=lambda url: True,
+                    archive_ok=lambda url, titleid: seen.append((url, titleid)) or True)
+        self.assertEqual(seen, [("https://github.com/example/example-app/releases/download/v0.6.0/"
+                                 "example-0.6.0-PPSA01234.zip", "PPSA01234")])
+
+    def test_only_an_archive_that_was_read_and_lacks_eboot_is_rejected(self):
+        from catalog import artifacts, updates
+        url = "https://example.invalid/a.zip"
+        for names, expected in ((["eboot.bin", "sce_sys/param.json"], True),
+                                (["PPSA01234/eboot.bin"], True),
+                                (["PPSA09999/eboot.bin"], False),
+                                (["ES-DE/es-de.elf", "readme.txt"], False)):
+            with mock.patch.object(artifacts, "zip_names", return_value=names):
+                self.assertEqual(updates._archive_has_eboot(url, "PPSA01234"), expected, names)
+        with mock.patch.object(artifacts, "zip_names", side_effect=artifacts.DownloadError("no ranges")):
+            self.assertTrue(updates._archive_has_eboot(url, "PPSA01234"))
 
     def test_needs_a_digest(self):
         update, reason = self.find([release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip", digest=None)])])
@@ -143,11 +259,30 @@ class BumpPolicyTests(unittest.TestCase):
     def setUp(self):
         self.github = FakeGitHub([release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")])])
         self.old = Record(Path("PPSA01234.json"), OLD)
-        update, _ = find_update(self.old, self.github, icon_exists=lambda url: True)
+        update, _ = find_update(self.old, self.github, icon_exists=lambda url: True,
+                                archive_ok=lambda url, titleid: True)
         self.new = Record(Path("PPSA01234.json"), update.data)
 
     def test_newest_release_bump_is_recognised(self):
         self.assertTrue(is_release_bump(self.old, self.new, self.github))
+
+    def test_a_newer_data_release_does_not_stop_a_bump(self):
+        github = FakeGitHub([release("database-2026.11.03-r5", [asset("database.json")]),
+                             release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")])])
+        self.assertTrue(is_release_bump(self.old, self.new, github))
+        github = FakeGitHub([release("v0.7.0", [asset("example-0.7.0-PPSA01234.zip")]),
+                             release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")])])
+        self.assertFalse(is_release_bump(self.old, self.new, github))
+
+    def test_the_newest_release_is_found_by_publication_date_not_by_GitHubs_order(self):
+        # The listed release comes first in GitHub's list, but the bump's release was published later.
+        github = FakeGitHub([release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip")], published="2026-11-05T01:20:10Z"),
+                             release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")], published="2026-11-05T15:47:12Z")])
+        self.assertTrue(is_release_bump(self.old, self.new, github))
+        # And a release published after the bump's still stops it, wherever GitHub lists it.
+        github = FakeGitHub([release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")], published="2026-11-05T15:47:12Z"),
+                             release("v0.7.0", [asset("example-0.7.0-PPSA01234.zip")], published="2026-11-06T09:00:00Z")])
+        self.assertFalse(is_release_bump(self.old, self.new, github))
 
     def test_other_changes_are_not_a_bump(self):
         renamed = Record(self.new.path, dict(self.new.data, name="Other Name"))
@@ -206,10 +341,10 @@ class OpenPullRequestTests(unittest.TestCase):
 
         first, _ = find_update(Record(self.clone / "apps" / "PPSA01234.json", OLD),
                                FakeGitHub([release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")])]),
-                               icon_exists=lambda url: True)
+                               icon_exists=lambda url: True, archive_ok=lambda url, titleid: True)
         second, _ = find_update(Record(self.clone / "apps" / "PPSA04321.json", OTHER),
                                 FakeGitHub([release("2.0", [asset("other-PPSA04321.zip", "sha256:" + "d" * 64)])]),
-                                icon_exists=lambda url: True)
+                                icon_exists=lambda url: True, archive_ok=lambda url, titleid: True)
         self.updates = [first, second]
         self.created, self.updated, self.closed, self.open_pr = [], [], [], {}
         self.github = mock.Mock(

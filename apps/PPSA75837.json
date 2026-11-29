@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA75837",
   "name": "Jewel Case",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Home-screen ROM launcher that shows every system's games as cartridges and discs with box art and starts each in the right emulator.",
   "license": "GPL-3.0",

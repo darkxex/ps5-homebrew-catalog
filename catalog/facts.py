@@ -83,15 +83,18 @@ def find_content_version(record: Record, github: GitHub, fetch=None) -> tuple[st
     raw = f"https://raw.githubusercontent.com/{record.owner}/{record.repo}/"
     icon = data["icon_url"] or ""
     if icon.startswith(raw) and icon.endswith("/sce_sys/icon0.png"):
-        url = icon.removesuffix("icon0.png") + "param.json"
+        # The icon's ref is usually a branch (master); the release's param.json is the one at its tag.
+        _, _, folder = icon.removeprefix(raw).removesuffix("icon0.png").partition("/")
+        url = f"{raw}{record.tag}/{folder}param.json"
         try:
             found = _content_version(fetch(url, MAX_PARAM_BYTES).decode("utf-8", errors="replace"), data["titleid"])
         except (artifacts.DownloadError, OSError):
             found = None
         if found:
             return found, url.removeprefix(raw).split("/", 1)[-1]
-    paths = sorted((p for p in github.tree(record.owner, record.repo, record.tag) if p.endswith("sce_sys/param.json")),
-                   key=lambda p: (p.count("/"), p))
+    tree = github.tree(record.owner, record.repo, record.tag)
+    paths = sorted((p for p in tree if p.endswith("sce_sys/param.json")),
+                   key=lambda p: (p.removesuffix("param.json") + "icon0.png" not in set(tree), p.count("/"), p))
     for path in paths[:MAX_PARAM_FILES]:
         found = _content_version(github.file_text(record.owner, record.repo, path, record.tag) or "", data["titleid"])
         if found:

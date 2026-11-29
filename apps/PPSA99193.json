@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99193",
+  "name": "Mario Kart World: Pit Stop",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Native PS5 port of Mario Kart World (mkw-recomp). Install this, then build the full title on your PC from your own Switch 2 dump (1.8.0 or 1.0.0) with the Pit Stop builder.",
+  "license": "MIT AND GPL-3.0-or-later",
+  "author": "exploitizm",
+  "version": "ps5-0.3.0",
+  "source_repo": "https://github.com/exploitizm/mkw-pit-stop",
+  "artifact_url": "https://github.com/exploitizm/mkw-pit-stop/releases/download/ps5-0.3.0/mkw-pit-stop-0.3.0-ps5-placeholder-PPSA99193.zip",
+  "sha256": "bb3a2ceb51782d5c449dc13c0f6cab5f8f9cac949b9921003b82d6fd79243162",
+  "icon_url": "https://raw.githubusercontent.com/exploitizm/mkw-pit-stop/ps5-0.3.0/docs/images/icon0.png"
+}

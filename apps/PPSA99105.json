@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99105",
   "name": "Codex PS5 - Prototype",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Native PS5 assistant with controller input, local voice transcription and console tools; requires a separate service payload.",
   "license": "GPL-3.0",

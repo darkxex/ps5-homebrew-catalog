@@ -1,13 +1,18 @@
 """Find newer upstream releases and turn them into updated records.
 
 For a listed release, the newest published release of its repository
-(pre-releases included) becomes the proposed update when:
+(pre-releases included) that has a successor file becomes the proposed update; releases
+without one (data releases, desktop-only builds) are passed over for the previous release.
+A release becomes the proposed update when:
 
 - it has an asset with the same file type that is unambiguously the successor
   of the listed one (same name, or the same name with the version changed, or
   the only asset of that type); a file built for a desktop OS or CPU is never
   chosen for a listed file that is not one;
-- GitHub reports a SHA-256 digest for that asset (nothing is downloaded).
+- GitHub reports a SHA-256 digest for that asset (nothing is downloaded);
+- when it is a ZIP, the archive holds the app's `eboot.bin` (at the top, or in a `<titleid>/` folder),
+  read from the archive's directory alone. A release of something else (a front end, a data pack)
+  that lacks it is passed over for the previous release.
 
 The version follows the tag in the record's existing style, and a tag-pinned
 icon_url is moved to the new tag when the icon exists there. Everything else in
@@ -17,6 +22,7 @@ the record stays unchanged.
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -24,7 +30,7 @@ from urllib.parse import quote, unquote
 
 from . import artifacts
 from .github import GitHub
-from .records import Record, load_record, tag_version
+from .records import TITLE_ID, Record, load_record, tag_version
 from .report import Report
 
 BUMP_FIELDS = ("version", "artifact_url", "sha256", "icon_url", "icon_member")
@@ -39,16 +45,69 @@ class Update:
     notes: list[str] = field(default_factory=list)
 
 
-def newest_release(github: GitHub, owner: str, repo: str) -> dict | None:
+def by_publication(releases: list[dict]) -> list[dict]:
+    """The releases newest first by the date they were published.
+
+    GitHub's list is not always in that order: a repository whose tags were moved or recreated can
+    have an older release listed first, and "the newest release" is the one published last. A
+    release without a date, or two published at the same time, keep the order GitHub gave them.
+    """
+    return sorted(releases, key=lambda r: r.get("published_at") or "", reverse=True)
+
+
+def newest_release(github: GitHub, owner: str, repo: str, extension: str | None = None) -> dict | None:
     """The newest published release (drafts skipped; pre-releases count).
 
     A release whose tag has no digit (build-cache, build-inputs, nightly) holds build files, not
-    a version of the app, and is skipped as well.
+    a version of the app, and is skipped as well. With `extension`, so are releases that carry no
+    file of that type (a repository that also publishes "database-2026.11.03" data releases).
     """
-    for release in github.releases(owner, repo):
+    for release in by_publication(github.releases(owner, repo)):
         if not release.get("draft") and any(c.isdigit() for c in release.get("tag_name", "")):
-            return release
+            if extension is None or any(_extension(a.get("name", "")) == extension
+                                        for a in release.get("assets", [])):
+                return release
     return None
+
+
+def candidate_releases(github: GitHub, owner: str, repo: str, listed_tag: str) -> list[dict]:
+    """Published releases that look like versions, newest first, down to and including the listed one.
+
+    The newest release is not always the app's: a repository may publish data or desktop-only
+    releases in between, so the caller walks the list until one of them can be the successor.
+    When the first page of releases does not reach the listed tag, more pages are read.
+    """
+    def usable(releases):
+        return [r for r in releases if not r.get("draft") and any(c.isdigit() for c in r.get("tag_name", ""))]
+
+    releases = github.releases(owner, repo)
+    if len(releases) >= 20 and not any(r.get("tag_name") == listed_tag for r in releases) \
+            and hasattr(github, "all_releases"):
+        releases = github.all_releases(owner, repo, max_pages=3)
+    found = []
+    for release in by_publication(usable(releases)):
+        found.append(release)
+        if release.get("tag_name") == listed_tag:
+            break
+    return found
+
+
+def tag_number(tag: str) -> tuple[int, ...] | None:
+    """The number a release tag counts by: its first dotted version (v1.2.3, ps5-v1.0), else its last run of digits."""
+    dotted = re.search(r"\d+(?:\.\d+)+", tag)
+    if dotted:
+        return tuple(int(part) for part in dotted.group().split("."))
+    runs = re.findall(r"\d+", tag)
+    return (int(runs[-1]),) if runs else None
+
+
+def is_older(new_tag: str, old_tag: str) -> bool:
+    """True when new_tag is clearly an earlier version than old_tag (same kind of number, strictly lower)."""
+    new, old = tag_number(new_tag), tag_number(old_tag)
+    if new is None or old is None or (len(new) == 1) != (len(old) == 1):
+        return False
+    width = max(len(new), len(old))
+    return new + (0,) * (width - len(new)) < old + (0,) * (width - len(old))
 
 
 def _extension(name: str) -> str:
@@ -84,6 +143,11 @@ def pick_asset(assets: list[dict], old_name: str, old_tag: str, old_version: str
             if expected in by_name:
                 return by_name[expected], "file name with the new version"
     if len(candidates) == 1:
+        # A repository that holds several apps can publish one file per app: a lone file that names
+        # a different title ID than the old one belongs to another app, not to this one.
+        wanted, found = set(TITLE_ID.findall(old_name)), set(TITLE_ID.findall(candidates[0]["name"]))
+        if found and not found & wanted:
+            return None, f"the only .{ext} file, {candidates[0]['name']}, names another title ID than {old_name!r}"
         return candidates[0], f"the only .{ext} file"
     if not candidates:
         return None, f"the release has no .{ext} file"
@@ -96,16 +160,44 @@ def new_version(old_version: str, old_tag: str, new_tag: str) -> str:
     return tag_version(new_tag)
 
 
-def find_update(record: Record, github: GitHub, icon_exists=None) -> tuple[Update | None, str]:
-    """Return (update, "") or (None, reason there is nothing to propose)."""
+def find_update(record: Record, github: GitHub, icon_exists=None, archive_ok=None) -> tuple[Update | None, str]:
+    """Return (update, "") or (None, reason there is nothing to propose).
+
+    The releases newer than the listed one are tried newest first; the first that has a successor
+    file with a digest is proposed. When none has, the reason is the newest release's.
+    """
     if record.reserved:
         return None, "reservation"
-    release = newest_release(github, record.owner, record.repo)
-    if release is None:
+    releases = candidate_releases(github, record.owner, record.repo, record.tag)
+    if not releases:
         return None, "no published releases"
-    tag = release.get("tag_name", "")
-    if tag == record.tag:
-        return None, "up to date"
+    first_reason = ""
+    for release in releases:
+        tag = release.get("tag_name", "")
+        if tag == record.tag:
+            return (None, first_reason) if first_reason else (None, _same_tag(record, release))
+        if is_older(tag, record.tag):
+            first_reason = first_reason or f"newest release {tag} is older than the listed {record.tag}; not proposed"
+            continue
+        update, reason = _propose(record, release, tag, icon_exists, archive_ok)
+        if update:
+            return update, ""
+        first_reason = first_reason or reason
+    return None, first_reason
+
+
+def _same_tag(record: Record, release: dict) -> str:
+    """"up to date", or a warning when the author uploaded the listed file again under the same tag."""
+    current = next((a for a in release.get("assets", [])
+                    if a.get("name") in (record.asset_name, unquote(record.asset_name))), None)
+    digest = (current or {}).get("digest") or ""
+    if digest.startswith("sha256:") and digest.removeprefix("sha256:") != record.data["sha256"]:
+        return (f"release {release.get('tag_name')} still lists {current['name']}, but its file was replaced "
+                f"(GitHub's digest differs from the listed sha256)")
+    return "up to date"
+
+
+def _propose(record: Record, release: dict, tag: str, icon_exists, archive_ok=None) -> tuple[Update | None, str]:
     asset, how = pick_asset(release.get("assets", []), record.asset_name, record.tag,
                             record.data["version"], tag)
     if asset is None:
@@ -133,6 +225,8 @@ def find_update(record: Record, github: GitHub, icon_exists=None) -> tuple[Updat
     problems = validate(record.path.name, data)
     if problems:
         return None, f"newer release {tag} found, but the updated record would be invalid: {problems[0]}"
+    if _extension(asset["name"]) == "zip" and not (archive_ok or _archive_has_eboot)(data["artifact_url"], record.titleid):
+        return None, f"newer release {tag} found, but {asset['name']} has no `eboot.bin`, so it is not a build of this app"
     return Update(record, data, tag, bool(release.get("prerelease")), notes), ""
 
 
@@ -161,6 +255,18 @@ def _icon_exists(url: str) -> bool:
         return False
 
 
+def _archive_has_eboot(url: str, titleid: str) -> bool:
+    """False only when the ZIP was read and holds no `eboot.bin` (at the top, or in `<titleid>/`).
+
+    An archive that cannot be read now proves nothing, so it is still proposed: the pull request's
+    own checks read it again and a maintainer sees the result."""
+    try:
+        names = artifacts.zip_names(url)
+    except (artifacts.DownloadError, OSError):
+        return True
+    return any(n == "eboot.bin" or n.endswith(f"{titleid}/eboot.bin") for n in names)
+
+
 def validate(filename: str, data: dict) -> list[str]:
     report = Report()
     with tempfile.TemporaryDirectory() as tmp:
@@ -187,5 +293,5 @@ def is_release_bump(old: Record, new: Record, github: GitHub, extra_fields: tupl
     if any(old.data.get(f) != new.data.get(f) for f in old.data.keys() | new.data.keys()
            if f not in BUMP_FIELDS + extra_fields):
         return False
-    release = newest_release(github, new.owner, new.repo)
+    release = newest_release(github, new.owner, new.repo, extension=_extension(new.asset_name))
     return bool(release) and release.get("tag_name") == new.tag

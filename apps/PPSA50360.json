@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA50360",
+  "name": "PX360",
+  "kind": "app",
+  "category": "emulators",
+  "description": "Xbox 360 emulator for PS5 homebrew, based on PS5X360 1.2.0.",
+  "license": "Unlicensed",
+  "author": "SuckerPunchj",
+  "version": "3.2.3",
+  "source_repo": "https://github.com/suckerpunchjj/PX360",
+  "artifact_url": "https://github.com/suckerpunchjj/PX360/releases/download/v3.2.3/PX360-v3.2.3-PPSA50360-ProsperoStore.zip",
+  "sha256": "d02babc23d8f49ea817febbb7306713b2289bd0abe223cd5d3ad51dbe7b75596",
+  "icon_url": null,
+  "icon_member": "PPSA50360/sce_sys/icon0.png"
+}

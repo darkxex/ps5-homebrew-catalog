@@ -73,11 +73,16 @@ KIND_PLURALS = {"app": "Apps", "game": "Games", "tool": "Tools"}
 # Where the optional "Sign in with GitHub" of the submit page lives (worker/github-login/README.md).
 # Empty: the submit page has no sign-in and the limit of GitHub's API without one (60 an hour) applies.
 GITHUB_LOGIN_URL = "https://prosperostore-login.darkxex.workers.dev"
-# The categories the submit page offers for each kind (what the listed apps do; the check doesn't enforce it).
+# Where the optional ZIP reader of the submit page lives (worker/zip-peek/README.md): it lets the page read
+# sce_sys/param.json and icon0.png out of a release ZIP without downloading it. Empty: the page asks the
+# developer to choose the ZIP from their computer instead.
+ZIP_PEEK_URL = "https://prosperostore-zip.darkxex.workers.dev"
+# The categories the submit page offers for each kind; the listed apps follow it (docs/metadata.md, Categories).
+# The check doesn't enforce it.
 KIND_CATEGORIES = {
-    "app": ("emulators", "streaming", "video", "music", "ai", "utilities"),
+    "app": ("emulators", "streaming", "video", "music"),
     "game": ("console-ports", "pc-ports", "homebrew-games"),
-    "tool": ("utilities", "tools", "showcases"),
+    "tool": ("utilities", "ai", "tools", "showcases"),
 }
 
 
@@ -241,6 +246,55 @@ def process_icon(data: bytes) -> tuple[bytes, str]:
         output = io.BytesIO()
         image.save(output, "WEBP", quality=82, method=6)
     return output.getvalue(), "webp"
+
+
+BACKDROP_MAX_AGE = 60 * 60 * 24 * 7   # seconds a cached backdrop is used before it is fetched again
+BACKDROP_SIZE = (1920, 1080)      # 1080p at most
+# Part of what the cached backdrop is keyed by: change it with the way the picture is converted, so a
+# cache that holds pictures made the old way is not used (and is pruned).
+BACKDROP_CACHE_KEY = "#backdrop-webp94"
+
+
+def process_backdrop(data: bytes) -> bytes:
+    """An app's pic0.dds (the picture the console shows behind the app) as a WebP the stage can use.
+
+    Needs Pillow, which reads the DDS. Raises ValueError when the file is not a picture it can decode."""
+    try:
+        from PIL import Image
+    except ImportError as error:
+        raise ValueError("Pillow is needed to read pic0.dds") from error
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            if image.format != "DDS":
+                raise ValueError("not a DDS image")
+            image = image.convert("RGB")
+            image.thumbnail(BACKDROP_SIZE, Image.Resampling.LANCZOS)
+            output = io.BytesIO()
+            image.save(output, "WEBP", quality=94, method=6)
+    except (OSError, NotImplementedError, Image.DecompressionBombError) as error:
+        raise ValueError(f"unreadable pic0.dds: {error}") from error
+    return output.getvalue()
+
+
+def _backdrop(record: Record, cache: Path | None) -> bytes | None:
+    """The app's backdrop as WebP, or None when it has no pic0.dds or pic1.dds.
+
+    The converted picture is kept in the cache (an empty file means "no picture"), for as long as
+    BACKDROP_MAX_AGE, so a build does not fetch an 8 MB original for every app.
+    """
+    entry = cache / (hashlib.sha256((record.icon_source + BACKDROP_CACHE_KEY).encode()).hexdigest() + ".bg") if cache else None
+    if entry and entry.is_file():
+        kept = entry.read_bytes()
+        # A picture is big, and its URL names a release tag: keep it for a week. A "no picture" is
+        # one cheap request to check again, so it is asked again after a day.
+        if time.time() - entry.stat().st_mtime < (BACKDROP_MAX_AGE if kept else ICON_MAX_AGE * 24):
+            return kept or None
+    original = artifacts.fetch_backdrop(record.data)
+    result = process_backdrop(original) if original else None
+    if entry:
+        cache.mkdir(parents=True, exist_ok=True)
+        entry.write_bytes(result or b"")
+    return result
 
 
 def size_label(size: int | None) -> str:
@@ -571,7 +625,7 @@ def write_api(root: Path, url: str, records: list[Record], report: Report, *, up
         }
         _write_json(root / "apps" / f"{rid}.json", app)
         entry = ({key: app[key] for key in (
-            "id", "titleid", "status", "conflicts_with", "name", "kind", "category", "author", "version", "content_version", "format", "size",
+            "id", "titleid", "status", "conflicts_with", "name", "kind", "category", "description", "author", "version", "content_version", "format", "size",
             "released", "updated", "added", "icon_small", "icon_hash")}
             | {"sandbox": ((safety or {}).get(rid) or {}).get("sandbox"),
                # Who the apps are grouped under (the website's developer pages): the owner of the repository, as
@@ -632,6 +686,9 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
     placeholder = assets.add("placeholder", "svg", (shared_dir / "placeholder.svg").read_bytes())
     shutil.copyfile(own["favicon.svg"] if own["favicon.svg"].is_file() else shared_dir / "favicon.svg",
                     root / "favicon.svg")
+    # The "Get it on ProsperoStore" badges (the developer page's badge window): developers link to them from
+    # their READMEs, so they live at fixed addresses, not content-hashed ones.
+    shutil.copytree(shared_dir / "press", root / "press")
 
     icons: dict[str, str] = {}
     api_icons: dict[str, dict[int, bytes]] = {}
@@ -657,6 +714,20 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
         icons[record.id] = assets.add(f"icon-{record.id}", extension, content)
         originals[record.id] = original
 
+    # An app's own pic0.dds (or pic1.dds), when it ships one, is the stage's picture instead of the ambient one.
+    backdrops: dict[str, str] = {}
+    if fetch_icons:
+        for record in records:
+            if record.reserved or record.icon_source is None:
+                continue
+            try:
+                content = _backdrop(record, icon_cache)
+            except (artifacts.DownloadError, OSError, ValueError) as error:
+                report.warning(f"apps/{record.path.name}", f"pic0.dds/pic1.dds not used: {error}")
+                continue
+            if content:
+                backdrops[record.id] = assets.add(f"backdrop-{record.id}", "webp", content)
+
     # Each app's ambient picture and main colour, for the themes that show them. The colours
     # go into the stylesheet as one rule per app: the pages carry no inline styles.
     ambients: dict[str, str] = {}
@@ -678,7 +749,9 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
     if icon_cache and icon_cache.is_dir() and fetch_icons:
         wanted = {hashlib.sha256(r.icon_source.encode()).hexdigest() + ".img"
                   for r in records if r.icon_source}
-        for entry in icon_cache.glob("*.img"):
+        wanted |= {hashlib.sha256((r.icon_source + BACKDROP_CACHE_KEY).encode()).hexdigest() + ".bg"
+                   for r in records if r.icon_source}
+        for entry in (*icon_cache.glob("*.img"), *icon_cache.glob("*.bg")):
             if entry.name not in wanted:
                 entry.unlink()
 
@@ -797,6 +870,9 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
             status="soon" if record.reserved else "available",
             format="",
             ambient=e(ambients.get(record.id, "")),
+            backdrop=e(backdrops.get(record.id, "")),
+            page_art=e(backdrops.get(record.id) or ambients.get(record.id, "")),
+            page_art_class=" is-picture" if record.id in backdrops else "",
             accent=e(accents.get(record.id, "")),
             size_label=e(size_label(known[record.id][0].size)),
             author_html=e(d["author"]),
@@ -831,7 +907,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
             updated_iso=e(updated.get(record.path.name, "")),
             total=f"{total:03d}",
             search_text=e(" ".join((d["name"], d["author"], d["titleid"], d["description"], d["kind"],
-                                    CATEGORIES[d["category"]]))),
+                                    CATEGORIES[d["category"]], d["category"]))),
         )
         return values
 
@@ -937,7 +1013,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                    body=submit_template.substitute(shared, submit_js=submit_js, category_options=category_options,
                                                    kind_options=kind_options, catalog_url=f"{base}catalog/v1.json",
                                                    kind_categories=e(json.dumps(KIND_CATEGORIES, separators=(",", ":"))),
-                                                   login_url=e(GITHUB_LOGIN_URL)))
+                                                   login_url=e(GITHUB_LOGIN_URL), zip_url=e(ZIP_PEEK_URL)))
 
     # One public page per developer: their listed apps, how they are doing, and the way to edit a listing.
     dev_template, dev_app_template = theme_obj.template("dev.html"), theme_obj.template("dev-app.html")
@@ -965,6 +1041,10 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                        body=dev_template.substitute(
                            shared, owner=e(owner), owner_url=e(f"https://github.com/{owner}"), credit_line=credit,
                            apps="\n".join(rows), app_total=str(len(group)),
+                           badge_path=e(f"{base}press/"), badge_site=e(f"{site_url}{base}press/"),
+                           badge_options="".join(
+                               f'<option value="{e(r.id)}" data-page="{e(site_url + page_url(r))}">{e(r.data["name"])}</option>'
+                               for r in group),
                            apps_label=f"{len(group)} app{'' if len(group) == 1 else 's'}",
                            downloads_chip=(f'<li data-i18n="n.downloads" data-v-n="{total_downloads}">{total_downloads} '
                                            f'download{"" if total_downloads == 1 else "s"}</li>' if known_counts else "")))
@@ -1058,6 +1138,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
            "style-src 'self' https://fonts.googleapis.com; "
            "font-src https://fonts.gstatic.com; script-src 'self' https://www.googletagmanager.com; "
            "connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://translate.googleapis.com "
+           + (ZIP_PEEK_URL + " " if ZIP_PEEK_URL else "") +
            "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; "
            "base-uri 'self'; form-action 'none'; frame-ancestors 'none'")
     (out / "_headers").write_text(f"""/*
@@ -1069,6 +1150,10 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
 
 {base}assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+{base}press/*
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *
 
 {base}catalog/*
   Access-Control-Allow-Origin: *

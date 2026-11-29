@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA92042",
+  "name": "NetHack",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "The classic open-source roguelike NetHack 5.0, played with the DualSense: button menus, a hint bar and the system keyboard.",
+  "license": "NGPL",
+  "author": "plutobox",
+  "version": "01.001.000",
+  "source_repo": "https://github.com/plutobox/ps5-NetHack",
+  "artifact_url": "https://github.com/plutobox/ps5-NetHack/releases/download/01.001.000/PPSA92042.zip",
+  "sha256": "67e43ec07df12091fe0ff931031d1edc61830ec01be390956a97b906bfed0c01",
+  "icon_url": "https://raw.githubusercontent.com/plutobox/ps5-NetHack/01.001.000/sce_sys/icon0.png"
+}
