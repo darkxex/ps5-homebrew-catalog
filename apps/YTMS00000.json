@@ -1,0 +1,14 @@
+{
+  "titleid": "YTMS00000",
+  "name": "YTMS",
+  "kind": "app",
+  "category": "video",
+  "description": "YouTube and YouTube Music in one app: no ads, SponsorBlock, up to 4K and 60 fps, captions, picture-in-picture, one sign-in with a code or QR, 14 languages.",
+  "license": "GPL-3.0",
+  "author": "InsideMatrixDEV",
+  "version": "1.08",
+  "source_repo": "https://github.com/MounirHero/YTMS",
+  "artifact_url": "https://github.com/MounirHero/YTMS/releases/download/v1.08/YTMS00000.zip",
+  "sha256": "fbdec5176a44dbbc730bffb54b4536b3a36993578b4d01b1fee9716dade346c3",
+  "icon_url": "https://raw.githubusercontent.com/MounirHero/YTMS/v1.08/YTMS00000/sce_sys/icon0.png"
+}
