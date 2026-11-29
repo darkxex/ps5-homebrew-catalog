@@ -1,7 +1,7 @@
 {
   "titleid": "CHRM00000",
   "name": "Chromium PS5",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Real Chromium (Debian's x86-64 build) running natively on the PS5: tabs, WebGL and WebGPU on the console GPU, Google sign-in, extensions, translate, downloads and file uploads.",
   "license": "Unlicensed",

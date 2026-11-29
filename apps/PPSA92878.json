@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA92878",
   "name": "Breeze",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Custom fan curve for the PS5: choose how fast the fan runs at each temperature, with live readings, 24-hour history and presets.",
   "license": "GPL-3.0",

@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99190",
   "name": "PSCord",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "A native Discord client for jailbroken PS5: servers, direct messages, voice chat and a built-in unblock.",
   "license": "GPL-3.0",

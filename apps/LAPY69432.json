@@ -1,7 +1,7 @@
 {
   "titleid": "LAPY69432",
   "name": "EliVier Explorer",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "A dual-pane file explorer for the controller: copy, move and delete with a safety net, and viewers for text, pictures (also DDS), hex and MP3 with playlists.",
   "license": "GPL-3.0-or-later",

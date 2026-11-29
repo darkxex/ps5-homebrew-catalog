@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA97531",
   "name": "MKWII Retro Rewind Patcher",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Installs and updates Retro Rewind and patches your own Mario Kart Wii image directly on the console, with a controller.",
   "license": "GPL-3.0",

@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA69426",
   "name": "Signal Companion",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Set your PS5's light colour and ps5-signal's startup tune, and manage the suite: start, update and autoload ps5-signal, ps5-exporter and ps5-homeassistant, and link the PS5 to Home Assistant.",
   "license": "GPL-3.0-or-later",
