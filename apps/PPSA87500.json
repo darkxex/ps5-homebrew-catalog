@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA87500",
+  "name": "Game Shop",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "A storefront for your own game backups: browse your library on the PS5 and download titles to the console over your home network.",
+  "license": "GPL-3.0",
+  "author": "MrRobotto512",
+  "version": "01.000.000",
+  "source_repo": "https://github.com/MrRobotto512/GameLib",
+  "artifact_url": "https://github.com/MrRobotto512/GameLib/releases/download/01.000.000/PPSA87500.zip",
+  "sha256": "402f08b63d0e76668cd5f271f71fab12d9bd5fb95b166e0c7457f2a4cdfd852e",
+  "icon_url": "https://raw.githubusercontent.com/MrRobotto512/GameLib/01.000.000/gameshop/ps5app/PPSA87500/sce_sys/icon0.png"
+}
