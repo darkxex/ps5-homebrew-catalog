@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99137",
   "name": "Garlic Save Companion",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Controller-first PS5 save backup and restore with encrypted and decrypted USB exports, artwork, and account switching.",
   "license": "GPL-3.0",
