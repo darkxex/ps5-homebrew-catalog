@@ -1,7 +1,7 @@
 # Automation
 
 All checks are implemented in [`catalog/`](../catalog) with the Python standard
-library and run by four workflows.
+library and run by the workflows below.
 
 | Workflow | Trigger | Runs |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ library and run by four workflows.
 | [Comments](../.github/workflows/comments.yml) | Every hour, on every discussion comment, and on every push to `main` that changes `apps/` | `python3 -m catalog comments --sync`: one discussion per listed app, likes and comments written to the `comments-data` branch; see [Comments and likes](#comments-and-likes) |
 | [Scan the catalog](../.github/workflows/scan-catalog.yml) | Manual only | `catalog scan`: one report on every listed app, or on the title IDs given; see [Release scan](#release-scan) |
 | [Catalog health](../.github/workflows/health.yml) | Daily 06:17 UTC and manual | `catalog health --slice today` |
+| [Tidy records](../.github/workflows/tidy.yml) | Every push to `main` that changes `apps/`, daily at 05:41 UTC, and manual | `catalog tidy --merge`: a pull request of the catalog's app, merged by the app, that cuts a description over 200 characters and sets a `kind` that does not match its category; see [Tidy records](#tidy-records) |
 | [Release updates](../.github/workflows/updates.yml) | Every four hours (03:37, 07:37, 11:37, 15:37, 19:37 and 23:37 UTC; GitHub often delays or skips scheduled runs), and manual | `catalog updates --open-prs` |
 | [Discovery](../.github/workflows/discovery.yml) | Three times a day, 06:53, 14:53 and 22:53 UTC, and manual | `catalog discover --open-prs --issue`; without `--open-prs` while the repository variable `DISCOVERY_OPEN_PRS` is `false` |
 
@@ -86,6 +87,22 @@ Dependabot.
 
 The CI workflow does run PR code (tests), with the standard read-only
 `pull_request` token and no secrets.
+
+## Tidy records
+
+Two things in a record are corrected by the catalog instead of rejected: a `description` over 200
+characters is cut (ending in `...`), and a `kind` that does not match its `category` is set to the
+kind the category belongs to ([Categories](metadata.md#categories)). The category is the shelf the
+app is shown on, so it decides the kind. The submission check only warns about both.
+
+The automatic merge corrects the records of the pull request it just merged. A pull request a
+maintainer merged by hand, or a record that was already wrong on `main`, is corrected by the
+[Tidy records](../.github/workflows/tidy.yml) workflow (`python3 -m catalog tidy --merge`), which
+reads `main` as data. Either way a merge cannot change the files it merges, so the catalog's GitHub
+App opens a small pull request on `catalog-update/tidy-records` and merges it itself: the bot cannot
+approve its own pull request (GitHub refuses a review by the author), and the repository's ruleset
+lets the app merge it through a pull request. When there is nothing to correct, it changes nothing.
+A pull request that could not be merged stays open and the next run reuses it.
 
 ## Automatic merge of a developer's pull request
 

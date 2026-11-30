@@ -13,7 +13,7 @@ strings; only [reservations](#reservations-coming-soon) use `null`, and
 | `titleid` | 9 | Four uppercase letters and five digits, e.g. `PPSA01234`. Custom prefixes such as `FAKE77031` are allowed, except `CUSA` (PS4) and `NPXS` (system); such an app is listed under `shared` in the API, which ProsperoStore before 1.000.110 does not show. Must equal the start of the filename (see [Shared title IDs](#shared-title-ids)), and should equal the app's `titleId` in `sce_sys/param.json`. `PPSA99999` is reserved. |
 | `name` | 64 | Display name. Unique across the catalog, ignoring case. |
 | `kind` | 4 | `app`, `game` or `tool`: the type shown on the submit form. It decides which categories apply, see [Categories](#categories). |
-| `category` | 16 | One of the keys under [Categories](#categories), such as `emulators` or `video`, and one that belongs to the record's `kind`. |
+| `category` | 16 | One of the keys under [Categories](#categories), such as `emulators` or `video`, and one that belongs to the record's `kind`. If they disagree, the category wins and the catalog corrects the `kind` ([Tidy records](automation.md#tidy-records)). |
 | `description` | 200 | One short plain-text sentence. No Markdown or HTML; it is displayed as text. |
 | `license` | 64 | SPDX identifier or expression (`GPL-3.0`, `MIT OR Apache-2.0`). Must agree with the license GitHub detects for `source_repo`. |
 | `author` | 64 | Developer or publisher name, as you want it credited. |
