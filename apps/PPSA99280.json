@@ -6,9 +6,9 @@
   "description": "An N64 emulator for PlayStation 5, powered by Gopher64.",
   "license": "GPL-3.0",
   "author": "Press5elect",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "source_repo": "https://github.com/Press5elect/PSGopher",
-  "artifact_url": "https://github.com/Press5elect/PSGopher/releases/download/v0.0.2/PSGopher-v0.0.2.zip",
-  "sha256": "05b1fb9a0d2e743d3be35253fafee83e018ede6d5e345cf45449f2cabd7e2193",
+  "artifact_url": "https://github.com/Press5elect/PSGopher/releases/download/v0.0.3/PSGopher-v0.0.3.zip",
+  "sha256": "a171487b36747fa4eee418f2e5211abdf08cfbeaa1ad33119c41f287e7e44227",
   "icon_url": "https://raw.githubusercontent.com/Press5elect/PSGopher/90e57b816a480224fb86e22a224b64e1555ab07a/ps5/sce_sys/icon0.png"
 }
