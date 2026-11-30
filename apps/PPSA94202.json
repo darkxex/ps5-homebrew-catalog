@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA94202",
+  "name": "Ninja Gaiden II",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Ninja Gaiden II (Xbox 360) statically recompiled for PS5 homebrew - a PS5 port of Ninja's Dawn. Bring your own copy of the game.",
+  "license": "MIT",
+  "author": "YaibaKamikaze",
+  "version": "0.1.4-alpha",
+  "source_repo": "https://github.com/YaibaKamikaze/ninjas-dawn-ps5",
+  "artifact_url": "https://github.com/YaibaKamikaze/ninjas-dawn-ps5/releases/download/v0.1.4-alpha/ninjas-dawn-ps5-v0.1.4-alpha.zip",
+  "sha256": "b6a74d4e0311a8ef64658802d0163f5f495cbbf7e1af30cbd87b52b3b817a917",
+  "icon_url": null,
+  "icon_member": "ninjas-dawn-ps5-v0.1.4-alpha/PPSA94202/sce_sys/icon0.png"
+}
