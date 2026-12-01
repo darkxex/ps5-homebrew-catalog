@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA09111",
+  "name": "Trofy",
+  "kind": "app",
+  "category": "utilities",
+  "description": "Browse your PS5 game library, play time, trophies, platinums, and capture gallery, and download your screenshots and clips to your phone or PC.",
+  "license": "GPL-3.0",
+  "author": "eudanh",
+  "version": "0.3.46",
+  "source_repo": "https://github.com/eudanh/Trofy",
+  "artifact_url": "https://github.com/eudanh/Trofy/releases/download/v0.3.46/PPSA09111.zip",
+  "sha256": "b2c8d61c10d3829bfd338d8a86dfdf835081a6f18d21a75c8876bd606b1d51d4",
+  "icon_url": "https://raw.githubusercontent.com/eudanh/Trofy/v0.3.46/trofy/sce_sys/icon0.png",
+  "internalOnly": true
+}
