@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA09111",
   "name": "Trofy",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Browse your PS5 game library, play time, trophies, platinums, and capture gallery, and download your screenshots and clips to your phone or PC.",
   "license": "GPL-3.0",
