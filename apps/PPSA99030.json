@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99030",
   "name": "Forever Launcher",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Battle.net launcher for World of Warcraft (Retail, Classic and Forever) with a built-in add-on manager; press Options for the Forever menu and L3+R3 for the on-screen keyboard.",
   "license": "GPL-3.0",

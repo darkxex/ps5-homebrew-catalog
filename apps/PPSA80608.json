@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA80608",
+  "name": "multiMAN",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Classic multiMAN Experience on PS5.",
+  "license": "Unlicensed",
+  "author": "XxZer0ModZxX",
+  "version": "01.00",
+  "source_repo": "https://github.com/XxZer0ModZxX/PS5multiMAN",
+  "artifact_url": "https://github.com/XxZer0ModZxX/PS5multiMAN/releases/download/v01.00/PPSA80608.zip",
+  "sha256": "292a501093f04ce244fab5845928d61cca860103a957d1db0e25bef9f3607a2a",
+  "icon_url": null,
+  "icon_member": "sce_sys/icon0.png"
+}

@@ -26,7 +26,7 @@ dist/
   that shows one app big (the five newest in turn, eight seconds each, or the
   tile under the pointer) over shelves: New in the catalog (apps listed in the
   last thirty days), Recently updated (apps with a release published after
-  they were listed, by the release's date), Most liked, one shelf per
+  they were listed, by the release's date, new apps included), Most liked, one shelf per
   category (the apps listed last first), Coming soon. Editing a listing, such as a new category or a
   corrected description, doesn't make an app "updated". The tabs in the top bar switch to a section, which is a grid of
   the same tiles. The section, the search and the order live in the URL

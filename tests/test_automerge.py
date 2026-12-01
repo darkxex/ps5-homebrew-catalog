@@ -63,7 +63,8 @@ class BumpReasonsTests(unittest.TestCase):
                          ["the record is not a regular file"])
 
     def test_a_change_beyond_the_release_is_left_for_a_maintainer(self):
-        for fields in ({"name": "Another Name"}, {"author": "Someone"}, {"kind": "game"}):
+        for fields in ({"name": "Another Name"}, {"author": "Someone"},
+                       {"kind": "game", "category": "homebrew-games"}):
             with self.subTest(fields=fields):
                 new = self.load("changed", record(**{**NEW, **fields}))
                 self.assertIn("more than the release", self.reasons(new=new)[0])

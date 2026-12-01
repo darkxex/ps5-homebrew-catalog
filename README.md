@@ -160,7 +160,7 @@ One file per app, named after its title ID (or `<TITLEID>-<owner>` when a differ
 {
   "titleid": "PPSA01234",
   "name": "Example App",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "One short sentence about the app.",
   "license": "GPL-3.0",

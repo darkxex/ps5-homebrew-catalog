@@ -6,9 +6,9 @@
   "description": "Sunshine-compatible game-stream host: play your PS5 on any Moonlight client in your LAN, with picture, game audio, controller, keyboard and mouse input, and a friend can join as a second player.",
   "license": "GPL-3.0",
   "author": "Darkatek7",
-  "version": "0.6.9",
+  "version": "0.7.0",
   "source_repo": "https://github.com/Darkatek7/ProsperoSunshine",
-  "artifact_url": "https://github.com/Darkatek7/ProsperoSunshine/releases/download/v0.6.9/PPSA47989.zip",
-  "sha256": "d3e42a156720ba66d049196b0234fa1225611a7d821076705ab1ee53f112932d",
-  "icon_url": "https://raw.githubusercontent.com/Darkatek7/ProsperoSunshine/v0.6.9/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Darkatek7/ProsperoSunshine/releases/download/v0.7.0/PPSA47989.zip",
+  "sha256": "a794166fa8adaf69e0945b06210cf0acdd689501ac8501410bb307deb6ee8935",
+  "icon_url": "https://raw.githubusercontent.com/Darkatek7/ProsperoSunshine/v0.7.0/app/sce_sys/icon0.png"
 }

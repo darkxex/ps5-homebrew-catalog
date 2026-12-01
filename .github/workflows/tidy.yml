@@ -1,0 +1,68 @@
+name: Tidy records
+
+# Corrects what a record on main still gets wrong, with a pull request of the catalog's GitHub App
+# that the app merges itself: a description over 200 characters, and a `kind` that does not match
+# its category (docs/metadata.md, Categories). It runs after every push to main that changes
+# `apps/` and once a day, because a pull request a maintainer merged by hand never went through
+# the automatic merge, which does the same after the merge it makes. A run that finds nothing
+# changes nothing, so the push the bot's own merge makes ends the chain. Does nothing until
+# CATALOG_BOT_CLIENT_ID is set (as a variable of the catalog-bot environment or of the repository).
+on:
+  push:
+    branches: [main]
+    paths: ['apps/**']
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: tidy-records
+  cancel-in-progress: false
+
+jobs:
+  tidy:
+    name: Correct the records on main
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: catalog-bot
+    steps:
+      # Environment variables aren't visible to a job-level `if`, so the check is a step.
+      - id: setup
+        run: |
+          if [ -n "$CLIENT_ID" ]; then echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::CATALOG_BOT_CLIENT_ID is not set; nothing to do."; fi
+        env:
+          CLIENT_ID: ${{ vars.CATALOG_BOT_CLIENT_ID }}
+      - id: token
+        if: steps.setup.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CATALOG_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - if: steps.setup.outputs.enabled == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ steps.token.outputs.token }}
+      - if: steps.setup.outputs.enabled == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Commit as the app
+        if: steps.setup.outputs.enabled == 'true'
+        run: |
+          id="$(gh api "/users/${SLUG}%5Bbot%5D" --jq .id)"
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+        env:
+          SLUG: ${{ steps.token.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+      - if: steps.setup.outputs.enabled == 'true'
+        run: python3 -m catalog tidy --merge
+        env:
+          MERGE_TOKEN: ${{ steps.token.outputs.token }}

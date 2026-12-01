@@ -17,8 +17,8 @@ from .automerge import UPDATE_BRANCH
 from .github import GitHub, GitHubError
 from .policy import (THIRD_PARTY_WARNING, Change, check_changes, check_publisher, derivative_notes,
                      is_maintainer)
-from .records import (MAX_FILE_BYTES, RECORD_PATH, Record, clamp_description, icon_source, load_catalog,
-                      load_record, record_id, repo_parts)
+from .records import (MAX_FILE_BYTES, RECORD_PATH, Record, clamp_description, fix_kind, icon_source,
+                      load_catalog, load_record, record_id, repo_parts)
 from .report import Report
 from .verify import newer_release, verify_record
 
@@ -539,7 +539,7 @@ def cmd_automerge(args) -> int:
                               "check and the release scan passed.")
                              + " Merged automatically; it is published with the catalog's next publication.")
         bot.merge_pull(repository, number, sha, f"{pull['title']} (#{number})")
-        trim_long_descriptions(changes, number, repository, bot, report)
+        tidy_after_merge(changes, number, repository, bot, report)
         report.notice(name, f"merged: @{author} " + (("reserved a title ID" if reserving else "added another app of their own") if adds
                                                       else "moved apps to their newest release" if by_bot
                                                       else "moved their own app to its newest release"))
@@ -548,49 +548,114 @@ def cmd_automerge(args) -> int:
     return report.emit("Automatic merge", "Done.")
 
 
-TRIM_BRANCH = "catalog-update/trim-description"
+TIDY_BRANCH = "catalog-update/tidy-records"
 
 
-def trim_long_descriptions(changes: list, number: int, repository: str, bot: GitHub, report: Report) -> None:
-    """After a merge, cut to 200 characters (ending in "...") the description of a record the pull request left longer.
+def tidy_data(data: dict) -> list[str]:
+    """Correct a record in place the way loading it does; returns what was changed, for the pull request."""
+    fixed = []
+    if clamp_description(data):
+        fixed.append("description cut to 200 characters")
+    if fix_kind(data):
+        fixed.append(f"kind set to `{data['kind']}`, the one of its category `{data['category']}`")
+    return fixed
+
+
+def tidy_main(paths: list[str] | None = None) -> dict[str, tuple[str, list[str]]]:
+    """What origin/main still gets wrong: {path: (corrected file, what changed)}. Every record unless paths is given."""
+    from .updates import render
+    git("fetch", "--quiet", "origin", "main")
+    if paths is None:
+        paths = git("ls-tree", "-r", "--name-only", "origin/main", "--", "apps").split("\n")
+    found = {}
+    for path in sorted(paths):
+        if not RECORD_PATH.fullmatch(path):
+            continue
+        try:
+            data = json.loads(git_bytes("show", f"origin/main:{path}").decode("utf-8"))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        fixed = tidy_data(data) if isinstance(data, dict) else []
+        if fixed:
+            found[path] = (render(data), fixed)
+    return found
+
+
+def merge_tidy(found: dict[str, tuple[str, list[str]]], title: str, body: str, repository: str,
+               bot: GitHub) -> int:
+    """Push the corrected records on one branch, open a pull request for them and merge it as the app.
 
     A merge cannot change the files it merges, so the bot follows it with a small pull request of
-    its own, merged the same way. Anything that goes wrong here leaves the long description on
-    main, where the loaders already read only its first 200 characters."""
-    from .updates import render
+    its own. The bot cannot approve its own pull request (GitHub refuses a review by the author);
+    the repository's ruleset lets the app merge it through a pull request instead."""
+    existing = bot.open_pull(repository, TIDY_BRANCH)
+    git("checkout", "--quiet", "-B", TIDY_BRANCH, "origin/main")
+    try:
+        for path, (content, _) in found.items():
+            (ROOT / path).write_text(content, encoding="utf-8", newline="\n")
+            git("add", path)
+        git("commit", "--quiet", "-m", title)
+        git("push", "--quiet", "--force", "origin", f"{TIDY_BRANCH}:{TIDY_BRANCH}")
+        sha = git("rev-parse", "HEAD").strip()
+    finally:
+        git("checkout", "--quiet", "--detach", "origin/main")
+    if existing:    # left open by a run that could not merge it
+        pull = bot.update_pull(repository, existing["number"], title, body)
+    else:
+        pull = bot.create_pull(repository, TIDY_BRANCH, "main", title, body)
+    number = pull.get("number", (existing or {}).get("number"))
+    bot.merge_pull(repository, number, sha, title)
+    return number
+
+
+def tidy_text(found: dict[str, tuple[str, list[str]]], origin: str) -> tuple[str, str]:
+    ids = [Path(path).stem for path in found]
+    title = f"Tidy {', '.join(ids)}{origin}" if len(ids) <= 3 else f"Tidy {len(ids)} records{origin}"
+    lines = [f"- `{Path(path).stem}`: " + "; ".join(fixed) for path, (_, fixed) in found.items()]
+    body = ("Records on `main` that the catalog rules correct: only the first 200 characters of a description "
+            "count, and a category belongs to one `kind` ([Categories](docs/metadata.md#categories)).\n\n"
+            + "\n".join(lines) + "\n\nOpened and merged by the catalog bot.")
+    return title, body
+
+
+def tidy_after_merge(changes: list, number: int, repository: str, bot: GitHub, report: Report) -> None:
+    """After a merge, correct the records the pull request left with a description over 200 characters or a
+    kind that does not match its category.
+
+    Anything that goes wrong here leaves the record as merged on main: the loaders read only the first
+    200 characters, and the daily `catalog tidy` run corrects the rest."""
     name = f"pull request #{number}"
     try:
-        git("fetch", "--quiet", "origin", "main")
-        contents = {}
-        for change in changes:
-            if change.status not in ("M", "A") or not RECORD_PATH.fullmatch(change.path):
-                continue
-            try:
-                data = json.loads(git_bytes("show", f"origin/main:{change.path}").decode("utf-8"))
-            except (subprocess.CalledProcessError, ValueError):
-                continue
-            if isinstance(data, dict) and clamp_description(data):
-                contents[change.path] = render(data)
-        if not contents:
+        found = tidy_main([c.path for c in changes if c.status in ("M", "A")])
+        if not found:
             return
-        title = f"Trim the description to 200 characters (#{number})"
-        git("checkout", "--quiet", "-B", TRIM_BRANCH, "origin/main")
-        try:
-            for path, content in contents.items():
-                (ROOT / path).write_text(content, encoding="utf-8", newline="\n")
-                git("add", path)
-            git("commit", "--quiet", "-m", title)
-            git("push", "--quiet", "--force", "origin", f"{TRIM_BRANCH}:{TRIM_BRANCH}")
-            trim_sha = git("rev-parse", "HEAD").strip()
-        finally:
-            git("checkout", "--quiet", "--detach", "origin/main")
-        body = (f"The description in #{number} was longer than 200 characters; only the first 200 count. "
-                "Opened and merged by the catalog bot.")
-        trim = bot.create_pull(repository, TRIM_BRANCH, "main", title, body)
-        bot.merge_pull(repository, trim["number"], trim_sha, title)
-        report.notice(name, f"description cut to 200 characters in pull request #{trim['number']}")
+        title, body = tidy_text(found, f" (#{number})")
+        merged = merge_tidy(found, title, body, repository, bot)
+        report.notice(name, f"records corrected in pull request #{merged}")
     except (GitHubError, subprocess.CalledProcessError) as error:
-        report.warning(name, f"merged, but its description could not be cut to 200 characters: {error}")
+        report.warning(name, f"merged, but its records could not be corrected: {error}")
+
+
+def cmd_tidy(args) -> int:
+    """CI: correct every record on main whose description is over 200 characters or whose kind does not match
+    its category, with a pull request of the bot that it merges itself.
+
+    Base-branch code; it reads the records as data. Without --merge it only reports what it would change."""
+    report = Report()
+    found = tidy_main()
+    if not found:
+        return report.emit("Tidy records", "Every record on main follows the rules.")
+    for path, (_, fixed) in found.items():
+        report.notice(path, "; ".join(fixed))
+    if not args.merge:
+        return report.emit("Tidy records", "Nothing was changed (no --merge).")
+    title, body = tidy_text(found, "")
+    try:
+        number = merge_tidy(found, title, body, os.environ["GITHUB_REPOSITORY"], GitHub(os.environ["MERGE_TOKEN"]))
+        report.notice("tidy", f"corrected {len(found)} record(s) in pull request #{number}")
+    except (GitHubError, subprocess.CalledProcessError) as error:
+        report.warning("tidy", f"could not correct the records: {error}")
+    return report.emit("Tidy records", "Done.")
 
 
 # The pull request body records which release it proposes for each app.
@@ -1076,6 +1141,10 @@ def main(argv: list[str] | None = None) -> int:
     automerge = commands.add_parser("automerge", help="CI: merge a developer's release bump of their own app")
     automerge.add_argument("--merge", action="store_true", help="merge it (needs MERGE_TOKEN); otherwise only decide")
     automerge.set_defaults(func=cmd_automerge)
+
+    tidy = commands.add_parser("tidy", help="CI: correct records on main (description length, kind of the category)")
+    tidy.add_argument("--merge", action="store_true", help="open the pull request and merge it (needs MERGE_TOKEN)")
+    tidy.set_defaults(func=cmd_tidy)
 
     health = commands.add_parser("health", help="CI: re-verify listed releases (daily slice or all)")
     health.add_argument("--slice", default="all", choices=["all", "today"] + [str(n) for n in range(HEALTH_SLICES)],

@@ -41,6 +41,14 @@ CATEGORIES = {
     "tools": "Tools & tests",
     "showcases": "Showcases",
 }
+# The kind each category belongs to (docs/metadata.md, Categories). The category is the shelf the
+# app is shown on, so it decides the kind, and not the other way round.
+CATEGORY_KIND = {
+    "console-ports": "game", "pc-ports": "game", "homebrew-games": "game",
+    "emulators": "app", "streaming": "app", "video": "app", "music": "app",
+    "ai": "tool", "utilities": "tool", "tools": "tool", "showcases": "tool",
+}
+assert CATEGORY_KIND.keys() == CATEGORIES.keys() and set(CATEGORY_KIND.values()) == set(KINDS)
 # Fields a record may carry besides FIELDS; checked when present.
 # icon_member: where the icon is inside the release's ZIP, for a repository that does not commit it.
 # icon_url is then null (docs/metadata.md, Icon inside the release file).
@@ -168,6 +176,19 @@ def text_problem(value: str) -> str | None:
     if value.strip() != value:
         return "has leading or trailing whitespace"
     return None
+
+
+def fix_kind(data: dict) -> bool:
+    """Set `kind` to the one its category belongs to, in place. Returns True when it was changed.
+
+    A kind that is not one of KINDS, or a category that is not listed, is left for the field
+    checks to reject."""
+    category, kind = data.get("category"), data.get("kind")
+    expected = CATEGORY_KIND.get(category) if isinstance(category, str) else None
+    if expected is None or kind not in KINDS or kind == expected:
+        return False
+    data["kind"] = expected
+    return True
 
 
 def clamp_description(data: dict) -> bool:
@@ -333,6 +354,10 @@ def load_record(path: Path, report: Report, display: str | None = None) -> Recor
     if clamp_description(data):
         report.warning(name, f"description is longer than {MAX_LENGTH['description']} characters; "
                              "it is cut to 200, ending in '...'")
+    wrong_kind = data.get("kind")
+    if fix_kind(data):
+        report.warning(name, f"kind {wrong_kind!r} does not match category {data['category']!r}; "
+                             f"it is corrected to {data['kind']!r}")
     problems = _field_set_problems(data) or _check_fields(data)
     if not problems:
         problems.extend(filename_problems(path.stem, data))

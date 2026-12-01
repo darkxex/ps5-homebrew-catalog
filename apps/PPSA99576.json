@@ -1,14 +1,14 @@
 {
   "titleid": "PPSA99576",
   "name": "PS5SD",
-  "kind": "app",
+  "kind": "tool",
   "category": "ai",
   "description": "Stable Diffusion, SDXL and FLUX image generation on the PS5 GPU, with a web UI, A1111 and OpenAI compatible APIs and a built-in model downloader.",
   "license": "GPL-3.0",
   "author": "Darkatek7",
-  "version": "1.8.5",
+  "version": "1.11.0",
   "source_repo": "https://github.com/Darkatek7/PS5SD",
-  "artifact_url": "https://github.com/Darkatek7/PS5SD/releases/download/v1.8.5/PPSA99576.zip",
-  "sha256": "90da12138142605f43c6685454ff1f7864ec6105ff16d4730421a425e86cc35a",
-  "icon_url": "https://raw.githubusercontent.com/Darkatek7/PS5SD/v1.8.5/ps5/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Darkatek7/PS5SD/releases/download/v1.11.0/PPSA99576.zip",
+  "sha256": "1a1259f219c62ac2cd9c68da1add523654d3a2b9fad254499174480973b8d4de",
+  "icon_url": "https://raw.githubusercontent.com/Darkatek7/PS5SD/v1.11.0/ps5/app/sce_sys/icon0.png"
 }

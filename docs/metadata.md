@@ -12,8 +12,8 @@ strings; only [reservations](#reservations-coming-soon) use `null`, and
 | --- | ---: | --- |
 | `titleid` | 9 | Four uppercase letters and five digits, e.g. `PPSA01234`. Custom prefixes such as `FAKE77031` are allowed, except `CUSA` (PS4) and `NPXS` (system); such an app is listed under `shared` in the API, which ProsperoStore before 1.000.110 does not show. Must equal the start of the filename (see [Shared title IDs](#shared-title-ids)), and should equal the app's `titleId` in `sce_sys/param.json`. `PPSA99999` is reserved. |
 | `name` | 64 | Display name. Unique across the catalog, ignoring case. |
-| `kind` | 4 | `app`, `game` or `tool`. |
-| `category` | 16 | One of the keys under [Categories](#categories), such as `emulators` or `video`. |
+| `kind` | 4 | `app`, `game` or `tool`: the type shown on the submit form. It decides which categories apply, see [Categories](#categories). |
+| `category` | 16 | One of the keys under [Categories](#categories), such as `emulators` or `video`, and one that belongs to the record's `kind`. If they disagree, the category wins and the catalog corrects the `kind` ([Tidy records](automation.md#tidy-records)). |
 | `description` | 200 | One short plain-text sentence. No Markdown or HTML; it is displayed as text. |
 | `license` | 64 | SPDX identifier or expression (`GPL-3.0`, `MIT OR Apache-2.0`). Must agree with the license GitHub detects for `source_repo`. |
 | `author` | 64 | Developer or publisher name, as you want it credited. |
@@ -41,19 +41,27 @@ Every app is in exactly one category, the shelf it is shown on in the website
 and the store. Pick the one people would look in first; a reviewer may ask you
 to change it.
 
-| `category` | Shown as | For |
-| --- | --- | --- |
-| `console-ports` | Console game ports | Games from consoles, rebuilt to run natively: decompilations and recompilations. They usually need your own game data. |
-| `pc-ports` | PC game ports | Games that came from PC: released source code, open-source games and engine rewrites. |
-| `homebrew-games` | Homebrew games | Games made for the PS5. |
-| `emulators` | Emulators | Emulators and loaders for other systems. |
-| `streaming` | Game streaming | Cloud gaming and remote play. |
-| `video` | Video & TV | Video players, media centres, streaming services and their companions. |
-| `music` | Music & audio | Music players, radio and audio services. |
-| `ai` | AI | Language models and other AI that run on the console. |
-| `utilities` | Utilities | Files, launchers, backups and system helpers. |
-| `tools` | Tools & tests | Controller, screen and sound checks and tuning. |
-| `showcases` | Showcases | Tech demos and kits for developers. |
+Each category belongs to one `kind`, and the submit form offers only the
+categories of the type you pick:
+
+- `app` is for entertainment and media: emulators, game streaming, video and music.
+- `game` is for games, wherever they came from.
+- `tool` is for everything that helps you use or manage the console: utilities,
+  AI, tests and developer kits.
+
+| `kind` | `category` | Shown as | For |
+| --- | --- | --- | --- |
+| `app` | `emulators` | Emulators | Emulators and loaders for other systems. |
+| `app` | `streaming` | Game streaming | Cloud gaming and remote play. |
+| `app` | `video` | Video & TV | Video players, media centres, streaming services and their companions. |
+| `app` | `music` | Music & audio | Music players, radio and audio services. |
+| `game` | `console-ports` | Console game ports | Games from consoles, rebuilt to run natively: decompilations and recompilations. They usually need your own game data. |
+| `game` | `pc-ports` | PC game ports | Games that came from PC: released source code, open-source games and engine rewrites. |
+| `game` | `homebrew-games` | Homebrew games | Games made for the PS5. |
+| `tool` | `utilities` | Utilities | Files, launchers, browsers, backups and system helpers. |
+| `tool` | `ai` | AI | Language models and other AI that run on the console. |
+| `tool` | `tools` | Tools & tests | Controller, screen and sound checks and tuning. |
+| `tool` | `showcases` | Showcases | Tech demos and kits for developers. |
 
 ## Reservations (coming soon)
 

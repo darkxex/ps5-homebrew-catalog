@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98520",
+  "name": "FuckDLPSTeam",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "FuckDLPSTeam is a scraper for DLPSGame.",
+  "license": "MIT",
+  "author": "AngelXex",
+  "version": "1.0.3",
+  "source_repo": "https://github.com/ProsperoApps/FuckDLPSTeam",
+  "artifact_url": "https://github.com/ProsperoApps/FuckDLPSTeam/releases/download/v1.0.3/PPSA98520.zip",
+  "sha256": "5e9db81369a98e346e7f683a6de0dde8b5e95ea6356412fe6b21cf293eae0a9b",
+  "icon_url": "https://raw.githubusercontent.com/ProsperoApps/FuckDLPSTeam/18aab7ac7643437ad2cd5ba7f6b8c21ef871d9c5/app/sce_sys/icon0.png"
+}

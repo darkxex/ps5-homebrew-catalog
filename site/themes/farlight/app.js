@@ -291,9 +291,9 @@
       var newest = available.reduce(function (top, app) { return app.added > top ? app.added : top; }, "");
       var since = newest ? new Date(Date.parse(newest) - 30 * 86400000).toISOString().slice(0, 19) + "Z" : "";
       var fresh = available.filter(function (app) { return app.added && app.added >= since; }).sort(byAdded).slice(0, NEW_AND_UPDATED);
-      // Recently updated: a release published after the app was listed, newest first, and not one of the new apps.
+      // Recently updated: a release published after the app was listed, newest first; a new app that already has a newer release shows here too.
       var renewed = available.filter(function (app) {
-        return fresh.indexOf(app) < 0 && app.released && (!app.added || app.released > app.added);
+        return app.released && (!app.added || app.released > app.added);
       }).sort(byReleased).slice(0, NEW_AND_UPDATED);
       featured = available.filter(function (app) { return app.released; }).sort(byReleased).slice(0, FEATURED);
       addShelf({ title: I18N.t("shelf.new"), apps: fresh });

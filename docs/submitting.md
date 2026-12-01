@@ -26,9 +26,10 @@ then reviews and merges it.
   not only a new name, theme or icon; contribute those to the original
   project instead. Its name doesn't include the listed app's name. See the
   [review policy](review-policy.md#maintainer-review).
-- A **category**: the shelf your app is shown on, one of the eleven in
-  [Categories](metadata.md#categories). Pick the one people would look in
-  first; the reviewer may suggest another.
+- A **type** (`app`, `game` or `tool`) and a **category**: the shelf your app is
+  shown on, one of the eleven in [Categories](metadata.md#categories), each of
+  them tied to a type. Pick the one people would look in first; the reviewer
+  may suggest another.
 - A **title ID** no other listed app uses.
 - A **square icon** at a stable HTTPS URL: PNG, JPEG or WebP, **512×512
   recommended** (256×256 at least), at most 2 MiB. That is exactly the PS5's
@@ -127,7 +128,7 @@ you in with GitHub, which raises it, and asks for no permissions.
 {
   "titleid": "PPSA01234",
   "name": "Example App",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "One short sentence about the app.",
   "license": "GPL-3.0",

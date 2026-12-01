@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99842",
   "name": "Trophy Manager",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Needs Elf Arsenal running. Native PS5 trophy manager: see, unlock, lock and back up your trophies from the console, with the controller. EN/PT/ES.",
   "license": "GPL-3.0",

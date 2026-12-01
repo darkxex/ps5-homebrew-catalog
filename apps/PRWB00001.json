@@ -1,7 +1,7 @@
 {
   "titleid": "PRWB00001",
   "name": "ProsperoWeb",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "A WebKit web browser for the PS5, driven by the controller: tabs, bookmarks, video playback, an ad blocker and SponsorBlock.",
   "license": "GPL-3.0-or-later",

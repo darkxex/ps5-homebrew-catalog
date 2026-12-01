@@ -6,9 +6,9 @@
   "description": "A native Jellyfin client for jailbroken PS5: its own liquid-glass interface, hardware-decoded 4K HDR",
   "license": "GPL-3.0",
   "author": "02dnot",
-  "version": "0.7.0",
+  "version": "0.9.0",
   "source_repo": "https://github.com/02dnot/Jelly5",
-  "artifact_url": "https://github.com/02dnot/Jelly5/releases/download/v0.7.0/Jelly5-00.007.000.zip",
-  "sha256": "559e067239646ba160be370b9b91de2bee69565c154584f00de2a87adae95a57",
-  "icon_url": "https://raw.githubusercontent.com/02dnot/Jelly5/v0.7.0/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/02dnot/Jelly5/releases/download/v0.9.0/Jelly5-00.009.000.zip",
+  "sha256": "5240f8557f28ea7b877a4051bc21277872a57c5e3388c506714e47d9c5aec338",
+  "icon_url": "https://raw.githubusercontent.com/02dnot/Jelly5/v0.9.0/app/sce_sys/icon0.png"
 }

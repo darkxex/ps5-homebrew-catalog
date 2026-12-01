@@ -1,0 +1,16 @@
+{
+  "titleid": "FAKE99261",
+  "name": "PS5Upload Play",
+  "kind": "app",
+  "category": "streaming",
+  "description": "Play a friend's PS5 game on your own PS5 with your controller. Open or join Play Rooms, chat and talk with the room, and set up Remote Play from the couch.",
+  "license": "GPL-3.0-or-later",
+  "author": "phantomptr",
+  "version": "13.0.16",
+  "source_repo": "https://github.com/phantomptr/ps5upload",
+  "artifact_url": "https://github.com/phantomptr/ps5upload/releases/download/v13.0.16/PS5Upload-Play-FAKE99261-13.0.16.zip",
+  "sha256": "ffc9a846a011591a34f24872428a271a0a315fbd7eb523dbae94242796206eb1",
+  "icon_url": null,
+  "icon_member": "FAKE99261/sce_sys/icon0.png",
+  "internalOnly": true
+}

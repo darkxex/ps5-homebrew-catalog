@@ -1,0 +1,14 @@
+{
+  "titleid": "CHRM00000",
+  "name": "Chromium PS5",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Real Chromium (Debian's x86-64 build) running natively on the PS5: tabs, WebGL and WebGPU on the console GPU, Google sign-in, extensions, translate, downloads and file uploads.",
+  "license": "Unlicensed",
+  "author": "InsideMatrixDEV",
+  "version": "1.0-b70",
+  "source_repo": "https://github.com/MounirHero/Chromium-PS5",
+  "artifact_url": "https://github.com/MounirHero/Chromium-PS5/releases/download/v1.0-b70/CHRM00000.zip",
+  "sha256": "9a8cf66d41f2b3af5287ddbe1a6b36c0d306e6df6383388345030e474d28b609",
+  "icon_url": "https://raw.githubusercontent.com/MounirHero/Chromium-PS5/aef8324a3f3f7d32f1de73c375646c4db749edd8/CHRM00000/sce_sys/icon0.png"
+}
