@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98646",
+  "name": "CycleStation",
+  "kind": "app",
+  "category": "emulators",
+  "description": "A cycle-accurate Super Nintendo / Super Famicom emulator for jailbroken PS5",
+  "license": "GPL-3.0",
+  "author": "Jonathan Burtenshaw",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/JJBurtenshaw/CycleStation-PS5",
+  "artifact_url": "https://github.com/JJBurtenshaw/CycleStation-PS5/releases/download/v1.0.0/CycleStation-PS5-v1.0.0.zip",
+  "sha256": "24571c8dff18f4ff6d228fa3b82908f54dc37c1c3cd6a9a8b733f0a41b75a14b",
+  "icon_url": "https://raw.githubusercontent.com/JJBurtenshaw/CycleStation-PS5/9c0ec150dd03d21a06c8f1e99a1f9d22a4fdff30/sce_sys/icon0.png"
+}
