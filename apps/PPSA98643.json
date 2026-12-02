@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98643",
+  "name": "TurboStation",
+  "kind": "app",
+  "category": "emulators",
+  "description": "A PC Engine / TurboGrafx-16, CD-ROM² and SuperGrafx emulator for jailbroken PS5",
+  "license": "GPL-3.0",
+  "author": "Jonathan Burtenshaw",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/JJBurtenshaw/TurboStation-PS5",
+  "artifact_url": "https://github.com/JJBurtenshaw/TurboStation-PS5/releases/download/v1.0.0/TurboStation-PS5-v1.0.0.zip",
+  "sha256": "8abd879390feb3d6877152f779c56d0bb4b86896180e1a1526da38397ca30de1",
+  "icon_url": "https://raw.githubusercontent.com/JJBurtenshaw/TurboStation-PS5/bcc03329c78718f460c9729eedb6aba656162538/sce_sys/icon0.png"
+}
