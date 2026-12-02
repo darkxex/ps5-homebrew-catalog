@@ -6,9 +6,9 @@
   "description": "Xbox 360 emulator for PS5 on Xenia Canary, built from BrinooTk's PS5X360 source, adding Kinect for more games via a phone, 2x resolution, anti-aliasing and game fixes.",
   "license": "GPL-3.0",
   "author": "grzegorz2047",
-  "version": "v1.0.7",
+  "version": "v1.0.8",
   "source_repo": "https://github.com/grzegorz2047/TrinityX360",
-  "artifact_url": "https://github.com/grzegorz2047/TrinityX360/releases/download/v1.0.7/PPSA83600.zip",
-  "sha256": "13226aa8b0ecf493f40c39204cdb9781482724e24700b3f277a671e68a54040c",
-  "icon_url": "https://raw.githubusercontent.com/grzegorz2047/TrinityX360/v1.0.7/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/grzegorz2047/TrinityX360/releases/download/v1.0.8/PPSA83600.zip",
+  "sha256": "f82dac2e1f459d77d465f8989660b94e8d95ca982e8fbdc4cf70b0d54bd3274b",
+  "icon_url": "https://raw.githubusercontent.com/grzegorz2047/TrinityX360/v1.0.8/sce_sys/icon0.png"
 }
