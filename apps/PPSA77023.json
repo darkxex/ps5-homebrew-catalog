@@ -3,13 +3,13 @@
   "name": "Parasite Eve 2 PS5",
   "kind": "game",
   "category": "console-ports",
-  "description": "Discord: https://discord.gg/Yg88tHYXK. PS5 beta with Mods, optional HD rooms and app-local saves. Requires own USA discs. Console downloads remain experimental; see release notes.",
+  "description": "Discord: https://discord.gg/Yg88tHYXK. PS5 beta: Modern screen-relative stick/D-pad movement, Classic selectable, optional HD rooms and app-local saves. Requires own USA discs.",
   "license": "CC0-1.0",
   "author": "GUMMIBRI",
-  "version": "v0.3.9.7-ps5-beta",
+  "version": "v0.3.9.8-ps5-beta",
   "source_repo": "https://github.com/GUMMIBRI/parasite-eve-ii-pc",
-  "artifact_url": "https://github.com/GUMMIBRI/parasite-eve-ii-pc/releases/download/v0.3.9.7-ps5-beta/Parasite-Eve-2-PS5-0.3.9.7-beta.zip",
-  "sha256": "e12d1e84103ce01a50b998c8f8bc341597d9ac29f5ac733821c87b44d63eb635",
+  "artifact_url": "https://github.com/GUMMIBRI/parasite-eve-ii-pc/releases/download/v0.3.9.8-ps5-beta/Parasite-Eve-2-PS5-0.3.9.8-beta.zip",
+  "sha256": "50cf9a9588932750a674a65f9ea34b9c81948f4ffd621f379ff17e9f8cde7eef",
   "icon_url": null,
   "icon_member": "PPSA77023/sce_sys/icon0.png"
 }
