@@ -4,7 +4,7 @@
   "kind": "game",
   "category": "console-ports",
   "description": "Play Minecraft Bedrock Edition on your jailbroken PS5 via Hydroid Android runtime. Needs your own APK.",
-  "license": "GPL-3.0",
+  "license": "MIT",
   "author": "TheRealRexo",
   "version": "1.0.1",
   "source_repo": "https://github.com/TheRealRexo/Minecraft-Jailbroken-PS5",
