@@ -6,9 +6,9 @@
   "description": "Xbox 360 emulator for PS5, based on Xenia Edge.",
   "license": "GPL-3.0",
   "author": "AZiZ",
-  "version": "v1.1",
+  "version": "v1.3",
   "source_repo": "https://github.com/ZiZc3/XPS360",
-  "artifact_url": "https://github.com/ZiZc3/XPS360/releases/download/v1.1/PPSA93442.zip",
-  "sha256": "a930112f48dfc84d989cd8b9a11639d989fdab672adf56c54bb288c702a05665",
+  "artifact_url": "https://github.com/ZiZc3/XPS360/releases/download/v1.3/PPSA93442.zip",
+  "sha256": "dd04d80b920456b5297559537e9e6edb6ff33e540a51a344486b8328726df759",
   "icon_url": "https://raw.githubusercontent.com/ZiZc3/XPS360/aa7ee66a6c0db901d89ce96248666b2a265000ee/assets/icon0.png"
 }
