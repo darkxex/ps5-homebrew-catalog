@@ -3,7 +3,7 @@
     "name":  "BlackBox",
     "kind":  "tool",
     "category":  "utilities",
-    "description":  "A game store for jailbroken PS5.",
+    "description":  "BlackBox is a homebrew storefront and download manager developed for PS5 consoles.",
     "license":  "GPL-3.0",
     "author":  "D3ATHLY",
     "version":  "2.1.3",
