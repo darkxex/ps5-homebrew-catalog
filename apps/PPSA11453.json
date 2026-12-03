@@ -3,7 +3,7 @@
     "name":  "BlackBox",
     "kind":  "tool",
     "category":  "utilities",
-    "description":  "A game store for jailbroken PS5s: browse games and homebrew, download from your own sources, and install without a PC.",
+    "description":  "A game store for jailbroken PS5.",
     "license":  "GPL-3.0",
     "author":  "D3ATHLY",
     "version":  "2.1.3",
