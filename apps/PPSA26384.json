@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA26384",
+  "name": "Roblox",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Run Roblox (Android APK) on your jailbroken PS5 via Hydroid Android runtime. Trophies unlock automatically as you play — no login or setup required.",
+  "license": "GPL-3.0",
+  "author": "TheRealRexo",
+  "version": "1.2.0",
+  "source_repo": "https://github.com/TheRealRexo/Roblox-Jailbroken-PS5",
+  "artifact_url": "https://github.com/TheRealRexo/Roblox-Jailbroken-PS5/releases/download/v1.2.0/PPSA26384_v1.2.0.zip",
+  "sha256": "fca21f608cdb9abece49402304770f1be64c8c6d6ce65ba9bd7a33ef5ea88e70",
+  "icon_url": "https://raw.githubusercontent.com/TheRealRexo/Roblox-Jailbroken-PS5/main/app/PPSA26384/sce_sys/icon0.png"
+}
