@@ -6,9 +6,9 @@
   "description": "Run Roblox (Android APK) on your jailbroken PS5 via Hydroid Android runtime. Full native DualSense controller support built into Roblox. Needs your own APK.",
   "license": "GPL-3.0",
   "author": "TheRealRexo",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "source_repo": "https://github.com/TheRealRexo/Roblox-Jailbroken-PS5",
-  "artifact_url": "https://github.com/TheRealRexo/Roblox-Jailbroken-PS5/releases/download/v1.0.3/PPSA26384_v1.0.3.zip",
-  "sha256": "sha256:219b727e88bca4b6744d12e9f78568addd0565910b5c8223df6a05d0e2e84c51",
+  "artifact_url": "https://github.com/TheRealRexo/Roblox-Jailbroken-PS5/releases/download/v1.1.0/PPSA26384_v1.1.0.zip",
+  "sha256": "sha256:91c0e89e9a2c62db8535c91d7a8c90365276857f95f7d0b10f2649e9b2b09949",
   "icon_url": "https://raw.githubusercontent.com/TheRealRexo/Roblox-Jailbroken-PS5/main/app/PPSA26384/sce_sys/icon0.png"
 }
