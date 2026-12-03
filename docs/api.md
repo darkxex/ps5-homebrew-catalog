@@ -214,8 +214,9 @@ ignoring case.
 
 `downloads` is how many times GitHub has served the `.zip` files of the repository's
 releases, as of the build (the counts are read at most once a day), or `null` when it
-isn't known. It adds up every `.zip` asset of every release (not GitHub's automatic
-source-code archives, checksums or other files), so a new version keeps the total of
+isn't known. It adds up, across every release, the most downloaded `.zip` asset of each
+release (not GitHub's automatic source-code archives, checksums or other files; a
+release with several ZIPs counts once), so a new version keeps the total of
 the earlier ones instead of starting at zero, even when the file's name carries the
 version. It counts every download of those files, so reinstalls and downloads outside
 the store are in it: show it as "downloads", not as installs. When the list of releases can't be

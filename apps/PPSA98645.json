@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98645",
+  "name": "MegaStation",
+  "kind": "app",
+  "category": "emulators",
+  "description": "A Mega Drive / Genesis, Sega CD / Mega-CD and 32X emulator for jailbroken PS5",
+  "license": "GPL-3.0",
+  "author": "Jonathan Burtenshaw",
+  "version": "1.0.1",
+  "source_repo": "https://github.com/JJBurtenshaw/MegaStation-PS5",
+  "artifact_url": "https://github.com/JJBurtenshaw/MegaStation-PS5/releases/download/v1.0.1/MegaStation-PS5-v1.0.1.zip",
+  "sha256": "a5b1db613aca075f20f270144e7e6d3f43271cc21217e15cde1874214009e630",
+  "icon_url": "https://raw.githubusercontent.com/JJBurtenshaw/MegaStation-PS5/f8bb28423d967cbea67754925be3546068199b51/sce_sys/icon0.png"
+}
