@@ -3,12 +3,12 @@
   "name": "Minecraft Bedrock",
   "kind": "game",
   "category": "console-ports",
-  "description": "Play Minecraft Bedrock Edition on your jailbroken PS5 via Hydroid Android runtime. Needs your own APK.",
+  "description": "Play Minecraft Bedrock Edition on your jailbroken PS5 via Hydroid Android runtime. LAN multiplayer works out of the box — no manual setup needed.",
   "license": "MIT",
   "author": "TheRealRexo",
-  "version": "1.0.1",
+  "version": "1.2.1",
   "source_repo": "https://github.com/TheRealRexo/Minecraft-Jailbroken-PS5",
-  "artifact_url": "https://github.com/TheRealRexo/Minecraft-Jailbroken-PS5/releases/download/v1.0.1/PPSA26385.zip",
-  "sha256": "f7b473e5d2376ffbae2aec4de1de8f746ba2d91f3548c65dfe91c520f4d816ab",
+  "artifact_url": "https://github.com/TheRealRexo/Minecraft-Jailbroken-PS5/releases/download/v1.2.1/PPSA26385_v1.2.1.zip",
+  "sha256": "a639fae4785695c2a129a28f93925008c96fca6743d6b30751c73c358059e9e0",
   "icon_url": "https://raw.githubusercontent.com/TheRealRexo/Minecraft-Jailbroken-PS5/main/app/PPSA26385/sce_sys/icon0.png"
 }
