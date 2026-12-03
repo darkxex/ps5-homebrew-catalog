@@ -126,20 +126,20 @@ class FactsTests(unittest.TestCase):
     def test_lookup(self):
         self.assertEqual(lookup(self.record, FakeGitHub(), self.fetch), Facts(
             size=4096, released="2026-09-01T10:00:00Z", prerelease=True, content_version="01.000.020",
-            param_path="app/sce_sys/param.json", downloads_total=True, downloads_zips=True))
+            param_path="app/sce_sys/param.json", downloads_total=True, downloads_zips=True, downloads_top=True))
 
-    def test_downloads_count_the_zips_of_the_listed_release(self):
+    def test_downloads_count_the_top_zip_of_the_listed_release(self):
         github = FakeGitHub()
         github.downloads = 42
-        self.assertEqual(lookup(self.record, github, self.fetch).downloads, 141)      # 42 + 99 (other.zip)
+        self.assertEqual(lookup(self.record, github, self.fetch).downloads, 99)      # the top ZIP of the release: other.zip (99), not 42 + 99
         github.downloads = -1       # not a count
         self.assertIsNone(lookup(self.record, github, self.fetch).downloads)
 
-    def test_downloads_add_up_every_zip_of_every_release(self):
+    def test_downloads_add_up_the_top_zip_of_every_release(self):
         github = FakeGitHub()
         github.downloads = 5        # the new release has just started counting
         github.earlier = [100, 30]
-        self.assertEqual(lookup(self.record, github, self.fetch).downloads, 234)     # 5 + 99 (other.zip) + 100 + 30
+        self.assertEqual(lookup(self.record, github, self.fetch).downloads, 229)     # 99 (other.zip, the top ZIP of the new release) + 100 + 30
 
     def test_downloads_add_up_zips_whose_name_changes_with_each_release(self):
         github = FakeGitHub()
@@ -169,7 +169,7 @@ class FactsTests(unittest.TestCase):
         facts, _ = cached(self.record, None, self.cache)       # offline there is nobody to ask: nothing is claimed
         self.assertEqual(facts, Facts())
         facts, _ = cached(self.record, github, self.cache, self.fetch)
-        self.assertEqual((facts.downloads, github.calls), (106, 1))   # 7 + 99 (other.zip)
+        self.assertEqual((facts.downloads, github.calls), (99, 1))   # top ZIP of the release: other.zip
 
     def test_an_answer_cached_with_one_release_of_downloads_is_asked_again(self):
         github = FakeGitHub()
@@ -181,7 +181,19 @@ class FactsTests(unittest.TestCase):
                                      "param_path": None, "notes": None, "uploader": None, "downloads": 5,
                                      "icon_url": DATA["icon_url"]}), encoding="utf-8")      # fresh, but one release
         facts, _ = cached(self.record, github, self.cache, self.fetch)
-        self.assertEqual((facts.downloads, github.calls), (204, 1))   # 5 + 99 (other.zip) + 100
+        self.assertEqual((facts.downloads, github.calls), (199, 1))   # 99 (other.zip) + 100
+
+    def test_an_answer_cached_with_every_zip_added_up_is_asked_again(self):
+        github = FakeGitHub()
+        github.downloads = 5
+        entry = self.cache / "facts" / ("a" * 64 + ".json")
+        entry.parent.mkdir(parents=True)
+        entry.write_text(json.dumps({"size": 4096, "released": None, "prerelease": None, "content_version": None,
+                                     "param_path": None, "notes": None, "uploader": None, "downloads": 104,
+                                     "downloads_total": True, "downloads_zips": True,
+                                     "icon_url": DATA["icon_url"]}), encoding="utf-8")      # fresh, but every ZIP added up
+        facts, _ = cached(self.record, github, self.cache, self.fetch)
+        self.assertEqual((facts.downloads, github.calls), (99, 1))
 
     def test_cached_by_sha256_and_pruned_when_delisted(self):
         github = FakeGitHub()
