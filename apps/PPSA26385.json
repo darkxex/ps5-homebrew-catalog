@@ -3,12 +3,12 @@
   "name": "Minecraft Bedrock",
   "kind": "game",
   "category": "console-ports",
-  "description": "Play Minecraft Bedrock Edition on your jailbroken PS5 via Hydroid Android runtime. Full native DualSense controller support built into Minecraft PE. Needs your own APK.",
+  "description": "Play Minecraft Bedrock Edition on your jailbroken PS5 via Hydroid Android runtime. Full native DualSense controller support built into Minecraft PE. Includes Xbox Live achievement polling with on-screen QR code authentication — no APK modifications needed.",
   "license": "MIT",
   "author": "TheRealRexo",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source_repo": "https://github.com/TheRealRexo/Minecraft-Jailbroken-PS5",
-  "artifact_url": "https://github.com/TheRealRexo/Minecraft-Jailbroken-PS5/releases/download/v1.1.0/PPSA26385_v1.1.0.zip",
-  "sha256": "sha256:56f4695ae2b2ad47637d3c83a86a9f5205519cd9623e3da9ac859e10f467d813",
+  "artifact_url": "https://github.com/TheRealRexo/Minecraft-Jailbroken-PS5/releases/download/v1.2.0/PPSA26385_v1.2.0.zip",
+  "sha256": "sha256:f3abb9dd012446d96035e095e3719c6693fa77bd649c9ed28d67b255a1bc4b21",
   "icon_url": "https://raw.githubusercontent.com/TheRealRexo/Minecraft-Jailbroken-PS5/main/app/PPSA26385/sce_sys/icon0.png"
 }
