@@ -114,7 +114,7 @@ dist/
   shown as plain text. Writing happens on GitHub, through the link on the page.
   When the files can't be read the page keeps only that link.
 - **Downloads** on an app's page and its developer's page are the `download_count` GitHub keeps for the
-  `.zip` files of the repository's releases, added up across every release (so a new version keeps the
+  most downloaded `.zip` file of each of the repository's releases, added up across every release (so a new version keeps the
   total of the earlier ones, even when the file's name carries the version), read at build time with the
   release facts (so at most a day old). It counts every download of those files from GitHub, repeat
   installs and downloads outside the store included, so it is a rough sign of popularity and not the
