@@ -6,9 +6,9 @@
   "description": "The Getaway (PS2) remastered with modern graphics, reworked controls and driving, mods and online free roam; you bring your own disc image.",
   "license": "LicenseRef-SecondCoat-Freeware",
   "author": "Second Coat",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "source_repo": "https://github.com/SecondCoat/second-coat-london",
-  "artifact_url": "https://github.com/SecondCoat/second-coat-london/releases/download/v0.6.2/getaway-ps5-PPSA99020.zip",
-  "sha256": "8535e4db78c965634ab48d146f866735819e44ecbccdf96ee09da60cfdad2f64",
-  "icon_url": "https://raw.githubusercontent.com/SecondCoat/second-coat-london/v0.6.2/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/SecondCoat/second-coat-london/releases/download/v0.6.3/getaway-ps5-PPSA99020.zip",
+  "sha256": "a23072f726919a178142cb1924dc74afd61e26e4d8f1366f25fa934a9c6f845f",
+  "icon_url": "https://raw.githubusercontent.com/SecondCoat/second-coat-london/v0.6.3/sce_sys/icon0.png"
 }
