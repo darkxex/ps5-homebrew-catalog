@@ -6,10 +6,10 @@
   "description": "Native PS5 port of New Blitz 2027, a recompilation of NFL Blitz 2000 (N64). Needs your own USA v1.1 ROM; no game data included. 1.0.2 was tested on a PS5; newer builds aren't yet. Testers wanted!",
   "license": "GPL-3.0",
   "author": "Blitz Recomp",
-  "version": "v1.0.8",
+  "version": "v1.0.9",
   "source_repo": "https://github.com/blitzrecomp/newblitz",
-  "artifact_url": "https://github.com/blitzrecomp/newblitz/releases/download/v1.0.8/PPSA99961.zip",
-  "sha256": "21f4939a5da8a2079ebe5d8979682b79aea3d863bff15f839bb760faf4891b60",
+  "artifact_url": "https://github.com/blitzrecomp/newblitz/releases/download/v1.0.9/PPSA99961.zip",
+  "sha256": "e32b61612c0bd896c0fe13bc7ef1edba3fff48fcbf547504f756921526106baa",
   "icon_url": null,
   "icon_member": "PPSA99961/sce_sys/icon0.png"
 }
