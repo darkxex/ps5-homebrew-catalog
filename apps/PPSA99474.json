@@ -6,9 +6,9 @@
   "description": "Twitch for jailbroken PS5: live streams with chat, past broadcasts and clips on the console's own video decoder.",
   "license": "GPL-3.0",
   "author": "unicxrn",
-  "version": "1.1.0",
+  "version": "1.2.0-beta.1",
   "source_repo": "https://github.com/unicxrn/twispero",
-  "artifact_url": "https://github.com/unicxrn/twispero/releases/download/v1.1.0/PPSA99474.zip",
-  "sha256": "dc5bdad0ef026567bba44750d4eedaf4865a3f20db9ad04e22d8d1b9b16fa3d4",
-  "icon_url": "https://raw.githubusercontent.com/unicxrn/twispero/v1.1.0/app/projects/evoplayer/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/unicxrn/twispero/releases/download/v1.2.0-beta.1/PPSA99474.zip",
+  "sha256": "46b2b2942b92f949fb2e42d1b8d156530f048ddf4933acd469c35311933c1f92",
+  "icon_url": "https://raw.githubusercontent.com/unicxrn/twispero/v1.2.0-beta.1/app/projects/evoplayer/sce_sys/icon0.png"
 }

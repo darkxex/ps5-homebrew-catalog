@@ -6,10 +6,10 @@
   "description": "Plays your Steam games on the PS5: sign in to Steam, download your Windows games and run each one through Wine as its own title.",
   "license": "GPL-3.0",
   "author": "leolobato",
-  "version": "0.13.0-beta.2",
+  "version": "0.13.0-beta.3",
   "source_repo": "https://github.com/leolobato/playden-ps5",
-  "artifact_url": "https://github.com/leolobato/playden-ps5/releases/download/v0.13.0-beta.2/playden-ps5-0.13.0-beta.2.zip",
-  "sha256": "b85047af447dead5074d3b45609626461e43177b3b7048cf4fdd8af8bdee4d2c",
-  "icon_url": "https://raw.githubusercontent.com/leolobato/playden-ps5/v0.13.0-beta.2/sce_sys/icon0.png",
+  "artifact_url": "https://github.com/leolobato/playden-ps5/releases/download/v0.13.0-beta.3/playden-ps5-0.13.0-beta.3.zip",
+  "sha256": "a00546930b70f6d5c32b681555fce2ba98eb460589aafb340307e4c0064c48d0",
+  "icon_url": "https://raw.githubusercontent.com/leolobato/playden-ps5/v0.13.0-beta.3/sce_sys/icon0.png",
   "internalOnly": true
 }
