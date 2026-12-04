@@ -6,9 +6,9 @@
   "description": "It only does everything on your PS5 home screen. Create Folders; Custom System Fonts, Music, Avatars, Tile Icons & Wallpapers; Rearrange, Rename & Hide any Tile and much more...",
   "license": "GPL-3.0",
   "author": "lazyboy6791",
-  "version": "2.2.6",
+  "version": "2.3",
   "source_repo": "https://github.com/lazyboy6791/PS5HomeScreenManager",
-  "artifact_url": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.2.6/PPSA97979.zip",
-  "sha256": "418195f361230070cf2ba0671706e95634d74cc2f1499378c75fe60978d03f2b",
+  "artifact_url": "https://github.com/lazyboy6791/PS5HomeScreenManager/releases/download/v2.3/PPSA97979.zip",
+  "sha256": "8734fe4923891ef362ba7a58966c8186f3910ad1cf876121517109bcdf1d9420",
   "icon_url": "https://raw.githubusercontent.com/lazyboy6791/PS5HomeScreenManager/refs/heads/main/assets/icon0.png"
 }
