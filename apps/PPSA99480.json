@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99480",
+  "name": "RadioPS5",
+  "kind": "app",
+  "category": "music",
+  "description": "Play music on the radio via the internet on ps5",
+  "license": "GPL-3.0",
+  "author": "Richie133",
+  "version": "01.000.000",
+  "source_repo": "https://github.com/Richie133/RadioPS5",
+  "artifact_url": "https://github.com/Richie133/RadioPS5/releases/download/01.000.000/PPSA99480.zip",
+  "sha256": "acc40898c39364f161fc4a6dcee685c47ebda1eb3d1021e3bb97a5c0edd68e1b",
+  "icon_url": "https://raw.githubusercontent.com/Richie133/RadioPS5/b0b3ebbcf4b8534cb166111a2f9446e9070a482c/sce_sys/icon0.png"
+}
