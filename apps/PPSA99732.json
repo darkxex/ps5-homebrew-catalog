@@ -1,9 +1,9 @@
 {
   "titleid": "PPSA99732",
-  "name": "BattleHeart",
+  "name": "ChaosControl 2: Battle",
   "kind": "game",
   "category": "console-ports",
-  "description": "BattleHeart: a dedicated native PS5 port project for Sonic Adventure 2: Battle (GameCube). Early development; no playable download. Requires your own disc image. No game code or assets included.",
+  "description": "PS5 port of Sonic Adventure 2 based on the Xbox 360 edition. Requires your own supported Xbox 360 game data. The Battle add-on is optional.",
   "license": null,
   "author": "BaZZtian",
   "version": null,
