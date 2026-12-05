@@ -3,7 +3,7 @@
   "name": "ChaosControl 2: Battle",
   "kind": "game",
   "category": "console-ports",
-  "description": "PS5 port of Sonic Adventure 2 based on the Xbox 360 edition. Requires your own supported Xbox 360 game data. The Battle add-on is optional. MIT repository license. The build includes separately licensed components listed in THIRD_PARTY_NOTICES.md.",
+  "description": "PS5 port of Sonic Adventure 2 based on the Xbox 360 edition. Requires your own supported Xbox 360 game data. The Battle add-on is optional. MIT repository license. The build includes separately...",
   "license": "MIT",
   "author": "BaZZtian",
   "version": "00.002.014",
