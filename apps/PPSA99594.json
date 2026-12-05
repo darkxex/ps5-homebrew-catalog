@@ -1,7 +1,7 @@
 {
   "titleid": "PPSA99594",
   "name": "Alembic",
-  "kind": "app",
+  "kind": "tool",
   "category": "utilities",
   "description": "Converts PS5 and PS4 packages and game dumps between FPKG, exFAT, FFPKG, FFPFS and FFPFSC images, on the console or with a PC, also on SMB, NFS, WebDAV and FTP servers.",
   "license": "GPL-3.0",
