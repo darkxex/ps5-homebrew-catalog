@@ -1,8 +1,8 @@
 {
   "titleid": "PPSA92000",
   "name": "RecompStore",
-  "kind": "tool",
-  "category": "utilities",
+  "kind": "app",
+  "category": "store",
   "description": "RecompStore: the free homebrew app store for jailbroken PS5. Installs and updates recompiled game ports, emulators, apps and tools from the console. Bring your own disc.",
   "license": "GPL-3.0",
   "author": "Ripalda",
