@@ -29,6 +29,7 @@ KINDS = ("app", "game", "tool")
 # The shelves of the website and the store, in the order they are shown. A record names the key;
 # the label is what people read (docs/metadata.md, Categories).
 CATEGORIES = {
+    "store": "Stores",
     "console-ports": "Console game ports",
     "pc-ports": "PC game ports",
     "homebrew-games": "Homebrew games",
@@ -36,7 +37,6 @@ CATEGORIES = {
     "streaming": "Game streaming",
     "video": "Video & TV",
     "music": "Music & audio",
-    "store": "Stores",
     "ai": "AI",
     "utilities": "Utilities",
     "tools": "Tools & tests",

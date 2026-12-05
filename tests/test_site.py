@@ -435,7 +435,7 @@ class SiteBuildTests(unittest.TestCase):
         self.assertNotIn('data-kind="cat:emulators"', tv)  # a category without apps gets no entry
         raw = tv.split('<script type="application/json" id="tv-data">', 1)[1].split("</script>", 1)[0]
         data = json.loads(raw)
-        self.assertEqual(data["categories"][0], {"key": "console-ports", "label": "Console game ports"})
+        self.assertEqual(data["categories"][0], {"key": "store", "label": "Stores"})
         self.assertEqual({a["category_label"] for a in data["apps"]}, {"Utilities", "Homebrew games"})
         # The API carries the key as an added field: same paths, same schema.
         index = json.loads((self.out / "api" / "v1" / "index.json").read_text(encoding="utf-8"))
