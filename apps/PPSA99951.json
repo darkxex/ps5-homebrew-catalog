@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99951",
+  "name": "PS5 Center",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Remote play, parental controls and every PS5 in your home from your TV or browser. Install on several consoles, browse games, view activity, captures and console health.",
+  "license": "AGPL-3.0",
+  "author": "Console Center Studio",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/consolecenterstudio/ps5-center",
+  "artifact_url": "https://github.com/consolecenterstudio/ps5-center/releases/download/v1.0.0/PPSA99951.zip",
+  "sha256": "f3c349abece08eb550c724c634b71a91f0ba3fee442c3ca0f61ea6d77fa34ab4",
+  "icon_url": null,
+  "icon_member": "PPSA99951/sce_sys/icon0.png"
+}
