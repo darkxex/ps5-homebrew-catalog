@@ -1,8 +1,8 @@
 {
   "titleid": "PPSA98520",
   "name": "FuckDLPSTeam",
-  "kind": "tool",
-  "category": "utilities",
+  "kind": "app",
+  "category": "store",
   "description": "FuckDLPSTeam is a scraper for DLPSGame.",
   "license": "MIT",
   "author": "AngelXex",

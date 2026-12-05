@@ -1,8 +1,8 @@
 {
     "titleid":  "PPSA11453",
     "name":  "BlackBox",
-    "kind":  "tool",
-    "category":  "utilities",
+    "kind":  "app",
+    "category":  "store",
     "description":  "BlackBox is a homebrew storefront and download manager developed for PS5 consoles.",
     "license":  "GPL-3.0",
     "author":  "D3ATHLY",
