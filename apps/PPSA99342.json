@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99342",
+  "name": "Hell's Gate (PS5 Development)",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Play Dante’s Inferno on a homebrew-enabled PS5. The port includes a native renderer, PlayStation button prompts, and a launcher that prepares game data from your own Xbox 360 disc image.",
+  "license": "Unlicensed",
+  "author": "KongaTime",
+  "version": "1.3.0",
+  "source_repo": "https://github.com/KongaTime/Dantes-Inferno-PS5-Port",
+  "artifact_url": "https://github.com/KongaTime/Dantes-Inferno-PS5-Port/releases/download/v1.3.0/Dantes.Inferno.PS5.Port.V1.3.0.zip",
+  "sha256": "51dc21ce56acbc6c081f0f39dca79ca1cba604a827d3cca69156161a2cb3c33b",
+  "icon_url": "https://raw.githubusercontent.com/KongaTime/Dantes-Inferno-PS5-Port/bc62852874f75be48d07d362c7e30ce83a0961a3/ps5/sce_sys/icon0.png"
+}
