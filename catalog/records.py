@@ -46,7 +46,7 @@ CATEGORIES = {
 # app is shown on, so it decides the kind, and not the other way round.
 CATEGORY_KIND = {
     "console-ports": "game", "pc-ports": "game", "homebrew-games": "game",
-    "emulators": "app", "streaming": "app", "video": "app", "music": "app",
+    "emulators": "app", "streaming": "app", "video": "app", "music": "app", "store": "app",
     "ai": "tool", "utilities": "tool", "tools": "tool", "showcases": "tool",
 }
 assert CATEGORY_KIND.keys() == CATEGORIES.keys() and set(CATEGORY_KIND.values()) == set(KINDS)
