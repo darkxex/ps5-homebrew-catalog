@@ -3,13 +3,13 @@
   "name": "PS5 Backup Center",
   "kind": "tool",
   "category": "utilities",
-  "description": "Download, install, transfer and share games via BitTorrent and shared links. Manage libraries and back up, compare and restore saves across PS5, USB, NAS and cloud, from your TV or browser.",
+  "description": "Back up and restore your whole PS5: games, apps, saves, captures and settings. Automatic backups and simple transfers to USB, NAS, cloud or another PS5, from your TV or browser.",
   "license": "GPL-3.0",
   "author": "Console Center Studio",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "source_repo": "https://github.com/consolecenterstudio/ps5-backup-center",
-  "artifact_url": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.2.0/PPSA99950.zip",
-  "sha256": "f8622c81291659bbf33948f8055f287e0bd075d3fd2ab98b277d33b2d5838378",
+  "artifact_url": "https://github.com/consolecenterstudio/ps5-backup-center/releases/download/v3.3.0/PPSA99950.zip",
+  "sha256": "075b33238c99ae5792dd8efeefae8a025e715e0be826cd405ba9cea6a3eaeffa",
   "icon_url": null,
   "icon_member": "PPSA99950/sce_sys/icon0.png"
 }
