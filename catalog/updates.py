@@ -43,6 +43,7 @@ class Update:
     tag: str
     prerelease: bool
     notes: list[str] = field(default_factory=list)
+    replaces: str = ""              # the listed release that is gone, when this is its replacement
 
 
 def by_publication(releases: list[dict]) -> list[dict]:
@@ -245,6 +246,30 @@ def find_gone(record: Record, github: GitHub) -> str | None:
     names = {a.get("name") for a in release.get("assets", [])}
     if not names & {record.asset_name, unquote(record.asset_name)}:
         return f"the release {record.tag} no longer has {record.asset_name}"
+    return None
+
+
+def find_replacement(record: Record, github: GitHub, icon_exists=None, archive_ok=None) -> Update | None:
+    """Another published release that can stand in for a listed release that is gone, or None.
+
+    Used before an app is proposed for withdrawal: a developer who deletes a release (a broken
+    build, a re-tag) usually leaves earlier ones, and the app can stay listed on one of those. Unlike
+    find_update, older releases count, newest first; the first with a successor file, a digest and
+    (for a ZIP) an `eboot.bin` wins, under the same checks as an update.
+    """
+    if record.reserved:
+        return None
+    for release in candidate_releases(github, record.owner, record.repo, record.tag):
+        tag = release.get("tag_name", "")
+        if tag == record.tag:
+            continue    # the release is there but lost the listed file; its other files are not a replacement
+        update, _ = _propose(record, release, tag, icon_exists, archive_ok)
+        if update:
+            update.replaces = record.tag
+            kind = "an earlier" if is_older(tag, record.tag) else "a later"
+            update.notes.append(f"the listed release {record.tag} is gone; {tag} is {kind} release "
+                                f"that can still be installed, so the app can stay listed")
+            return update
     return None
 
 

@@ -10,7 +10,7 @@ import catalog.__main__ as cli
 from catalog.policy import check_publisher
 from catalog.records import Record
 from catalog.report import Report
-from catalog.updates import find_gone, find_update, is_older, is_release_bump, new_version, pick_asset
+from catalog.updates import find_gone, find_replacement, find_update, is_older, is_release_bump, new_version, pick_asset
 
 from helpers import record, reservation, write_record
 
@@ -250,6 +250,25 @@ class FindUpdateTests(unittest.TestCase):
             github = mock.Mock(repo=lambda owner, name: repo, release_by_tag=lambda owner, name, tag: found)
             self.assertEqual(find_gone(listed, github), expected)
         self.assertIsNone(find_gone(Record(Path("PPSA01234.json"), reservation(titleid="PPSA01234")), mock.Mock()))
+
+    def test_a_gone_release_is_replaced_by_an_earlier_one_before_withdrawing(self):
+        listed = Record(Path("PPSA01234.json"), OLD)
+        check = lambda releases: find_replacement(listed, FakeGitHub(releases), icon_exists=lambda url: True,
+                                                  archive_ok=lambda url, titleid: True)
+        # v0.5.0 (listed) was deleted; v0.4.0 is still there.
+        update = check([release("v0.4.0", [asset("example-0.4.0-PPSA01234.zip")])])
+        self.assertEqual((update.tag, update.data["version"], update.replaces), ("v0.4.0", "0.4.0", "v0.5.0"))
+        self.assertIn("is gone", update.notes[-1])
+        self.assertIn("an earlier", update.notes[-1])
+        # The newest release that fits wins, and one without the app's file is passed over.
+        update = check([release("v0.4.1", [asset("data.json")]),
+                        release("v0.4.0", [asset("example-0.4.0-PPSA01234.zip")])])
+        self.assertEqual(update.tag, "v0.4.0")
+        # The listed tag itself (it lost its file) and releases with no usable file give nothing.
+        self.assertIsNone(check([release("v0.5.0", [asset("other.zip")])]))
+        self.assertIsNone(check([release("v0.4.0", [asset("example-0.4.0-PPSA01234.zip", digest=None)])]))
+        self.assertIsNone(check([]))
+        self.assertIsNone(find_replacement(Record(Path("PPSA01234.json"), reservation(titleid="PPSA01234")), mock.Mock()))
 
     def test_reservations_are_skipped(self):
         self.assertEqual(self.find([], data=reservation(titleid="PPSA01234")), (None, "reservation"))

@@ -816,7 +816,7 @@ def open_removals_pr(gone: list, repository: str, github: GitHub, report: Report
 
 
 def cmd_updates(args) -> int:
-    from .updates import find_gone, find_update
+    from .updates import find_gone, find_replacement, find_update
     report = Report()
     records = load_catalog(APPS, report)
     wanted = _wanted(args.titleids)
@@ -833,6 +833,16 @@ def cmd_updates(args) -> int:
             report.warning(name, f"could not check the source: {error}")
             continue
         if lost:
+            # Before withdrawing the app, look for another release it can stay listed on.
+            try:
+                replacement = find_replacement(record, github)
+            except GitHubError as error:
+                report.warning(name, f"{lost}, and the other releases could not be checked: {error}")
+                continue
+            if replacement:
+                found.append(replacement)
+                report.warning(name, f"{lost}; proposing {replacement.tag} instead of withdrawing it")
+                continue
             gone.append((record, lost))
             report.warning(name, f"can no longer be installed: {lost}")
             continue
@@ -850,6 +860,8 @@ def cmd_updates(args) -> int:
         from . import facts
         repository = os.environ["GITHUB_REPOSITORY"]
         for update in found:
+            if update.replaces:
+                continue    # the listed release is gone, so there is no content version to compare with
             try:
                 old_version, _ = facts.find_content_version(update.record, github)
                 new_version, _ = facts.find_content_version(Record(update.record.path, update.data), github)
