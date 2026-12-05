@@ -4,7 +4,7 @@
   "kind": "game",
   "category": "console-ports",
   "description": "Experimental native PS5 port of Astral Chain. Requires a private PC build from your own game files; the public ZIP is a setup shell.",
-  "license": "GPL-3.0-or-later",
+  "license": "MIT",
   "author": "FSKiller",
   "version": "01.000.001",
   "source_repo": "https://github.com/FSKiller/Prospero-Chain",
