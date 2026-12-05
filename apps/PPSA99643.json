@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99643",
+  "name": "sm64coopdx",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "SM64CoopDX on PS5: online co-op Super Mario 64 running natively at 60 fps, with a launcher, a built-in mod browser and the PS5 keyboard. No ROM included.",
+  "license": "Unlicensed",
+  "author": "KongaTime",
+  "version": "1.2",
+  "source_repo": "https://github.com/KongaTime/SM64CoopDX-PS5-Edition",
+  "artifact_url": "https://github.com/KongaTime/SM64CoopDX-PS5-Edition/releases/download/v1.2/SM64CoopDX.PS5.Edition.V1.2.zip",
+  "sha256": "77001959dd6ad8d353b731bfee10e63b2776aa2b92a71ee5e3e0d53b72d547e4",
+  "icon_url": null,
+  "icon_member": "PPSA99643/sce_sys/icon0.png"
+}
