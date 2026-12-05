@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99477",
+  "name": "Seeker",
+  "kind": "app",
+  "category": "music",
+  "description": "Soulseek p2p for ps5\n\nDownload music and chat with others",
+  "license": "GPL-3.0",
+  "author": "Richie133",
+  "version": "01.001.000",
+  "source_repo": "https://github.com/Richie133/SeekerPS5",
+  "artifact_url": "https://github.com/Richie133/SeekerPS5/releases/download/01.001.000/PPSA99477.zip",
+  "sha256": "102da12db4b71faf4e3866edf3548c688a3906d320a70dd8c113bb1cdb0663c8",
+  "icon_url": "https://raw.githubusercontent.com/Richie133/SeekerPS5/09524623b34c65174d26870b12d95d3e3b98026e/sce_sys/icon0.png"
+}
