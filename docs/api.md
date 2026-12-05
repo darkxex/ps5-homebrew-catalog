@@ -21,6 +21,7 @@ API itself, and there is no server behind it, only files on a CDN.
 | [`/api/v1/news.json`](https://prosperostore.net/api/v1/news.json) and `news.sig` | Short messages from the catalog's maintainers, newest first, and a signature over the file | under 64 KB | show what is new; see [News](#news-newsjson) |
 | `/api/v1/icons/<TITLEID>.png` | The app's icon as PNG, at most 512 px on its longer side | varies | show the icon without a WebP decoder |
 | `/api/v1/icons/<TITLEID>-256.png` | The same, at most 256 px | varies | lists and grids |
+| `/api/v1/backdrops/<ID>.webp` | The app's own picture, the one the console shows behind it (its `pic0.dds`, or `pic1.dds`), as a WebP of at most 1920 x 1080. Only apps that ship one have it | 100 KB to a few MB | show it behind the app, as the website does; needs a WebP decoder |
 
 Sizes are uncompressed and for planning only. All JSON is UTF-8 and minified.
 An unknown title ID answers with HTTP 404 (and an HTML body, which clients
@@ -91,6 +92,8 @@ The first twelve fields after `schema` are the app's record, exactly as in
 | `page` | string | The app's page on the website. |
 | `icon` | string or null | PNG icon, at most 512 px on its longer side. |
 | `icon_small` | string or null | PNG icon, at most 256 px. Falls back to `icon` when only one size exists. |
+| `backdrop` | string or null | The address of the app's own picture (see [Files](#files)), ending in `?v=` and the first 16 characters of `backdrop_hash`. `null` when the app ships none. |
+| `backdrop_hash` | string or null | The SHA-256 of that file, 64 hexadecimal characters, in the signed JSON: check what you download against it. `null` when there is no picture. |
 | `icon_hash` | string or null | Fingerprint of the app's icon: 16 hexadecimal characters that change when, and only when, the developer's image changes. `null` when there is no icon. See [Caching icons](#caching-icons). |
 
 Rules that hold for every file:
@@ -488,6 +491,7 @@ site's header rules.
 | 3 | 2026-10-16 | Added `category` to app files (it is a record field) and index entries: the app's shelf, one of the keys in [Metadata format](metadata.md#categories). `schema` stays 3. |
 | 3 | 2026-10-05 | Added `release_notes` and `release_notes_truncated` to app files. `schema` stays 3: a released store accepts only that exact number, so it is raised with the next change that store has been prepared for. Test for the field, not for the number. |
 | 3 | 2026-10-18 | Added `id` and `conflicts_with` to app files and index entries: two different apps may share a title ID, and `id` tells them apart. `id` equals `titleid` for every app that has its title ID to itself, and `schema` stays 3. |
+| 3 | 2026-12-05 | Added `backdrop` and `backdrop_hash` to app files and index entries, and the WebP pictures under `/api/v1/backdrops/`. `schema` stays 3. |
 | 3 | 2026-10-27 | Added `owner` and `downloads` to index entries: who an app is grouped under, and how many times its release file was downloaded. `schema` stays 3. |
 
 ## Where the values come from

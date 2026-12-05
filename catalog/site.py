@@ -559,6 +559,7 @@ def safety_facts(summary: dict | None, uploader: str | None, approved: dict) -> 
 
 def write_api(root: Path, url: str, records: list[Record], report: Report, *, updated: dict[str, str], page,
               icons: dict[str, dict[int, bytes]], icon_hashes: dict[str, str], commit: str, github=None,
+              backdrops: dict[str, bytes] | None = None,
               cache: Path | None = None, known: dict | None = None, safety: dict | None = None,
               added: dict[str, str] | None = None, news: list[dict] | None = None) -> None:
     """The store API (docs/api.md): one file per app, a browse index and a version map, plus PNG icons.
@@ -594,6 +595,14 @@ def write_api(root: Path, url: str, records: list[Record], report: Report, *, up
                 (root / "icons").mkdir(parents=True, exist_ok=True)
                 (root / "icons" / f"{rid}{suffix}.png").write_bytes(content)
                 icon[size] = f"{url}icons/{rid}{suffix}.png{version}"
+        # The app's own picture (its pic0.dds or pic1.dds) as the WebP the website shows, when it has one.
+        # The address carries a short fingerprint like the icon's; the full SHA-256 is in the (signed)
+        # JSON so a client can check the file it downloads against it.
+        backdrop_file = (backdrops or {}).get(rid)
+        backdrop_hash = hashlib.sha256(backdrop_file).hexdigest() if backdrop_file else None
+        if backdrop_file:
+            (root / "backdrops").mkdir(parents=True, exist_ok=True)
+            (root / "backdrops" / f"{rid}.webp").write_bytes(backdrop_file)
         app = {
             "schema": API_SCHEMA,
             "id": record.id,
@@ -622,11 +631,13 @@ def write_api(root: Path, url: str, records: list[Record], report: Report, *, up
             "icon_small": icon.get(small) or icon.get(large),
             # Lets a client keep its copy of the icon until the developer's image changes.
             "icon_hash": icon_hashes.get(rid) if icon else None,
+            "backdrop": f"{url}backdrops/{rid}.webp?v={backdrop_hash[:16]}" if backdrop_hash else None,
+            "backdrop_hash": backdrop_hash,
         }
         _write_json(root / "apps" / f"{rid}.json", app)
         entry = ({key: app[key] for key in (
             "id", "titleid", "status", "conflicts_with", "name", "kind", "category", "description", "author", "version", "content_version", "format", "size",
-            "released", "updated", "added", "icon_small", "icon_hash")}
+            "released", "updated", "added", "icon_small", "icon_hash", "backdrop", "backdrop_hash")}
             | {"sandbox": ((safety or {}).get(rid) or {}).get("sandbox"),
                # Who the apps are grouped under (the website's developer pages): the owner of the repository, as
                # GitHub spells it; null for a reservation, which has no repository yet.
@@ -716,6 +727,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
 
     # An app's own pic0.dds (or pic1.dds), when it ships one, is the stage's picture instead of the ambient one.
     backdrops: dict[str, str] = {}
+    backdrop_files: dict[str, bytes] = {}
     if fetch_icons:
         for record in records:
             if record.reserved or record.icon_source is None:
@@ -727,6 +739,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                 continue
             if content:
                 backdrops[record.id] = assets.add(f"backdrop-{record.id}", "webp", content)
+                backdrop_files[record.id] = content
 
     # Each app's ambient picture and main colour, for the themes that show them. The colours
     # go into the stylesheet as one rule per app: the pages carry no inline styles.
@@ -1126,7 +1139,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
         json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
     write_api(root / "api" / API_VERSION, f"{site_url}{base}api/{API_VERSION}/", records, report,
-              updated=updated, icons=api_icons, icon_hashes=icon_hashes,
+              updated=updated, icons=api_icons, icon_hashes=icon_hashes, backdrops=backdrop_files,
               # A mirror of the API has no pages of its own: its `page` links go to the website.
               page=lambda r: (pages_url.rstrip("/") + f"/app/{r.id}/") if pages_url else site_url + page_url(r),
               commit=commit,

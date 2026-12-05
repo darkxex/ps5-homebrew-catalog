@@ -752,6 +752,37 @@ class BackdropTests(unittest.TestCase):
         self.assertRaises(ValueError, site.process_backdrop, b"not a picture")
 
     @unittest.skipUnless(HAVE_PILLOW, "needs Pillow")
+    def test_the_api_publishes_the_picture_for_the_app_that_has_one(self):
+        import hashlib
+        from catalog import site
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            apps = root / "apps"
+            write_record(apps, record())
+            png = IconCacheTests.PNG
+            for name, backdrop in (("with", self.dds()), ("without", None)):
+                with mock.patch.object(site.artifacts, "fetch_small", lambda url, limit: png), \
+                        mock.patch.object(site.artifacts, "fetch_backdrop", lambda data, b=backdrop: b), \
+                        mock.patch.object(site, "process_icon", lambda data: (data, "png")):
+                    site.build_site(root / name, apps, Report())
+                api = root / name / "api" / "v1"
+                app = json.loads((api / "apps" / "PPSA01234.json").read_text(encoding="utf-8"))
+                entry = json.loads((api / "index.json").read_text(encoding="utf-8"))["apps"][0]
+                if backdrop is None:
+                    self.assertIsNone(app["backdrop"])
+                    self.assertIsNone(app["backdrop_hash"])
+                    self.assertIsNone(entry["backdrop_hash"])
+                    self.assertFalse((api / "backdrops").exists())
+                    continue
+                file = (api / "backdrops" / "PPSA01234.webp").read_bytes()
+                digest = hashlib.sha256(file).hexdigest()
+                # The file is the one the website shows, and the signed JSON holds its full hash.
+                self.assertEqual(app["backdrop_hash"], digest)
+                self.assertEqual(entry["backdrop_hash"], digest)
+                self.assertTrue(app["backdrop"].endswith(f"/api/v1/backdrops/PPSA01234.webp?v={digest[:16]}"))
+                self.assertEqual(entry["backdrop"], app["backdrop"])
+
+    @unittest.skipUnless(HAVE_PILLOW, "needs Pillow")
     def test_the_stage_gets_the_picture_only_for_the_app_that_has_one(self):
         from catalog import site
         with tempfile.TemporaryDirectory() as tmp:
