@@ -3,7 +3,7 @@
 **Title ID:** <!-- e.g. PPSA01234 -->
 **New listing, update or reservation:** <!-- new / update / reservation -->
 **What the app does:** <!-- one or two sentences for the reviewer -->
-**Category:** <!-- the record's `category`: console-ports, pc-ports, homebrew-games, emulators, streaming, video, music, ai, utilities, tools or showcases -->
+**Category:** <!-- the record's `category`: console-ports, pc-ports, homebrew-games, emulators, streaming, video, music, store, ai, utilities, tools or showcases -->
 **Fork or derivative of an app in the catalog?** <!-- no / yes: which one, and what it does that the original doesn't -->
 **Is `source_repo` yours?** <!-- yes / no: no means a maintainer approves the listing by hand -->
 

@@ -36,6 +36,7 @@ CATEGORIES = {
     "streaming": "Game streaming",
     "video": "Video & TV",
     "music": "Music & audio",
+    "store": "App stores",
     "ai": "AI",
     "utilities": "Utilities",
     "tools": "Tools & tests",

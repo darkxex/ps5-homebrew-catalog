@@ -424,7 +424,7 @@ class SiteBuildTests(unittest.TestCase):
     def test_categories(self):
         self.build()
         home = (self.out / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-category="utilities" data-category-rank="8"', home)
+        self.assertIn('data-category="utilities" data-category-rank="9"', home)
         self.assertIn('data-category-label="Utilities"', home)
         self.assertIn("data-cats", home)
         page = (self.out / "app" / "PPSA04321" / "index.html").read_text(encoding="utf-8")

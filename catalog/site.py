@@ -80,7 +80,7 @@ ZIP_PEEK_URL = "https://prosperostore-zip.darkxex.workers.dev"
 # The categories the submit page offers for each kind; the listed apps follow it (docs/metadata.md, Categories).
 # The check doesn't enforce it.
 KIND_CATEGORIES = {
-    "app": ("emulators", "streaming", "video", "music"),
+    "app": ("emulators", "streaming", "video", "music", "store"),
     "game": ("console-ports", "pc-ports", "homebrew-games"),
     "tool": ("utilities", "ai", "tools", "showcases"),
 }

@@ -103,7 +103,7 @@ the app, and ignore vendored examples.
 | Field | How to decide |
 | --- | --- |
 | `name` | The `titleName` from `param.json` (drafted). Change it only to avoid a clash with an existing listing. |
-| `kind` | `game` for games, `tool` for the `utilities`, `ai`, `tools` and `showcases` categories, `app` for `emulators`, `streaming`, `video` and `music` (the table in [Categories](../metadata.md#categories)). |
+| `kind` | `game` for games, `tool` for the `utilities`, `ai`, `tools` and `showcases` categories, `app` for `emulators`, `streaming`, `video`, `music` and `store` (the table in [Categories](../metadata.md#categories)). |
 | `category` | The shelf people would look in first, from [Categories](../metadata.md#categories): a console game rebuilt from a decompilation or recompilation is `console-ports`, a game that came from PC is `pc-ports`, a game made for the PS5 is `homebrew-games`. |
 | `description` | One factual sentence, at most 200 characters, from the README. No marketing, no claims the README doesn't make, no emoji. |
 | `author` | How the developer credits themselves in the README or release notes (the draft suggests the GitHub profile name). |

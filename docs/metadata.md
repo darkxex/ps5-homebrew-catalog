@@ -44,7 +44,7 @@ to change it.
 Each category belongs to one `kind`, and the submit form offers only the
 categories of the type you pick:
 
-- `app` is for entertainment and media: emulators, game streaming, video and music.
+- `app` is for entertainment and media: emulators, game streaming, video, music and app stores.
 - `game` is for games, wherever they came from.
 - `tool` is for everything that helps you use or manage the console: utilities,
   AI, tests and developer kits.
@@ -55,6 +55,7 @@ categories of the type you pick:
 | `app` | `streaming` | Game streaming | Cloud gaming and remote play. |
 | `app` | `video` | Video & TV | Video players, media centres, streaming services and their companions. |
 | `app` | `music` | Music & audio | Music players, radio and audio services. |
+| `app` | `store` | App stores | Stores and installers for other apps and games. |
 | `game` | `console-ports` | Console game ports | Games from consoles, rebuilt to run natively: decompilations and recompilations. They usually need your own game data. |
 | `game` | `pc-ports` | PC game ports | Games that came from PC: released source code, open-source games and engine rewrites. |
 | `game` | `homebrew-games` | Homebrew games | Games made for the PS5. |
