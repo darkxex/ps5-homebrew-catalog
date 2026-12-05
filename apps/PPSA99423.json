@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99423",
+  "name": "Kid Icarus Uprising",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Kid Icarus: Uprising on a homebrew-enabled PS5 at 4K and 60 FPS, from your own copy of the game. Unofficial fan port built on UprisingHack.",
+  "license": "MIT",
+  "author": "KongaTime",
+  "version": "1.2",
+  "source_repo": "https://github.com/KongaTime/Kid-Icarus-Uprising-PS5-Port",
+  "artifact_url": "https://github.com/KongaTime/Kid-Icarus-Uprising-PS5-Port/releases/download/v1.2/PPSA99423.zip",
+  "sha256": "0f00b7d2e0501dc2d69725175d87ffc2726c93511079bcef1b10e63c7bbf2955",
+  "icon_url": null,
+  "icon_member": "PPSA99423/sce_sys/icon0.png"
+}
