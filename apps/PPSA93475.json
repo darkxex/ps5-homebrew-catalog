@@ -6,10 +6,10 @@
   "description": "Shows what is using your PS5's storage as an interactive sunburst and a sorted list, with game names and icons, and never changes anything.",
   "license": "GPL-3.0",
   "author": "leolobato",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source_repo": "https://github.com/leolobato/prospero-disk",
-  "artifact_url": "https://github.com/leolobato/prospero-disk/releases/download/v1.1.0/prospero-disk-1.1.0-PPSA93475.zip",
-  "sha256": "720590dc04d75844108315a45c59a60958a909958452fd0c7083740cd8a03692",
-  "icon_url": "https://raw.githubusercontent.com/leolobato/prospero-disk/v1.1.0/sce_sys/icon0.png",
+  "artifact_url": "https://github.com/leolobato/prospero-disk/releases/download/v1.2.0/prospero-disk-1.2.0-PPSA93475.zip",
+  "sha256": "e52b83aa88937a206685609d9b49c5625b9570ae975879c978b0fe4e8fbc7e5d",
+  "icon_url": "https://raw.githubusercontent.com/leolobato/prospero-disk/v1.2.0/sce_sys/icon0.png",
   "internalOnly": true
 }
