@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA90121",
+  "name": "Call of Duty 3",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Call of Duty 3 on PS5: Xbox 360 recompilation with an ISO launcher, up to 4K/60, mission progression and CoD3-styled achievements",
+  "license": "Unlicensed",
+  "author": "KongaTime",
+  "version": "1.0",
+  "source_repo": "https://github.com/KongaTime/Call-Of-Duty-3-PS5-Port",
+  "artifact_url": "https://github.com/KongaTime/Call-Of-Duty-3-PS5-Port/releases/download/v1.0/Call.Of.Duty.3.PS5.Port.V1.0.zip",
+  "sha256": "88fb99709d4c4e1bad025aafb3fe6924a9caa57f40cf4b41286f028108441002",
+  "icon_url": "https://raw.githubusercontent.com/KongaTime/Call-Of-Duty-3-PS5-Port/cb82b043126bf8ac3d21232baac940a45e085c0e/ps5/sce_sys/icon0.png"
+}
