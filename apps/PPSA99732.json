@@ -6,9 +6,9 @@
   "description": "PS5 port of Sonic Adventure 2 based on the Xbox 360 edition. Requires your own supported Xbox 360 game data. The Battle add-on is optional.",
   "license": null,
   "author": "BaZZtian",
-  "version": null,
+  "version": "00.002.014",
   "source_repo": null,
-  "artifact_url": null,
-  "sha256": null,
+  "artifact_url": "https://github.com/BaZZtian/ChaosControl-2-Battle/releases/download/00.002.014/PPSA99732.zip",
+  "sha256": "075bf76cb130d48b1a91310dafa5ff0c80790589276353926e00a4c799054d19",
   "icon_url": null
 }
