@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99813",
+  "name": "Prospero Chain",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Experimental native PS5 port of Astral Chain. Requires a private PC build from your own game files; the public ZIP is a setup shell.",
+  "license": "GPL-3.0-or-later",
+  "author": "FSKiller",
+  "version": "01.000.001",
+  "source_repo": "https://github.com/FSKiller/Prospero-Chain",
+  "artifact_url": "https://github.com/FSKiller/Prospero-Chain/releases/download/01.000.001/Prospero-Chain-PS5-01.000.001.zip",
+  "sha256": "0d8c91aacef9348f43c2a1f8801dd4c9a103edf0c3f08713cdfabfa46b632e8e",
+  "icon_url": "https://raw.githubusercontent.com/FSKiller/Prospero-Chain/4face88d89b9ce66707953eb8821a3cee891daca/sce_sys/icon0.png"
+}
