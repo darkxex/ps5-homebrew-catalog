@@ -6,10 +6,10 @@
   "description": "Cleans up a jailbroken PS5 like new without a reinstall: finds leftovers of games, homebrew and payloads and deletes only what you confirm.",
   "license": "GPL-3.0",
   "author": "da_Chris86",
-  "version": "1.4",
+  "version": "1.5",
   "source_repo": "https://github.com/xXBneutzerNameXx/PS5-Cleanup",
-  "artifact_url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.4/PS5Cleanup_App_1.4.zip",
-  "sha256": "23d53216bee6f47f5860b516d0b1614aa02ae118d1ac858a6b9a5910773d497b",
+  "artifact_url": "https://github.com/xXBneutzerNameXx/PS5-Cleanup/releases/download/v1.5/PS5Cleanup_App_1.5.zip",
+  "sha256": "6abbaddec245b15a79c04b8322d9f826ab46134daa54db0b6ae703788f0e3dc2",
   "icon_url": null,
   "icon_member": "PSCL00001/sce_sys/icon0.png"
 }
