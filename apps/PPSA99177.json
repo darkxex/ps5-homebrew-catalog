@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99177",
+  "name": "Orbit Store",
+  "kind": "app",
+  "category": "store",
+  "description": "A modern PS5 download manager with a native TV app, phone controls and Orbit Zero for Mac, Windows and Linux.",
+  "license": "Unlicensed",
+  "author": "saawant12",
+  "version": "1.9.7",
+  "source_repo": "https://github.com/saawant12/orbit-store-ps5",
+  "artifact_url": "https://github.com/saawant12/orbit-store-ps5/releases/download/v1.9.7/PPSA99177.zip",
+  "sha256": "733f075ba5a861b16c5ac1839bc78c106675fa3e01fc744559ce3538962d813c",
+  "icon_url": null,
+  "icon_member": "PPSA99177/sce_sys/icon0.png"
+}
