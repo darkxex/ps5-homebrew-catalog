@@ -6,9 +6,9 @@
   "description": "A launcher that shows your PS5 and PS4 games, homebrew, media apps and emulated games in one library, with box art, tabs, themes and autoboot.",
   "license": "GPL-3.0",
   "author": "XeN-Made",
-  "version": "01.200.000",
+  "version": "01.201.000",
   "source_repo": "https://github.com/XeN-Made/Orion-Media-Center",
-  "artifact_url": "https://github.com/XeN-Made/Orion-Media-Center/releases/download/01.200.000/PPSA99062.zip",
-  "sha256": "7bfb2ef0ef072ff54e12de26a642381a6eb31df2b50d9c2a3135bf8b9b120290",
-  "icon_url": "https://raw.githubusercontent.com/XeN-Made/Orion-Media-Center/01.200.000/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/XeN-Made/Orion-Media-Center/releases/download/01.201.000/PPSA99062.zip",
+  "sha256": "f8303cfe41a520daeffc7a190fdf68ad94a731665925253ed15b1b7acf79ced6",
+  "icon_url": "https://raw.githubusercontent.com/XeN-Made/Orion-Media-Center/01.201.000/sce_sys/icon0.png"
 }
