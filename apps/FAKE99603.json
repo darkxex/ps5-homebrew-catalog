@@ -1,0 +1,14 @@
+{
+  "titleid": "FAKE99603",
+  "name": "Zork I-II-III",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "Infocom's original Zork I, II and III on a native Z-machine interpreter, with a game picker, a USB keyboard and controller word menus.",
+  "license": "GPL-3.0",
+  "author": "M9k",
+  "version": "01.000.002",
+  "source_repo": "https://github.com/M9k/Zork-I-II-III-PS5",
+  "artifact_url": "https://github.com/M9k/Zork-I-II-III-PS5/releases/download/01.000.002/zork-I-II-III-ps5-01.000.002-FAKE99603.zip",
+  "sha256": "14b4857ce29f9741ba4220a4e5fa36b89671908a750a81600fc2e379195c60c1",
+  "icon_url": "https://raw.githubusercontent.com/M9k/Zork-I-II-III-PS5/01.000.002/app/sce_sys/icon0.png"
+}
