@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99058",
+  "name": "Overdrive",
+  "kind": "app",
+  "category": "store",
+  "description": "Overdrive for jailbroken PS5",
+  "license": "Unlicensed",
+  "author": "stopusingoverdrive",
+  "version": "0.2.5",
+  "source_repo": "https://github.com/overdriveps5/overdrive-releases",
+  "artifact_url": "https://github.com/overdriveps5/overdrive-releases/releases/download/v0.2.5/Overdrive-PPSA99058.zip",
+  "sha256": "665d1159e0058e14289c98074b41e62215f0b41a1aed35fd6707fdcbb4cad5dd",
+  "icon_url": null,
+  "icon_member": "PPSA99058/sce_sys/icon0.png"
+}
