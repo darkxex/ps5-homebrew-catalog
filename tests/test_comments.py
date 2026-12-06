@@ -75,6 +75,37 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(actions[1][2], "Renamed (PPSA02222)")
         self.assertIn("lock discussion #3", comments.describe(actions[3]))
 
+    def test_a_reused_title_id_gets_its_own_discussion(self):
+        # PPSA01234 was another app: its discussion (and its likes) must not carry over to the new one.
+        old = node(5, "PPSA01234", title="Old Game (PPSA01234)", likes=3)
+        old["body"] = ("Comments and likes for **Old Game**.\n\nThe catalog only lists this app; its developer "
+                       "maintains it at https://github.com/someone/old-game. Bug reports belong there.\n\n"
+                       "<!-- titleid: PPSA01234 -->")
+        records = [listed("PPSA01234")]
+        actions = comments.plan(records, comments.read_threads([old], records=records))
+        self.assertEqual([(a[0], getattr(a[1], "number", getattr(a[1], "titleid", None))) for a in actions],
+                         [("withdraw", 5), ("create", "PPSA01234")])
+        # Once the new discussion exists, it counts, whatever became of the old one.
+        new = node(9, "PPSA01234", likes=0)
+        new["body"] = comments.thread_body(records[0])
+        for nodes in ([old, new], [new, old]):
+            threads = comments.read_threads(nodes, records=records)
+            self.assertEqual((threads["PPSA01234"].number, threads["PPSA01234"].likes), (9, 0))
+            self.assertEqual(comments.plan(records, threads), [])
+        # A withdrawn, locked old discussion is left alone: only the creation remains.
+        gone = dict(old, category={"name": comments.WITHDRAWN}, locked=True)
+        actions = comments.plan(records, comments.read_threads([gone], records=records))
+        self.assertEqual([a[0] for a in actions], ["create"])
+
+    def test_a_moved_repository_or_a_new_name_keeps_the_discussion(self):
+        records = [listed("PPSA01234")]
+        moved = node(5, "PPSA01234", title="Example App (PPSA01234)", likes=7)
+        moved["body"] = comments.thread_body(listed("PPSA01234", source_repo="https://github.com/elsewhere/example-app"))
+        renamed = node(6, "PPSA01234", title="Old Name (PPSA01234)", likes=7)
+        renamed["body"] = comments.thread_body(listed("PPSA01234", name="Old Name"))
+        self.assertEqual([a[0] for a in comments.plan(records, comments.read_threads([moved], records=records))], [])
+        self.assertEqual([a[0] for a in comments.plan(records, comments.read_threads([renamed], records=records))], ["rename"])
+
     def test_nothing_to_do_and_a_hand_locked_discussion_stays_locked(self):
         self.assertEqual(comments.plan([listed()], comments.read_threads([node(1, "PPSA01234", locked=True)])), [])
 

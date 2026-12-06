@@ -27,6 +27,8 @@ MAX_TEXT = 500               # characters kept per comment
 SITE = "https://prosperostore.net"
 # The marker keeps its old name; it holds the record's id, which is the title ID for most apps.
 MARKER = re.compile(r"<!-- titleid: ([A-Z]{4}[0-9]{5}(?:-[a-z0-9-]{1,39})?) -->")
+# The repository a discussion's text names as the app's source (thread_body writes it).
+SOURCE = re.compile(r"maintains it at (\S+?)\. Bug reports belong there", re.IGNORECASE)
 PAUSE = 3.0                  # seconds between two discussions created in a row (GitHub's content limit)
 
 _URL = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
@@ -86,6 +88,14 @@ class Thread:
     likes: int = 0
     comments: int = 0
     latest: list[dict] = field(default_factory=list)
+    source: str = ""     # the source repository its text names; empty when the text does not say
+
+
+def same_source(a: str, b: str) -> bool:
+    """True when two source repository URLs name the same repository (case, a final slash and .git aside)."""
+    def norm(url: str) -> str:
+        return re.sub(r"(?:\.git)?/*$", "", url.strip()).casefold()
+    return norm(a) == norm(b)
 
 
 def read_scope(value: str) -> set[str]:
@@ -118,12 +128,34 @@ def thread_body(record: Record) -> str:
     ])
 
 
-def read_threads(nodes: list[dict], out_of_scope: frozenset[str] | set[str] = frozenset()) -> dict[str, Thread]:
-    """The discussions that carry a title ID marker, by title ID. Of two with the same one, the older counts."""
+def held_by_other_app(thread: Thread, record: Record | None) -> bool:
+    """True when a title ID's discussion was written for another app than the listed one: it names
+    another source repository and another name. An app that only moved its repository, or only
+    changed its name, keeps its discussion (and its likes)."""
+    if record is None or not thread.source or same_source(thread.source, record.data["source_repo"]):
+        return False
+    name = thread.title.removesuffix(f" ({thread.titleid})")
+    return name.casefold() != record.data["name"].casefold()
+
+
+def _rank(thread: Thread, record: Record | None) -> tuple[int, int]:
+    """Lower wins: a discussion of the listed app first, then a live one over a withdrawn one."""
+    return (int(held_by_other_app(thread, record)), int(thread.category == WITHDRAWN))
+
+
+def read_threads(nodes: list[dict], out_of_scope: frozenset[str] | set[str] = frozenset(),
+                 records: list[Record] = ()) -> dict[str, Thread]:
+    """The discussions that carry a title ID marker, by title ID.
+
+    A title ID can be reused by another app after a withdrawal, so two discussions may carry the
+    same one. The one written for the listed app counts; failing that, one that is not withdrawn;
+    and of those left, the older.
+    """
+    listed = {r.id: r for r in records if not r.reserved}
     threads: dict[str, Thread] = {}
     for node in sorted(nodes, key=lambda n: n["number"]):
         marker = MARKER.search(node.get("body") or "")
-        if not marker or marker.group(1) in threads:
+        if not marker:
             continue
         # Replies to a comment are comments too: each follows its parent, as in the discussion.
         everything = []
@@ -141,11 +173,16 @@ def read_threads(nodes: list[dict], out_of_scope: frozenset[str] | set[str] = fr
                 continue
             if len(latest) < LATEST:
                 latest.append({"author": author, "date": comment["createdAt"], "text": text})
-        threads[marker.group(1)] = Thread(
+        named = SOURCE.search(node.get("body") or "")
+        thread = Thread(
             id=node["id"], number=node["number"], url=node["url"], title=node["title"],
             titleid=marker.group(1), category=(node.get("category") or {}).get("name", ""),
             locked=bool(node.get("locked")), likes=node.get("upvoteCount") or 0,
-            comments=node["comments"]["totalCount"] + replies, latest=latest)
+            comments=node["comments"]["totalCount"] + replies, latest=latest,
+            source=named.group(1) if named else "")
+        current = threads.get(thread.titleid)
+        if current is None or _rank(thread, listed.get(thread.titleid)) < _rank(current, listed.get(thread.titleid)):
+            threads[thread.titleid] = thread
     return threads
 
 
@@ -154,11 +191,18 @@ def plan(records: list[Record], threads: dict[str, Thread]) -> list[tuple]:
 
     ("create", record), ("restore", thread), ("rename", thread, title) or ("withdraw", thread).
     A discussion a maintainer locked by hand stays locked: only the Withdrawn category is undone.
+    A discussion written for another app (another source repository and another name) belongs to an
+    app that held the title ID before: it is withdrawn, not renamed or restored, and the new app gets a discussion of its own,
+    so it starts without the old app's likes and comments.
     """
     listed = {r.id: r for r in records if not r.reserved}
     actions: list[tuple] = []
     for titleid, record in sorted(listed.items()):
         thread = threads.get(titleid)
+        if thread is not None and held_by_other_app(thread, record):
+            if thread.category != WITHDRAWN or not thread.locked:
+                actions.append(("withdraw", thread))
+            thread = None
         if thread is None:
             actions.append(("create", record))
             continue

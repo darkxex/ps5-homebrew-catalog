@@ -932,7 +932,7 @@ def cmd_comments(args) -> int:
             return report.emit("Comments", "Nothing was changed.")
         repository, categories = found
         scope = comments.read_scope(os.environ.get("COMMENTS_SCOPE", ""))
-        threads = comments.read_threads(comments.list_nodes(github, owner, name), scope)
+        threads = comments.read_threads(comments.list_nodes(github, owner, name), scope, records)
         actions = comments.plan(records, threads)
         for action in actions:
             report.notice("comments", ("" if args.sync else "would ") + comments.describe(action))
@@ -940,7 +940,7 @@ def cmd_comments(args) -> int:
             # What GitHub refuses is left for the next run, and what exists is published.
             for refused in comments.apply(actions, github, repository, categories):
                 report.warning("comments", f"{refused}; the next run tries again")
-            threads = comments.read_threads(comments.list_nodes(github, owner, name), scope)
+            threads = comments.read_threads(comments.list_nodes(github, owner, name), scope, records)
     except GitHubError as error:
         # Nothing is written: the files that are published stay as they are.
         report.error("comments", str(error))
