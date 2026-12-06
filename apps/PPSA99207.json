@@ -6,9 +6,9 @@
   "description": "A fast Web browser for the PS5 with WebGL, WebGPU, Gamepad API, hardware video decoding up to 8K, and PS VR2 video playback.",
   "license": "GPL-3.0",
   "author": "Rik Leigh",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "source_repo": "https://github.com/rikleigh/parallax-browser",
-  "artifact_url": "https://github.com/rikleigh/parallax-browser/releases/download/v0.6.0/parallax-browser-0.6.0.zip",
-  "sha256": "6e5962b1081b262308c9abd691993870af969796b9d4728cb573a0567388b318",
-  "icon_url": "https://raw.githubusercontent.com/rikleigh/parallax-browser/v0.6.0/port/webkit/apps/title/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/rikleigh/parallax-browser/releases/download/v0.6.1/parallax-browser-0.6.1.zip",
+  "sha256": "636c1ada080717173e5977d2ee09cb14b1f4ffe217f58e33a576f5dd55a39221",
+  "icon_url": "https://raw.githubusercontent.com/rikleigh/parallax-browser/v0.6.1/port/webkit/apps/title/sce_sys/icon0.png"
 }
