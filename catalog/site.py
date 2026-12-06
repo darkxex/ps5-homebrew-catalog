@@ -167,21 +167,22 @@ def last_updated(apps_dir: Path) -> dict[str, str]:
 
 
 def first_listed(apps_dir: Path) -> dict[str, str]:
-    """Map record filename to the ISO commit date of the first commit that had it: when the catalog listed it."""
+    """Map record filename to the ISO commit date that added it: when the catalog listed it.
+    A title ID can be reused after a withdrawal; only its latest addition counts, so the new app is not dated as the old one."""
     try:
         relative = apps_dir.resolve().relative_to(ROOT).as_posix()
     except ValueError:
         return {}
     if (_git("rev-parse", "--is-shallow-repository") or "").strip() == "true":
         _git("fetch", "--quiet", "--unshallow")
-    output = _git("log", "--format=%x00%cI", "--name-only", "--no-renames", "--", relative)
+    output = _git("log", "--format=%x00%cI", "--name-only", "--no-renames", "--diff-filter=A", "--", relative)
     dates: dict[str, str] = {}
     date = None
     for line in (output or "").splitlines():
         if line.startswith("\0"):
             date = line[1:]
         elif line and date:
-            dates[Path(line).name] = date   # the log runs newest first: the last one seen is the oldest
+            dates.setdefault(Path(line).name, date)   # the log runs newest first: the first one seen is the latest addition
     return dates
 
 
