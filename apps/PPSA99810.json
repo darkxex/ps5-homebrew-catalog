@@ -6,9 +6,9 @@
   "description": "Unofficial Xbox Cloud Gaming client: stream the cloud catalog, your own games and your own Xbox (Remote Play) at 1080p60 with sound, using the DualSense as an Xbox controller.",
   "license": "GPL-3.0",
   "author": "RafaelNGP",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "source_repo": "https://github.com/RafaelNGP/psbox-cloud-gaming",
-  "artifact_url": "https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v1.9.2/PPSA99810.zip",
-  "sha256": "a3b49df577335b0722a5e82727167c58d9b51c2717a9c8295437de7f6d1bc6a5",
-  "icon_url": "https://raw.githubusercontent.com/RafaelNGP/psbox-cloud-gaming/v1.9.2/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v1.9.3/PPSA99810.zip",
+  "sha256": "d27795198f041cb38e593f7ea151cc9d773996ee4f40e1aeb6a14d6351348384",
+  "icon_url": "https://raw.githubusercontent.com/RafaelNGP/psbox-cloud-gaming/v1.9.3/ps5/sce_sys/icon0.png"
 }
