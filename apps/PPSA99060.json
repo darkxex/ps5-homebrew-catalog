@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99060",
+  "name": "EarthRitu",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "A native PS5 live Earth weather app with temperature, rain, pressure and wind filters, isobars, city readings and a frosted screensaver.",
+  "license": "GPL-3.0",
+  "author": "MasterShivnath007",
+  "version": "01.200.009",
+  "source_repo": "https://github.com/MasterShivnath007/earthritu-ps5",
+  "artifact_url": "https://github.com/MasterShivnath007/earthritu-ps5/releases/download/01.200.009/PPSA99060-01.200.009.zip",
+  "sha256": "0d395d2f9f149bd975944031b92d489ce8b550d25cd95e41638c44cb8a6e7f49",
+  "icon_url": "https://raw.githubusercontent.com/MasterShivnath007/earthritu-ps5/01.200.009/sce_sys/icon0.png"
+}
