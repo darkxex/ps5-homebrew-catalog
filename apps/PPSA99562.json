@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99562",
+  "name": "Patch Radar",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Shows whether newer versions of your installed games exist, with official dates, sizes and firmware needs; it reads version data only and never downloads anything.",
+  "license": "GPL-3.0",
+  "author": "Anostraca",
+  "version": "01.000.000",
+  "source_repo": "https://github.com/Anostraca/patch-radar-ps5",
+  "artifact_url": "https://github.com/Anostraca/patch-radar-ps5/releases/download/01.000.000/PPSA99562.zip",
+  "sha256": "fc6398b9bb5052a687d1896ab66e48fa5015a2ad45ea839cb0f47ce4812fe032",
+  "icon_url": "https://raw.githubusercontent.com/Anostraca/patch-radar-ps5/01.000.000/app/sce_sys/icon0.png"
+}
