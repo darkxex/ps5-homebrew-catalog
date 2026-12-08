@@ -6,9 +6,9 @@
   "description": "Experimental native PS5 GeForce NOW client: a working, console-tested prototype with hardware decoding and GPU presentation.",
   "license": "GPL-3.0",
   "author": "OpenCloudGaming",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "source_repo": "https://github.com/OpenCloudGaming/OpenNOW-PS5",
-  "artifact_url": "https://github.com/OpenCloudGaming/OpenNOW-PS5/releases/download/0.4.0/OpenNOW-PS5-0.4.0.zip",
-  "sha256": "49e2a36f1b168cb93e2aa9f60e87b55ea59855ba6bc22b44b32e03923cdabebe",
+  "artifact_url": "https://github.com/OpenCloudGaming/OpenNOW-PS5/releases/download/0.4.1/OpenNOW-PS5-0.4.1.zip",
+  "sha256": "c41f9bba0cbe93626cc053e56c161e57b27de8fb746c9449fa3600a8a46e2267",
   "icon_url": "https://raw.githubusercontent.com/Portablelle/OpenNOW-PS5/main/sce_sys/icon0.png"
 }

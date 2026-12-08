@@ -6,9 +6,9 @@
   "description": "Unofficial Moonlight game streaming port for PS5.",
   "license": "GPL-3.0",
   "author": "LedyBacer",
-  "version": "1.000.250",
+  "version": "1.000.280",
   "source_repo": "https://github.com/BlackBearRevived/ProsperoLight",
-  "artifact_url": "https://github.com/BlackBearRevived/ProsperoLight/releases/download/1.000.250/PPSA99002.zip",
-  "sha256": "e9e083d6f1b92d96de53cc06af4b76238b1d16438f0e0f8ba5a110db90f46883",
-  "icon_url": "https://raw.githubusercontent.com/BlackBearRevived/ProsperoLight/1.000.250/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/BlackBearRevived/ProsperoLight/releases/download/1.000.280/PPSA99002.zip",
+  "sha256": "df3a664730215d12059eadbc197ca6efa9d2e040cbb53ad9992b5a926141926c",
+  "icon_url": "https://raw.githubusercontent.com/BlackBearRevived/ProsperoLight/1.000.280/sce_sys/icon0.png"
 }
