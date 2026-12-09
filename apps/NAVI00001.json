@@ -6,9 +6,9 @@
   "description": "Navidrome/OpenSubsonic music client for jailbroken PS5, featuring a minimalist liquid-glass UI, artist, album and playlist browsing, search, and gapless playback.",
   "license": "GPL-3.0-or-later",
   "author": "willindiana",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "source_repo": "https://github.com/willindiana/navi5",
-  "artifact_url": "https://github.com/willindiana/navi5/releases/download/v1.0.3/Navi5-01.000.003.zip",
-  "sha256": "43632a41b730149518ced72f83ae7fc836eef1631bb070a6abb97e40d2d324c1",
-  "icon_url": "https://raw.githubusercontent.com/willindiana/navi5/v1.0.3/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/willindiana/navi5/releases/download/v1.0.4/Navi5-01.000.004.zip",
+  "sha256": "3f13e6b99b8268ea3fcf88cc69a48d46b16636e9e7bc6c28350c5cc5240658f5",
+  "icon_url": "https://raw.githubusercontent.com/willindiana/navi5/v1.0.4/app/sce_sys/icon0.png"
 }
