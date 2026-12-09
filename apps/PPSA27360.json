@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA27360",
+  "name": "PS5NAS",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Turn your jailbroken PS5 into a multi-user NAS: SFTP, web access, encrypted private folders and a Bitwarden-compatible password manager, with no PC needed.",
+  "license": "GPL-3.0",
+  "author": "adriend1102",
+  "version": "v0.12.1",
+  "source_repo": "https://github.com/adriend1102/PS5NAS",
+  "artifact_url": "https://github.com/adriend1102/PS5NAS/releases/download/v0.12.1/PPSA27360.zip",
+  "sha256": "b86e22673a1db887c5f0818e7c3660e60a32fd7a3477c013b6fee8ef3f1beada",
+  "icon_url": "https://raw.githubusercontent.com/adriend1102/PS5NAS/v0.12.1/app/sce_sys/icon0.png"
+}
