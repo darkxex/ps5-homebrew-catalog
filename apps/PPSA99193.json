@@ -6,9 +6,9 @@
   "description": "Native PS5 port of Mario Kart World (mkw-recomp). Build the full title from your own Switch 2 dump (1.8.0 or 1.0.0) on the PS5 itself (press Triangle) or on your PC.",
   "license": "MIT AND GPL-3.0-or-later",
   "author": "exploitizm",
-  "version": "ps5-0.4.3",
+  "version": "ps5-0.5.0",
   "source_repo": "https://github.com/exploitizm/mkw-pit-stop",
-  "artifact_url": "https://github.com/exploitizm/mkw-pit-stop/releases/download/ps5-0.4.3/mkw-pit-stop-0.4.3-ps5-placeholder-PPSA99193.zip",
-  "sha256": "53f41c0014987966fb00efae9fdac2409dc105651f851507cb12a30f0e5a44ff",
-  "icon_url": "https://raw.githubusercontent.com/exploitizm/mkw-pit-stop/ps5-0.4.3/docs/images/icon0.png"
+  "artifact_url": "https://github.com/exploitizm/mkw-pit-stop/releases/download/ps5-0.5.0/mkw-pit-stop-0.5.0-ps5-placeholder-PPSA99193.zip",
+  "sha256": "f0de2a64aa1e2453949abd8b74fee50704b945c60dafd090fcbe4df47a170383",
+  "icon_url": "https://raw.githubusercontent.com/exploitizm/mkw-pit-stop/ps5-0.5.0/docs/images/icon0.png"
 }
