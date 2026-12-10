@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 from .automerge import UPDATE_BRANCH
@@ -455,7 +456,7 @@ def cmd_automerge(args) -> int:
     check and the release scan passed; their warnings don't hold it back. Whatever it
     decides, it never fails the pull request: a pull request it leaves alone waits for a maintainer.
     """
-    from .automerge import UPDATE_BOT, bump_reasons, new_app_reasons, update_pull_reasons
+    from .automerge import UPDATE_BOT, bump_reasons, comment_body, new_app_reasons, update_pull_reasons
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     pull = event["pull_request"]
     number, author, sha = pull["number"], pull["user"]["login"], pull["head"]["sha"]
@@ -513,6 +514,10 @@ def cmd_automerge(args) -> int:
     if output:
         with open(output, "a", encoding="utf-8") as handle:
             handle.write(f"eligible={'false' if reasons else 'true'}\n")
+            if reasons:
+                # What the workflow posts on the pull request; the delimiter is random so text taken from the pull request cannot end it.
+                delimiter = f"EOF-{uuid.uuid4().hex}"
+                handle.write(f"comment<<{delimiter}\n{comment_body(reasons)}\n{delimiter}\n")
     if reasons:
         for reason in reasons:
             report.notice(name, "left for a maintainer: " + reason)

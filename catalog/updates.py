@@ -319,4 +319,25 @@ def is_release_bump(old: Record, new: Record, github: GitHub, extra_fields: tupl
            if f not in BUMP_FIELDS + extra_fields):
         return False
     release = newest_release(github, new.owner, new.repo, extension=_extension(new.asset_name))
-    return bool(release) and release.get("tag_name") == new.tag
+    if release and release.get("tag_name") == new.tag:
+        return True
+    return _newest_with_successor(old, new, github)
+
+
+def _newest_with_successor(old: Record, new: Record, github: GitHub) -> bool:
+    """True when new points at the newest release that holds a successor of the listed file.
+
+    A newer release that only carries other builds (a "tester" pre-release with desktop zips, a
+    data release) does not make new stale: it is passed over exactly as the update check passes it
+    over when it proposes the release.
+    """
+    for release in candidate_releases(github, old.owner, old.repo, old.tag):
+        tag = release.get("tag_name", "")
+        if tag == old.tag:
+            return False
+        if is_older(tag, old.tag):
+            continue
+        asset, _ = pick_asset(release.get("assets", []), old.asset_name, old.tag, old.data["version"], tag)
+        if asset is not None:
+            return tag == new.tag and unquote(asset["name"]) == unquote(new.asset_name)
+    return False

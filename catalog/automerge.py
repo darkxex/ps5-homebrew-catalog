@@ -203,3 +203,72 @@ def release_bump_reasons(old: Record, new: Record, github: GitHub, author: str |
             and not in_repository(new.data["icon_url"], new)):
         reasons.append("the icon moves to an address outside the app's repository")
     return reasons
+
+
+# Starts the bot's comment on a pull request it did not merge; the workflow finds its own comment by it.
+COMMENT_MARKER = "<!-- catalog-bot:not-merged -->"
+
+# (start of the reason, what it means in plain words), tried in order.
+_PLAIN = (
+    ("it is a draft", "The pull request is a draft. Mark it ready for review when it is done."),
+    ("it does not target main", "The pull request does not target `main`."),
+    ("it changed while it was being checked", "New commits arrived while the bot was checking. The next run will check them."),
+    ("it adds a new app", "It adds a new app. A maintainer reads new apps by hand."),
+    ("it removes an app", "It removes an app. A maintainer decides removals."),
+    ("it changes a reservation", "It changes a reserved title ID. A maintainer decides those."),
+    ("it does not point at a new file", "The record still points at the same file or sha256 as before, so there is nothing new to publish."),
+    ("the record is not a regular file", "The record is a link or has an unusual file mode, not a plain file."),
+    ("the listed or the proposed record could not be read", "The bot could not read the old or the new record. Check that the JSON is valid."),
+    ("the file is not a release file", "The download is not a file of a release of the app's own repository."),
+    ("the icon moves to an address outside", "The icon now points outside the app's own repository."),
+    ("the icon is at an address outside", "The icon points outside the app's own repository."),
+    ("GitHub could not be asked", "GitHub did not answer when the bot asked about the release. Re-running the check usually fixes it."),
+    ("it changes more than the release", "Either the record changes something besides the release (name, author, repository...), "
+                                         "or the release it points at is not the newest one of the repository "
+                                         "(open the repository's Releases page to see the newest one)."),
+)
+
+
+def _plain(reason: str) -> str:
+    """The reason in plain words, or the original text when it has no plain version."""
+    if reason.endswith("."):
+        reason = reason[:-1]
+    for start, text in _PLAIN:
+        if reason.startswith(start):
+            return text
+    if " does not own " in reason:
+        return "The author of the pull request is not the owner of the app's repository."
+    if reason.startswith("it changes") and "files" in reason:
+        return "A release bump must change exactly one record; this changes several files."
+    if "which is not an app's record" in reason:
+        return "It changes a file that is not an app's record."
+    if reason.endswith("is not the catalog bot"):
+        return "The pull request does not come from the catalog bot."
+    return ""
+
+
+def _clean(text: str, limit: int = 300) -> str:
+    """Text taken from the pull request, safe to put in a comment: one line, no mentions or code fences."""
+    text = " ".join(text.replace("`", "'").split()).replace("@", "@​")
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def comment_body(reasons: list[str]) -> str:
+    """What the bot writes on a pull request it did not merge, in plain words; reasons may be empty."""
+    lines = [COMMENT_MARKER, "### The bot did not merge this pull request", "",
+             "It is not broken: the bot only merges plain release bumps by the app's own developer, and a "
+             "maintainer has been asked to look at this one.", ""]
+    if reasons:
+        lines += ["**Why the bot left it for a maintainer:**", ""]
+        for reason in reasons[:10]:
+            path, _, rest = reason.partition(": ")
+            where = f"`{_clean(path, 60)}` " if path.startswith("apps/") and rest else ""
+            reason = rest if where else reason
+            plain = _plain(reason)
+            lines.append(f"- {where}{plain or _clean(reason)}")
+            if plain:
+                lines.append(f"  - Technical reason: {_clean(reason)}")
+        if len(reasons) > 10:
+            lines.append(f"- … and {len(reasons) - 10} more")
+    lines += ["", "The details are also in the **Automatic merge** check of this pull request."]
+    return "\n".join(lines)

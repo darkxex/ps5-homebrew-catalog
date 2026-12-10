@@ -9,7 +9,8 @@ from pathlib import Path
 from unittest import mock
 
 import catalog.__main__ as cli
-from catalog.automerge import UPDATE_BOT, UPDATE_BRANCH, bump_reasons, new_app_reasons, update_pull_reasons
+from catalog.automerge import (COMMENT_MARKER, UPDATE_BOT, UPDATE_BRANCH, bump_reasons, comment_body, new_app_reasons,
+                               update_pull_reasons)
 from catalog.policy import Change
 from catalog.records import load_catalog, load_record
 from catalog.report import Report
@@ -361,3 +362,24 @@ class AutomergeCommandTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CommentBodyTests(unittest.TestCase):
+    def test_a_known_reason_is_explained_in_plain_words_with_its_record(self):
+        body = comment_body(["apps/PPSA99961.json: it changes more than the release (version, file), "
+                             "or the release is not the newest of blitzrecomp/newblitz"])
+        self.assertTrue(body.startswith(COMMENT_MARKER))
+        self.assertIn("`apps/PPSA99961.json`", body)
+        self.assertIn("is not the newest one of the repository", body)
+        self.assertIn("Technical reason:", body)
+
+    def test_text_from_the_pull_request_cannot_mention_anyone_or_break_the_markup(self):
+        body = comment_body(["it changes apps/x`y.json @victim, which is not an app's record"])
+        self.assertNotIn("@victim", body)
+        self.assertNotIn("x`y", body)
+
+    def test_an_unknown_reason_is_still_shown(self):
+        self.assertIn("something new happened", comment_body(["something new happened"]))
+
+    def test_no_reasons_still_gives_a_comment(self):
+        self.assertTrue(comment_body([]).startswith(COMMENT_MARKER))

@@ -107,6 +107,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       eligible: ${{ steps.decide.outputs.eligible }}
+      comment: ${{ steps.decide.outputs.comment }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -184,3 +185,37 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.pull_request.number }}
+      - name: Say why the bot did not merge it
+        # The reasons come from the base branch's checker; text taken from the pull request reaches
+        # this step only as data, in an environment variable. A failure here must not hide the review request.
+        continue-on-error: true
+        run: |
+          if [ -z "$COMMENT" ]; then
+            COMMENT="<!-- catalog-bot:not-merged -->"$'\n'"### The bot did not merge this pull request"$'\n\n'
+            if [ "$SUBMISSION" != "success" ]; then
+              COMMENT+="The **Validate submission** check did not pass, so the bot stopped. Open the Checks tab of this pull request to see what it found."
+            elif [ "$SCAN" != "success" ]; then
+              COMMENT+="The **Scan the release** check did not pass, so the bot stopped. Open the Checks tab of this pull request to see what it found."
+            elif [ "$BUMP" = "skipped" ]; then
+              COMMENT+="Automatic merging is paused (the repository variable AUTO_MERGE_BUMPS is false), so a maintainer merges every pull request by hand."
+            else
+              COMMENT+="The bot could not decide, so it left this pull request for a maintainer. See the **Is it a developer's release bump?** check."
+            fi
+            COMMENT+=$'\n\n'"A maintainer has been asked to review it."
+          fi
+          id="$(gh api "repos/$REPO/issues/$NUMBER/comments" --paginate \
+            --jq ".[] | select(.user.login == \"${SLUG}[bot]\" and (.body | contains(\"<!-- catalog-bot:not-merged -->\"))) | .id" | head -n 1)"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$COMMENT" > /dev/null
+          else
+            gh api "repos/$REPO/issues/$NUMBER/comments" -f body="$COMMENT" > /dev/null
+          fi
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SLUG: ${{ steps.token.outputs.app-slug }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          COMMENT: ${{ needs.bump.outputs.comment }}
+          SUBMISSION: ${{ needs.submission.result }}
+          SCAN: ${{ needs.scan.result }}
+          BUMP: ${{ needs.bump.result }}
