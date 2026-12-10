@@ -293,6 +293,21 @@ class BumpPolicyTests(unittest.TestCase):
                              release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")])])
         self.assertFalse(is_release_bump(self.old, self.new, github))
 
+    def test_a_newer_tester_prerelease_with_only_desktop_zips_does_not_stop_a_bump(self):
+        # New Blitz: v1.0.12 was followed by "tester-1.0.12-1", a pre-release with desktop zips only.
+        github = FakeGitHub([
+            release("tester-0.6.0-1", [asset("example-v0.6.0-tester1-Windows-x64.zip")], prerelease=True,
+                    published="2026-11-06T09:00:00Z"),
+            release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")], published="2026-11-06T08:00:00Z")])
+        self.assertTrue(is_release_bump(self.old, self.new, github))
+        # A newer release that does hold a successor file still stops it.
+        github = FakeGitHub([
+            release("v0.7.0", [asset("example-0.7.0-PPSA01234.zip")], published="2026-11-07T09:00:00Z"),
+            release("tester-0.6.0-1", [asset("example-v0.6.0-tester1-Windows-x64.zip")], prerelease=True,
+                    published="2026-11-06T09:00:00Z"),
+            release("v0.6.0", [asset("example-0.6.0-PPSA01234.zip")], published="2026-11-06T08:00:00Z")])
+        self.assertFalse(is_release_bump(self.old, self.new, github))
+
     def test_the_newest_release_is_found_by_publication_date_not_by_GitHubs_order(self):
         # The listed release comes first in GitHub's list, but the bump's release was published later.
         github = FakeGitHub([release("v0.5.0", [asset("example-0.5.0-PPSA01234.zip")], published="2026-11-05T01:20:10Z"),
