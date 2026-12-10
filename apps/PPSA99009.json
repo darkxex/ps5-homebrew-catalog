@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99009",
+  "name": "ProsperoLichess",
+  "kind": "game",
+  "category": "homebrew-games",
+  "description": "Native Lichess client: play online, puzzles and Lichess TV",
+  "license": "GPL-3.0",
+  "author": "BlackBearRevived",
+  "version": "1.000.000",
+  "source_repo": "https://github.com/BlackBearRevived/ProsperoLichess",
+  "artifact_url": "https://github.com/BlackBearRevived/ProsperoLichess/releases/download/1.000.000/PPSA99009.zip",
+  "sha256": "60b38c644e6425d487949071cfafb7f9059f736d5b6c8e6fbb5108f7175644b1",
+  "icon_url": "https://raw.githubusercontent.com/BlackBearRevived/ProsperoLichess/1.000.000/sce_sys/icon0.png"
+}
