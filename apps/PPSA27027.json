@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA27027",
+  "name": "SP FL 27",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "Native PS5 port of SP Football Life 2027 with custom PS5 UI, built-in Settings (1080p/1440p/4K, 120 FPS, HDR), and DualSense support. Requires kstuff-ng with SUD and your own PC copy of the game.",
+  "license": "GPL-3.0",
+  "author": "Youss Riaal",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/youss17x/SP-FL-27-PS5",
+  "artifact_url": "https://github.com/youss17x/SP-FL-27-PS5/releases/download/v1.0.0/PPSA27027-SP-FL-27-PS5.zip",
+  "sha256": "e59f54cfddefee8fb6ba5be83345e5eb61d24ce0e68f1c42d44767dc2c1ca828",
+  "icon_url": "https://raw.githubusercontent.com/youss17x/SP-FL-27-PS5/v1.0.0/assets/icon0.png"
+}
