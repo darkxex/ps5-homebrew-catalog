@@ -6,10 +6,10 @@
   "description": "Play a friend's PS5 game on your own PS5 with your controller. Open or join Play Rooms, chat and talk with the room, and set up Remote Play from the couch.",
   "license": "GPL-3.0-or-later",
   "author": "phantomptr",
-  "version": "13.1.28",
+  "version": "13.1.29",
   "source_repo": "https://github.com/phantomptr/ps5upload",
-  "artifact_url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/PS5Upload-Play-FAKE99261-13.1.28.zip",
-  "sha256": "e3409124e3a25e57d432f2bd7d4f3d54bcbc38be2c0a7047d4b821bf77d121a7",
+  "artifact_url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.29/PS5Upload-Play-FAKE99261-13.1.29.zip",
+  "sha256": "4bc91e261a3a41c2b14002da3221eff4bb589406c5c9ea73d6b32e60d194c359",
   "icon_url": null,
   "icon_member": "FAKE99261/sce_sys/icon0.png",
   "internalOnly": true
