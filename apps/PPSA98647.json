@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98647",
+  "name": "RedStation",
+  "kind": "app",
+  "category": "emulators",
+  "description": "Accurate Virtual Boy emulation for jailbroken PS5, in 3D with PS VR2 support.",
+  "license": "GPL-3.0",
+  "author": "Jonathan Burtenshaw",
+  "version": "1.0.1",
+  "source_repo": "https://github.com/JJBurtenshaw/RedStation-PS5",
+  "artifact_url": "https://github.com/JJBurtenshaw/RedStation-PS5/releases/download/v1.0.1/RedStation-PS5-v1.0.1.zip",
+  "sha256": "fba0c11408198a7b62e4faa25faa0c303a26c563be00bd3829bee1398c6faee1",
+  "icon_url": "https://raw.githubusercontent.com/JJBurtenshaw/RedStation-PS5/8bea9690d4ac0bcde1ce79b6c68beff57342e901/sce_sys/icon0.png"
+}
