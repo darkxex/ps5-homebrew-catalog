@@ -6,9 +6,9 @@
   "description": "Native internet radio for PS5: browse, search and play Radio Browser stations with a controller-first interface.",
   "license": "GPL-3.0",
   "author": "BlackBearRevived",
-  "version": "01.000.011",
+  "version": "1.000.100",
   "source_repo": "https://github.com/BlackBearRevived/ProsperoRadio",
-  "artifact_url": "https://github.com/BlackBearRevived/ProsperoRadio/releases/download/01.000.011/PPSA99001.zip",
-  "sha256": "ab379a7fbf5581da3e31067e56f3b9f44db9c9cdd15e20954d566c376b519a2c",
-  "icon_url": "https://raw.githubusercontent.com/BlackBearRevived/ProsperoRadio/01.000.011/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/BlackBearRevived/ProsperoRadio/releases/download/1.000.100/PPSA99001.zip",
+  "sha256": "449e9e98377bf8cb72a5dd8b2876d3ea46532eb6473aca726f5134e2eb2b8e25",
+  "icon_url": "https://raw.githubusercontent.com/BlackBearRevived/ProsperoRadio/1.000.100/sce_sys/icon0.png"
 }
