@@ -6,9 +6,9 @@
   "description": "A PlayStation 5 port of the Ymir Sega Saturn Emulator.",
   "license": "GPL-3.0",
   "author": "Jonathan Burtenshaw",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source_repo": "https://github.com/JJBurtenshaw/YmirStation-PS5",
-  "artifact_url": "https://github.com/JJBurtenshaw/YmirStation-PS5/releases/download/v1.0.0/YmirStation-PS5-v1.0.0.zip",
-  "sha256": "70b30cd6c0d74854daff46c788e31bacfa1174bdcfc3353f2fe5f70b66902301",
+  "artifact_url": "https://github.com/JJBurtenshaw/YmirStation-PS5/releases/download/v1.1.0/YmirStation-PS5-v1.1.0.zip",
+  "sha256": "cf4b8894023cc8515a370489002ed2518d91e222626e15380ca2989b6e633cfe",
   "icon_url": "https://raw.githubusercontent.com/JJBurtenshaw/YmirStation-PS5/d5ef7105d195b031dd96618d9cd5b8ff2a5654f8/sce_sys/icon0.png"
 }

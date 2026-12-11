@@ -6,10 +6,10 @@
   "description": "TorBox, Real-Debrid, AllDebrid browser and downloader for jailbroken PS5 (web UI, multi-connection downloads, resume, pkg installer)",
   "license": "Unlicensed",
   "author": "roieeedouek",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "source_repo": "https://github.com/roieeedouek/torbox-ps5",
-  "artifact_url": "https://github.com/roieeedouek/torbox-ps5/releases/download/v1.2.0/PPSA97630-title.zip",
-  "sha256": "22c0322aace81c5f6ab68e1c97e2e13db541379d832a8b6bfe7d01e2039427bf",
+  "artifact_url": "https://github.com/roieeedouek/torbox-ps5/releases/download/v1.2.1/PPSA97630-title.zip",
+  "sha256": "dc55f0ef21e688b3a616ac0f7ad63620d9cdc50d1ffbe09d54bb0f246833edd2",
   "icon_url": null,
   "icon_member": "PPSA97630/sce_sys/icon0.png"
 }
