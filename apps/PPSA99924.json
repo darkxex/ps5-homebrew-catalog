@@ -6,9 +6,9 @@
   "description": "FinalBurn Neo (arcade) as a native PS5 app.",
   "license": "MIT",
   "author": "MisterTemaki",
-  "version": "v2.4",
+  "version": "v2.5",
   "source_repo": "https://github.com/MisterTemaki/fbneo-ps5",
-  "artifact_url": "https://github.com/MisterTemaki/fbneo-ps5/releases/download/v2.4/FBNeoPS5-v2.4-PPSA99924.zip",
-  "sha256": "8594d2586b6d280642a4373222afb88ed830605d56cb389eb6e23dfb0b840743",
+  "artifact_url": "https://github.com/MisterTemaki/fbneo-ps5/releases/download/v2.5/FBNeoPS5-v2.5-PPSA99924.zip",
+  "sha256": "c9943b1f2e586ea1ae542e528bb0d3d1bcb4e7c915c2c9724602bc1b902b2e4b",
   "icon_url": "https://raw.githubusercontent.com/MisterTemaki/fbneo-ps5/main/ps5/app/sce_sys/icon0.png"
 }
