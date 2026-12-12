@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA58401",
+  "name": "Suds & Sorcery",
+  "kind": "game",
+  "category": "homebrew-games",
+  "description": "Suds & Sorcery: a bubble popping platformer for the PS5, with 68 levels across 5 worlds.",
+  "license": "GPL-3.0",
+  "author": "Superfurry",
+  "version": "0.23.0",
+  "source_repo": "https://github.com/RedHotBallBag/suds-and-sorcery",
+  "artifact_url": "https://github.com/RedHotBallBag/suds-and-sorcery/releases/download/v0.23.0/SudsAndSorcery-v0.23.0.zip",
+  "sha256": "c08b698f69af042eb2f4037abccd6f91f0a1b5ad18e8ec0110d9f6cef78af063",
+  "icon_url": "https://raw.githubusercontent.com/RedHotBallBag/suds-and-sorcery/b4b913a68fe591bd88518a5fa22926e8d08a2ab8/sce_sys/icon0.png"
+}
