@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA98638",
+  "name": "Daytona USA",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Native PlayStation 5 recompilation of the classic Daytona USA arcade racing experience.",
+  "license": "GPL-3.0",
+  "author": "Jonathan Burtenshaw",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/JJBurtenshaw/DaytonaUSA-PS5",
+  "artifact_url": "https://github.com/JJBurtenshaw/DaytonaUSA-PS5/releases/download/v1.0.0/daytona-installer-1.0.zip",
+  "sha256": "0dbb14409ed8af83ceb72e1bd98b4637df3bcc3da99b682e54fcc82ccae7ff18",
+  "icon_url": null,
+  "icon_member": "PPSA98638/sce_sys/icon0.png"
+}
