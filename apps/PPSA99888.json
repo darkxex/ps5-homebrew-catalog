@@ -3,12 +3,12 @@
   "name": "MHGURecomp PS5",
   "kind": "game",
   "category": "console-ports",
-  "description": "Native PlayStation 5 port of the MHGURecomp static-recompilation runtime (RADV Vulkan, 120 Hz auto-detect, native PS5 keyboard). Requires your own legal game dump built via the companion PC Helper.",
+  "description": "Native PS5 port of Monster Hunter Generations Ultimate. Up to 4K / 120 Hz, DualSense controls, native keyboard, online play, and mods. Needs your own Switch dump.",
   "license": "MIT",
   "author": "Fiqiri-Arifi",
   "version": "0.1.0",
   "source_repo": "https://github.com/Fiqiri-Arifi/MHGURecomp-PS5",
   "artifact_url": "https://github.com/Fiqiri-Arifi/MHGURecomp-PS5/releases/download/v0.1.0/PPSA99888-v0.1.0.zip",
   "sha256": "b15530f24e54e938e53e7a2bce525976210d01b46c71948758184e921d737d27",
-  "icon_url": "https://raw.githubusercontent.com/Fiqiri-Arifi/MHGURecomp-PS5/v0.1.0/ps5/sce_sys/icon0.png"
+  "icon_url": "https://raw.githubusercontent.com/Fiqiri-Arifi/MHGURecomp-PS5/ad789d0206addb5260287ff8bb681374990fcfa5/ps5/sce_sys/icon0.png"
 }
