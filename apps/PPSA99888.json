@@ -6,9 +6,9 @@
   "description": "Native PS5 port of Monster Hunter Generations Ultimate (up to 4K/120 Hz, DualSense, online play, mods). Requires the PC Helper from our GitHub release to add your Switch dump.",
   "license": "MIT",
   "author": "Fiqiri-Arifi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "source_repo": "https://github.com/Fiqiri-Arifi/MHGURecomp-PS5",
-  "artifact_url": "https://github.com/Fiqiri-Arifi/MHGURecomp-PS5/releases/download/v0.1.0/PPSA99888-v0.1.0.zip",
-  "sha256": "b15530f24e54e938e53e7a2bce525976210d01b46c71948758184e921d737d27",
-  "icon_url": "https://raw.githubusercontent.com/Fiqiri-Arifi/MHGURecomp-PS5/ad789d0206addb5260287ff8bb681374990fcfa5/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Fiqiri-Arifi/MHGURecomp-PS5/releases/download/v0.1.1/PPSA99888-v0.1.1.zip",
+  "sha256": "c0f98276c2860939f3b666c9f865dd8d79f7e6b0185fd1cde7f869035b488024",
+  "icon_url": "https://raw.githubusercontent.com/Fiqiri-Arifi/MHGURecomp-PS5/v0.1.1/ps5/sce_sys/icon0.png"
 }
