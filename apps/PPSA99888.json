@@ -4,7 +4,7 @@
   "kind": "game",
   "category": "console-ports",
   "description": "Native PlayStation 5 port of the MHGURecomp static-recompilation runtime (RADV Vulkan, 120 Hz auto-detect, native PS5 keyboard). Requires your own legal game dump built via the companion PC Helper.",
-  "license": "GPL-3.0",
+  "license": "MIT",
   "author": "Fiqiri-Arifi",
   "version": "0.1.0",
   "source_repo": "https://github.com/Fiqiri-Arifi/MHGURecomp-PS5",
