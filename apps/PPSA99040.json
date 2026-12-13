@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99040",
+  "name": "AlQuran",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Read and recite the complete Quran on your TV: 114 surahs in Arabic with Yasser Ad-Dussary verse-by-verse audio, search, bookmarks and day/night themes.",
+  "license": "GPL-3.0",
+  "author": "Zahir Ali",
+  "version": "01.000.001",
+  "source_repo": "https://github.com/jet2230/ps5-al-quran",
+  "artifact_url": "https://github.com/jet2230/ps5-al-quran/releases/download/01.000.001/PPSA99040.zip",
+  "sha256": "2d36bbbca469385de06faffbf922d25c4345d935712c0c778023f5ff0d7f6394",
+  "icon_url": "https://raw.githubusercontent.com/jet2230/ps5-al-quran/01.000.001/sce_sys/icon0.png"
+}
