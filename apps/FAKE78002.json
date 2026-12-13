@@ -1,0 +1,14 @@
+{
+  "titleid": "FAKE78002",
+  "name": "Playmuth",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Playmuth runs the Azimuth engine on PS5 as a native app. With it, you can run Forza Horizon 2 and Forza Horizon 3 in 4K, MSAA 4x and 60 FPS on PS5.",
+  "license": "GPL-3.0",
+  "author": "Gabriel Silla",
+  "version": "1.63",
+  "source_repo": "https://github.com/GabrielSilla/Playmuth",
+  "artifact_url": "https://github.com/GabrielSilla/Playmuth/releases/download/v1.63/Playmuth-1.63.zip",
+  "sha256": "843cd85ef2b59560c183843093b05a333f5f198d769b073a84b0755f314a16d8",
+  "icon_url": "https://raw.githubusercontent.com/GabrielSilla/Playmuth/e39337cea008b3e2e18363dc8fd8048a09568570/title/sce_sys/icon0.png"
+}

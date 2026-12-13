@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99587",
+  "name": "PS5 PC Game Launcher",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Launches your Steam, Epic, GOG and local Windows PC games natively on a jailbroken PS5, with QR sign-in, a private library and DualSense controls.",
+  "license": "GPL-3.0-or-later",
+  "author": "sysophelper",
+  "version": "1.4.0",
+  "source_repo": "https://github.com/sysophelper-droid/ps5pcgl",
+  "artifact_url": "https://github.com/sysophelper-droid/ps5pcgl/releases/download/v1.4.0/PPSA99587-1.4.0.zip",
+  "sha256": "a2e6105c7872b8ae1eb837b58641511b22cc01d8e6e7b271e711400802d97781",
+  "icon_url": "https://raw.githubusercontent.com/sysophelper-droid/ps5pcgl/v1.4.0/packaging/sce_sys/icon0.png"
+}
