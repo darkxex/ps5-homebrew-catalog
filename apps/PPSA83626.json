@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA83626",
+  "name": "Debrid Manager",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Your TorBox, Real-Debrid and Premiumize cloud on the PS5: browse, download, unpack and install with the controller. Downloads keep going with the app closed.",
+  "license": "MIT",
+  "author": "JohninNL",
+  "version": "2.0.1",
+  "source_repo": "https://github.com/Debrid-Manager/debrid-manager-ps5",
+  "artifact_url": "https://github.com/Debrid-Manager/debrid-manager-ps5/releases/download/v2.0.1/PPSA83626.zip",
+  "sha256": "c7da346b71c46f37918e851fe3b7489012ecf326ef607edfa8f3099288fc7cc1",
+  "icon_url": "https://raw.githubusercontent.com/Debrid-Manager/debrid-manager-ps5/v2.0.1/title/ps5/sce_sys/icon0.png",
+  "internalOnly": true
+}
