@@ -3,7 +3,7 @@
   "name": "MHGURecomp PS5",
   "kind": "game",
   "category": "console-ports",
-  "description": "Native PS5 port of Monster Hunter Generations Ultimate. Up to 4K / 120 Hz, DualSense controls, native keyboard, online play, and mods. Needs your own Switch dump.",
+  "description": "Native PS5 port of Monster Hunter Generations Ultimate (up to 4K/120 Hz, DualSense, online play, mods). Requires the PC Helper from our GitHub release to add your Switch dump.",
   "license": "MIT",
   "author": "Fiqiri-Arifi",
   "version": "0.1.0",
