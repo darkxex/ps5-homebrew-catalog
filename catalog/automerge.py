@@ -26,6 +26,9 @@ UPDATE_BRANCH = "catalog-update/all"
 # Fields a developer who owns the repository may also change in a release bump.
 OWNER_FIELDS = ("description", "license", "internalOnly")
 
+# Fields the owner may correct without a new release: the text of the record and its icon.
+CORRECTION_FIELDS = OWNER_FIELDS + ("icon_url",)
+
 
 def owns(author: str, record: Record, github: GitHub) -> bool:
     """True when the author is the owner of the app's repository, or a public member of the owning organization."""
@@ -192,9 +195,9 @@ def release_bump_reasons(old: Record, new: Record, github: GitHub, author: str |
     except GitHubError as error:
         return [f"GitHub could not be asked: {error}"]
     same_file = old.data["sha256"] == new.data["sha256"] or old.data["artifact_url"] == new.data["artifact_url"]
-    # An owner may correct the description or license of the release already listed.
-    corrects_text = author is not None and any(old.data.get(f) != new.data.get(f) for f in OWNER_FIELDS)
-    without_text = lambda data: {k: v for k, v in data.items() if k not in OWNER_FIELDS}
+    # An owner may correct the description, license or icon of the release already listed.
+    corrects_text = author is not None and any(old.data.get(f) != new.data.get(f) for f in CORRECTION_FIELDS)
+    without_text = lambda data: {k: v for k, v in data.items() if k not in CORRECTION_FIELDS}
     if same_file and not (corrects_text and without_text(old.data) == without_text(new.data)):
         reasons.append("it does not point at a new file")
     if not new.data["artifact_url"].startswith(new.data["source_repo"].rstrip("/") + "/releases/download/"):

@@ -88,6 +88,24 @@ class BumpReasonsTests(unittest.TestCase):
                          ["@stranger does not own example/example-app"])
         self.assertEqual(self.reasons(old=old, new=old), ["it does not point at a new file"])
 
+    def test_the_owner_may_correct_the_description_and_the_icon_of_the_release_already_listed(self):
+        old = self.load("old", record(**NEW))
+        icon = "https://raw.githubusercontent.com/example/example-app/ad789d0206addb5260287ff8bb681374990fcfa5/sce_sys/icon0.png"
+        new = self.load("new", record(**{**NEW, "description": "Another sentence about the app.", "icon_url": icon}))
+        self.assertEqual(self.reasons(old=old, new=new), [])
+        self.assertEqual(self.reasons(old=old, new=new, author="stranger"),
+                         ["@stranger does not own example/example-app"])
+
+    def test_an_icon_correction_outside_the_repository_is_left_for_a_maintainer(self):
+        old = self.load("old", record(**NEW))
+        new = self.load("new", record(**{**NEW, "icon_url": "https://raw.githubusercontent.com/other/place/main/icon0.png"}))
+        self.assertEqual(self.reasons(old=old, new=new), ["the icon moves to an address outside the app's repository"])
+
+    def test_a_correction_that_also_changes_something_else_is_left_for_a_maintainer(self):
+        old = self.load("old", record(**NEW))
+        new = self.load("new", record(**{**NEW, "description": "Another sentence about the app.", "sha256": "a" * 64}))
+        self.assertIn("it does not point at a new file", self.reasons(old=old, new=new))
+
     def test_a_release_that_is_not_the_newest_is_left_for_a_maintainer(self):
         self.assertIn("not the newest", self.reasons(hub=github(newest="01.000.020"))[0])
 
