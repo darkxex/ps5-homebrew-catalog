@@ -3,12 +3,12 @@
   "name": "SP FL 27",
   "kind": "game",
   "category": "pc-ports",
-  "description": "Runs the PC version of SP Football Life 2027 on PS5 via prospero-win with custom UI, built-in Settings (1080p-4K, 120 FPS, HDR), and DualSense. Needs kstuff-ng (SUD) & your game files.",
+  "description": "Runs SP Football Life 2027 on PS5 with built-in Sider (L3+R3), NOBK & PESBUL Online, PS5 Keyboard, Quick Launch, FL Switcher, Patch Installer, SSD Copy, and 4K/120 FPS settings. Needs kstuff SUD.",
   "license": "GPL-3.0",
   "author": "Youss Riaal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source_repo": "https://github.com/youss17x/SP-FL-27-PS5",
-  "artifact_url": "https://github.com/youss17x/SP-FL-27-PS5/releases/download/v1.0.0/PPSA27027-SP-FL-27-PS5.zip",
-  "sha256": "e59f54cfddefee8fb6ba5be83345e5eb61d24ce0e68f1c42d44767dc2c1ca828",
-  "icon_url": "https://raw.githubusercontent.com/youss17x/SP-FL-27-PS5/v1.0.0/assets/icon0.png"
+  "artifact_url": "https://github.com/youss17x/SP-FL-27-PS5/releases/download/v1.1.0/PPSA27027-SP-FL-27-PS5.zip",
+  "sha256": "cec9bd995b75ac46ad9a13e79e60b9223a518a3921bba4b6a84ca09ef427fcb1",
+  "icon_url": "https://raw.githubusercontent.com/youss17x/SP-FL-27-PS5/v1.1.0/assets/icon0.png"
 }
