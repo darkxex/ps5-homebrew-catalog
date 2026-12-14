@@ -3,7 +3,7 @@
   "name": "ProsperoBlox",
   "kind": "app",
   "category": "emulators",
-  "description": "Runs the native Android Roblox client on a jailbroken PS5 from your own arm64 APK or XAPK (not included), with keyboard and mouse support, a frame-rate counter and a 720p performance mode for heavy places. Built on the Hydroid Android loader.",
+  "description": "Runs the native Android Roblox client on a jailbroken PS5 from your own arm64 APK or XAPK (not included), with keyboard and mouse support, a frame-rate counter and a 720p performance mode for heavy...",
   "license": "GPL-3.0",
   "author": "grfn",
   "version": "v1.0.2",
