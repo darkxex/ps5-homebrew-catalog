@@ -3,12 +3,12 @@
   "name": "Noble Quran PS5",
   "kind": "tool",
   "category": "utilities",
-  "description": "Read and recite the complete Quran on your TV: 114 surahs in Arabic with Yasser Ad-Dussary verse-by-verse audio, search, bookmarks and day/night themes.",
+  "description": "Read and recite the complete Quran on your TV: 114 surahs in Arabic, 114 translation languages, word-by-word recitation highlighting, search, bookmarks and day/night themes.",
   "license": "GPL-3.0",
   "author": "Zahir Ali",
-  "version": "01.000.005",
+  "version": "01.000.006",
   "source_repo": "https://github.com/jet2230/ps5-al-quran",
-  "artifact_url": "https://github.com/jet2230/ps5-al-quran/releases/download/01.000.005/PPSA99040.zip",
-  "sha256": "f6576e9c99dc68b09c65ca548e049babef131de212dd1bca2a8b9a9db4ddf0f4",
-  "icon_url": "https://raw.githubusercontent.com/jet2230/ps5-al-quran/01.000.005/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/jet2230/ps5-al-quran/releases/download/01.000.006/PPSA99040.zip",
+  "sha256": "198f66913bf360e6801b6e2337cc106ecb9351ba5ed948af9bcb9b87fe9b1d17",
+  "icon_url": "https://raw.githubusercontent.com/jet2230/ps5-al-quran/01.000.006/sce_sys/icon0.png"
 }
