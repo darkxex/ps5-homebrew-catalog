@@ -3,12 +3,12 @@
   "name": "ProsperoBlox",
   "kind": "app",
   "category": "emulators",
-  "description": "Runs the native Android Roblox client on a jailbroken PS5 from your own arm64 APK or XAPK (not included), with keyboard and mouse support and a frame-rate counter. Built on the Hydroid Android loader.",
+  "description": "Runs the native Android Roblox client on a jailbroken PS5 from your own arm64 APK or XAPK (not included), with keyboard and mouse support, a frame-rate counter and a 720p performance mode for heavy places. Built on the Hydroid Android loader.",
   "license": "GPL-3.0",
   "author": "grfn",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "source_repo": "https://github.com/donoigabriel6-a11y/ProsperoBlox",
-  "artifact_url": "https://github.com/donoigabriel6-a11y/ProsperoBlox/releases/download/v1.0.1/PPSA90001.zip",
-  "sha256": "281c2cdc347108458adc60700dd40631a0c82ef04744e98b44f0e9e24f6ca296",
-  "icon_url": "https://raw.githubusercontent.com/donoigabriel6-a11y/ProsperoBlox/v1.0.1/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/donoigabriel6-a11y/ProsperoBlox/releases/download/v1.0.2/PPSA90001.zip",
+  "sha256": "75daf9f8fb1458561f18adeccf5a43ffb342739a79da5dfb65fb41e12bc5d00a",
+  "icon_url": "https://raw.githubusercontent.com/donoigabriel6-a11y/ProsperoBlox/v1.0.2/sce_sys/icon0.png"
 }
