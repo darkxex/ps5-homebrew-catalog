@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99777",
+  "name": "PCC - Player Cloud Connect",
+  "kind": "app",
+  "category": "streaming",
+  "description": "Stream games you already own to a jailbroken PS5: PlayStation Remote Play, Steam Remote Play, and Xbox Cloud Gaming, behind one interface. Nothing is downloaded, decrypted or installed on the console.",
+  "license": "AGPL-3.0",
+  "author": "PlayerCloudConnect",
+  "version": "1.17.0",
+  "source_repo": "https://github.com/PlayerCloudConnect/PCC",
+  "artifact_url": "https://github.com/PlayerCloudConnect/PCC/releases/download/v1.17.0/PPSA99777.zip",
+  "sha256": "8539db33b84f7c2fa469b8869818adbd0bb915987d8ad709d55dfe3c508f7799",
+  "icon_url": "https://raw.githubusercontent.com/PlayerCloudConnect/PCC/v1.17.0/sce_sys/icon0.png"
+}
