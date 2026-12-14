@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA93100",
+  "name": "Drakengard 3 Recompiled",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Drakengard 3 (PS3) static recompilation using ps3recomp",
+  "license": "Unlicensed",
+  "author": "SoyJack",
+  "version": "0.8.6-alpha",
+  "source_repo": "https://github.com/soyjxck/dod3-recomp",
+  "artifact_url": "https://github.com/soyjxck/dod3-recomp/releases/download/v0.8.6-alpha/dod3-recomp-v0.8.6-alpha-ps5.zip",
+  "sha256": "a7967022d78167c38997b38ffc644906d98745adbc3d2fe551c82a2ff83d914b",
+  "icon_url": null,
+  "icon_member": "PPSA93100/sce_sys/icon0.png"
+}
