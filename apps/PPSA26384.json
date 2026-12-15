@@ -3,12 +3,12 @@
   "name": "Roblox",
   "kind": "app",
   "category": "emulators",
-  "description": "Runs the Android Roblox client on the PS5. On first start, if no arm64 APK or XAPK is in /data/hydroid/games/, it downloads the tested version once from APKPure and verifies it; you can also put...",
+  "description": "Runs the Android Roblox client natively on the PS5. The first start downloads Roblox (needs Internet) and verifies it, or use your own APK/XAPK in /data/hydroid/games/. Built on the Hydroid loader.",
   "license": "GPL-3.0",
   "author": "OdobGames",
-  "version": "01.002.000",
+  "version": "01.003.001",
   "source_repo": "https://github.com/OdobGames/roblox-ps5",
-  "artifact_url": "https://github.com/OdobGames/roblox-ps5/releases/download/01.002.000/PPSA26384.zip",
-  "sha256": "fe4d642ed5a1f3281f21d94ba7bae026b716e2c8b330b2de535867cc98725596",
-  "icon_url": "https://raw.githubusercontent.com/OdobGames/roblox-ps5/01.002.000/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/OdobGames/roblox-ps5/releases/download/01.003.001/PPSA26384.zip",
+  "sha256": "49c4cc026ad13d1e1cbadf161e2bf7b82d477dee0dc5dc3143fe3f9b0c006ab7",
+  "icon_url": "https://raw.githubusercontent.com/OdobGames/roblox-ps5/01.003.001/sce_sys/icon0.png"
 }
