@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99420",
+  "name": "Switch Store (OdobGames fork)",
+  "kind": "app",
+  "category": "store",
+  "description": "Switch game store that downloads and unpacks games on the console for EglantinePS5. Captures locked links with the PS5 browser, converts NSZ to NSP, no PC needed. Fork of Switch Store.",
+  "license": "GPL-3.0",
+  "author": "OdobGames",
+  "version": "01.000.002",
+  "source_repo": "https://github.com/OdobGames/switch-store",
+  "artifact_url": "https://github.com/OdobGames/switch-store/releases/download/01.000.002/PPSA99420.zip",
+  "sha256": "6566ff39abf15866feddcaac5c5e5fe2a28691ede73b0d368a8cbf2d5b70b4d6",
+  "icon_url": "https://raw.githubusercontent.com/OdobGames/switch-store/01.000.002/native/title/sce_sys/icon0.png"
+}
