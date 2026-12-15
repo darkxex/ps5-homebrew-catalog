@@ -1,14 +1,14 @@
 {
   "titleid": "PPSA27027",
-  "name": "SP FL 27",
+  "name": "FL 27 & PES 21",
   "kind": "game",
   "category": "pc-ports",
-  "description": "Runs SP Football Life 2027 on PS5 with built-in Sider (L3+R3), NOBK & PESBUL Online, PS5 Keyboard, Quick Launch, FL Switcher, Patch Installer, SSD Copy, and 4K/120 FPS settings. Needs kstuff SUD.",
+  "description": "Runs SP Football Life 2027 & eFootball PES 2021 on PS5 with L1/R1 switcher, built-in Voice Chat (DualSense & Headsets), Sider 7 (L3+R3), NOBK & PESBUL Online, FPS/Ping HUD, PS5 Keyboard, Patch Installer, and SSD Copy. Needs kstuff SUD.",
   "license": "GPL-3.0",
   "author": "Youss Riaal",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "source_repo": "https://github.com/youss17x/SP-FL-27-PS5",
-  "artifact_url": "https://github.com/youss17x/SP-FL-27-PS5/releases/download/v1.1.1/PPSA27027-SP-FL-27-PS5.zip",
-  "sha256": "57f68cf02b463d8be3d7d5480d3ae981882b4c0a7db38f7c7e6c0c5f7fb9965a",
-  "icon_url": "https://raw.githubusercontent.com/youss17x/SP-FL-27-PS5/v1.1.1/assets/icon0.png"
+  "artifact_url": "https://github.com/youss17x/SP-FL-27-PS5/releases/download/v1.2.0/PPSA27027-FL27-PES21-PS5-v1.2.0.zip",
+  "sha256": "240a0b744361108a7ff8d9463c4567bd51f4bbf4752f48e90f74e2fd40fec594",
+  "icon_url": "https://raw.githubusercontent.com/youss17x/SP-FL-27-PS5/v1.2.0/assets/icon0.png"
 }
