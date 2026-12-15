@@ -3,7 +3,7 @@
   "name": "Switch Store",
   "kind": "app",
   "category": "store",
-  "description": "The original and official Switch Store: browse a Switch game catalogue with covers and download and unpack games straight into EglantinePS5 on the console, with no PC needed.",
+  "description": "The original and official Switch Store: no PC needed.",
   "license": "GPL-3.0",
   "author": "DoctorXGR",
   "version": "2.9.3",
