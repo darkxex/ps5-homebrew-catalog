@@ -1,15 +1,15 @@
 {
-  "titleid": "PPSA99420",
+  "titleid": "PPSA99422",
   "name": "Switch Store",
   "kind": "app",
   "category": "store",
   "description": "The original and official Switch Store: browse a Switch game catalogue with covers and download and unpack games straight into EglantinePS5 on the console, with no PC needed.",
   "license": "GPL-3.0",
   "author": "DoctorXGR",
-  "version": "2.9.2",
+  "version": "2.9.3",
   "source_repo": "https://github.com/DoctorXGR/switch-store",
-  "artifact_url": "https://github.com/DoctorXGR/switch-store/releases/download/v2.9.2/SwitchStore-PPSA99420-v2.9.2.zip",
-  "sha256": "14591446fc5dc7912ab6aef628f5053346da20507db5658eaef60435a3b39f7a",
+  "artifact_url": "https://github.com/DoctorXGR/switch-store/releases/download/v2.9.3/SwitchStore-PPSA99422-v2.9.3.zip",
+  "sha256": "34cb7631a880afdae6e7739593878b9ed1d7ee2aab32f6799176094a7b929005",
   "icon_url": null,
-  "icon_member": "PPSA99420/sce_sys/icon0.png"
+  "icon_member": "PPSA99422/sce_sys/icon0.png"
 }
