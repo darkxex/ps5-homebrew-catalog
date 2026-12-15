@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA75866",
+  "name": "Among Us",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Among Us (Android) for PS5, with online sign-in (Epic Online Services). Needs your own arm64 APK or XAPK (tested 2026.11.3) in the app's game/ folder. Built on the Hydroid Android loader.",
+  "license": "GPL-3.0",
+  "author": "OdobGames",
+  "version": "01.001.000",
+  "source_repo": "https://github.com/OdobGames/amongus-ps5",
+  "artifact_url": "https://github.com/OdobGames/amongus-ps5/releases/download/01.001.000/PPSA75866.zip",
+  "sha256": "e1d5f03c9107b7a10329043283cb7e3c1706de2a1cff77fe3975ac6e2f511499",
+  "icon_url": "https://raw.githubusercontent.com/OdobGames/amongus-ps5/01.001.000/sce_sys/icon0.png"
+}
