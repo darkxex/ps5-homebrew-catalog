@@ -6,9 +6,9 @@
   "description": "PS5 port of Lost Odyssey using static recompilation. No game assets included.",
   "license": "GPL-3.0",
   "author": "Dragonscales",
-  "version": "1.002.064",
+  "version": "1.002.067",
   "source_repo": "https://github.com/dragonscales123/LostOdysseyRecompPS5",
-  "artifact_url": "https://github.com/dragonscales123/LostOdysseyRecompPS5/releases/download/v1.002.064/LostOdyssey-PS5.zip",
-  "sha256": "8a46594cc9676f0fa17954ad7528f24b111d0895dd5c572e489da4a7357add50",
-  "icon_url": "https://raw.githubusercontent.com/dragonscales123/LostOdysseyRecompPS5/v1.002.064/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/dragonscales123/LostOdysseyRecompPS5/releases/download/v1.002.067/LostOdyssey-PS5.zip",
+  "sha256": "46ee5160f1a8d3f8c64d7b86becaf736ca891ce394d9b95e6a47b040b4f9a109",
+  "icon_url": "https://raw.githubusercontent.com/dragonscales123/LostOdysseyRecompPS5/v1.002.067/ps5/sce_sys/icon0.png"
 }
