@@ -3,7 +3,7 @@
   "name": "ProsperoBlox",
   "kind": "app",
   "category": "emulators",
-  "description": "Runs Roblox natively on a jailbroken PS5, with Roblox's own x86-64 library and an ARM64 fallback, from your own APK or XAPK (not included), with keyboard, mouse, an FPS counter and full 1080p graphics.",
+  "description": "Runs Roblox natively on a jailbroken PS5, with Roblox's own x86-64 library and an ARM64 fallback, from your own APK or XAPK (not included), with keyboard, mouse, an FPS counter and full 1080p...",
   "license": "GPL-3.0",
   "author": "grfn",
   "version": "v1.1.1",
