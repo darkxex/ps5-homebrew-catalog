@@ -6,9 +6,9 @@
   "description": "Logitech G29 as a virtual DualSense on a jailbroken PS5 (13.60)",
   "license": "GPL-3.0",
   "author": "Tom",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "source_repo": "https://github.com/Shadow1363/WheelSupport",
-  "artifact_url": "https://github.com/Shadow1363/WheelSupport/releases/download/v2.3.0/PPSA91290.zip",
-  "sha256": "4043ac8c45012d10c5962065448742c0f11868551b321cc10d748eba561ee14c",
-  "icon_url": "https://raw.githubusercontent.com/Shadow1363/WheelSupport/7a3cf4ae2867e634184a50db6e27ddf6a0f8e721/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Shadow1363/WheelSupport/releases/download/v3.0.0/PPSA91290.zip",
+  "sha256": "d946ea0b46281e186a0d2fdebf2854e65d31221bc931ce0f00617c0692355a20",
+  "icon_url": "https://raw.githubusercontent.com/Shadow1363/WheelSupport/v3.0.0/app/sce_sys/icon0.png"
 }
