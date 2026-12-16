@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA91290",
+  "name": "WheelPad",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Logitech G29 as a virtual DualSense on a jailbroken PS5 (13.60)",
+  "license": "GPL-3.0",
+  "author": "Tom",
+  "version": "2.3.0",
+  "source_repo": "https://github.com/Shadow1363/WheelSupport",
+  "artifact_url": "https://github.com/Shadow1363/WheelSupport/releases/download/v2.3.0/PPSA91290.zip",
+  "sha256": "4043ac8c45012d10c5962065448742c0f11868551b321cc10d748eba561ee14c",
+  "icon_url": "https://raw.githubusercontent.com/Shadow1363/WheelSupport/7a3cf4ae2867e634184a50db6e27ddf6a0f8e721/app/sce_sys/icon0.png"
+}
