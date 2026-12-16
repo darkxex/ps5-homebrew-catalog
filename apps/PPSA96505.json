@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA96505",
+  "name": "SmashStation Ultimate",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Build and play your own Super Smash Bros. Ultimate backup on PS5 with OpenSmash online play and a GameBanana mod browser.",
+  "license": "GPL-3.0",
+  "author": "geeohgeesus",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/geeohgeesus/SmashStation-Ultimate",
+  "artifact_url": "https://github.com/geeohgeesus/SmashStation-Ultimate/releases/download/v1.0.0/PPSA96505.zip",
+  "sha256": "272ef6dea8ebd3ebfd8261e02177251bc8e59b24b416afdc6bb6c4248085115d",
+  "icon_url": null,
+  "icon_member": "PPSA96505/sce_sys/icon0.png"
+}
