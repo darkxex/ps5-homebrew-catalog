@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA96464",
+  "name": "BarrelRollPS64 (BRPS64)",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Build and play your own Star Fox backup on PS5 with this port of SpaceAnimalsRecomp for update 2.0.0.",
+  "license": "GPL-3.0",
+  "author": "geeohgeesus",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/geeohgeesus/BRPS64",
+  "artifact_url": "https://github.com/geeohgeesus/BRPS64/releases/download/v1.0.0/PPSA96464.zip",
+  "sha256": "47d7bdcf77a9c3e92bcf4fb5e86a645ab8dc92c1698d380a504984756e726f98",
+  "icon_url": null,
+  "icon_member": "PPSA96464/sce_sys/icon0.png"
+}
