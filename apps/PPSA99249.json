@@ -6,9 +6,9 @@
   "description": "PCSX2 (PlayStation 2) as a standalone PS5 title on RADV, with a controller-first Big Picture library, network shares, USB disc drives and RetroAchievements.",
   "license": "GPL-3.0-or-later",
   "author": "Press5elect",
-  "version": "v1.0.27",
+  "version": "v1.0.28",
   "source_repo": "https://github.com/Press5elect/Crux2",
-  "artifact_url": "https://github.com/Press5elect/Crux2/releases/download/v1.0.27/Crux2-v1.0.27.zip",
-  "sha256": "33abb073435a345446156821fb75320b699ef2f083316935c6fb1c998a2d9150",
-  "icon_url": "https://raw.githubusercontent.com/Press5elect/Crux2/v1.0.27/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Press5elect/Crux2/releases/download/v1.0.28/Crux2-v1.0.28.zip",
+  "sha256": "f12f4d246470b4d35ac3399dac3416fc5486a7d09813d196060ce8e71baa5f36",
+  "icon_url": "https://raw.githubusercontent.com/Press5elect/Crux2/v1.0.28/ps5/sce_sys/icon0.png"
 }
