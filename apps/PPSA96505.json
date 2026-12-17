@@ -6,10 +6,10 @@
   "description": "Build and play your own Super Smash Bros. Ultimate backup on PS5 with OpenSmash online play and a GameBanana mod browser.",
   "license": "GPL-3.0",
   "author": "geeohgeesus",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "source_repo": "https://github.com/geeohgeesus/SmashStation-Ultimate",
-  "artifact_url": "https://github.com/geeohgeesus/SmashStation-Ultimate/releases/download/v1.0.0/PPSA96505.zip",
-  "sha256": "272ef6dea8ebd3ebfd8261e02177251bc8e59b24b416afdc6bb6c4248085115d",
+  "artifact_url": "https://github.com/geeohgeesus/SmashStation-Ultimate/releases/download/v1.0.2/PPSA96505.zip",
+  "sha256": "47e1bf2736eab84f679661ac03693e90ac2631e9511f05af71082181870af282",
   "icon_url": null,
   "icon_member": "PPSA96505/sce_sys/icon0.png"
 }
