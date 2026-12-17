@@ -6,9 +6,9 @@
   "description": "Converts PS5 and PS4 packages and game dumps between FPKG, exFAT, FFPKG, FFPFS and FFPFSC images, on the console or with a PC, also on SMB, NFS, WebDAV and FTP servers.",
   "license": "GPL-3.0",
   "author": "Fatih Doğan",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "source_repo": "https://github.com/fthdgn-gh/Alembic",
-  "artifact_url": "https://github.com/fthdgn-gh/Alembic/releases/download/v0.8.4/alembic-app-v0.8.4.zip",
-  "sha256": "db04fe01aaacba5fafe93d62af01a668039c973fbde25d81e34822da14bf5765",
-  "icon_url": "https://raw.githubusercontent.com/fthdgn-gh/Alembic/v0.8.4/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/fthdgn-gh/Alembic/releases/download/v0.8.5/alembic-app-v0.8.5.zip",
+  "sha256": "4a1231e53b9b300962b9bb1b322db12b0ac392ff7f58717b6ea852cbb478eccb",
+  "icon_url": "https://raw.githubusercontent.com/fthdgn-gh/Alembic/v0.8.5/app/sce_sys/icon0.png"
 }
