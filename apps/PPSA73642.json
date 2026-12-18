@@ -3,7 +3,7 @@
   "name": "MCVR",
   "kind": "game",
   "category": "pc-ports",
-  "description": "Native PS VR2 and Sense support for Minecraft Java with Prospero Craft, Vivecraft and Ghost-VR",
+  "description": "Minecraft Java on PS5 with up to four players in local or online split screen, native PS VR2 and Sense controllers, up to 120 fps and shaders. Requires Java Edition.",
   "license": "GPL-3.0",
   "author": "Tom",
   "version": "0.7",
