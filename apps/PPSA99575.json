@@ -10,5 +10,6 @@
   "source_repo": "https://github.com/cobanov/PS5LM",
   "artifact_url": "https://github.com/cobanov/PS5LM/releases/download/v0.11.0/ps5lm-app-v0.11.0.zip",
   "sha256": "5421748f70080d212dfe99cfedb6bee3bc465eaea7883588497574490df5b42b",
-  "icon_url": "https://raw.githubusercontent.com/cobanov/PS5LM/v0.11.0/ps5/app/sce_sys/icon0.png"
+  "icon_url": null,
+  "icon_member": "PPSA99575/sce_sys/icon0.png"
 }
