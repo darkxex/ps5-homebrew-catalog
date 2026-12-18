@@ -6,9 +6,9 @@
   "description": "Native PS VR2 and Sense support for Minecraft Java with Prospero Craft, Vivecraft and Ghost-VR",
   "license": "GPL-3.0",
   "author": "Tom",
-  "version": "0.45",
+  "version": "0.7",
   "source_repo": "https://github.com/Shadow1363/MCVR",
-  "artifact_url": "https://github.com/Shadow1363/MCVR/releases/download/v0.45/PPSA73642.zip",
-  "sha256": "7e0a58b644be811142916616cd28f0daa6017135ef8854a3591f26f7f352da88",
-  "icon_url": "https://raw.githubusercontent.com/Shadow1363/MCVR/bd297e1bc2d0db2d97eabe56ca64dfe788afba8a/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Shadow1363/MCVR/releases/download/v0.7/PPSA73642.zip",
+  "sha256": "3223befaa8c67af4e77e2b6e66dbcab617db1ee3dd2217d82b4224be79d00ef4",
+  "icon_url": "https://raw.githubusercontent.com/Shadow1363/MCVR/v0.7/sce_sys/icon0.png"
 }
