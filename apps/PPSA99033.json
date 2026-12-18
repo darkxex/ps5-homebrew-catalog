@@ -6,10 +6,10 @@
   "description": "Supermodel, the Sega Model 3 arcade emulator (plus Model 1, Model 2 and System 32), ported to jailbroken PS5 with Vulkan",
   "license": "GPL-3.0",
   "author": "Jonathan Burtenshaw",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source_repo": "https://github.com/JJBurtenshaw/Supermodel-PS5",
-  "artifact_url": "https://github.com/JJBurtenshaw/Supermodel-PS5/releases/download/v1.0.0/Supermodel-PS5-v1.0.0.zip",
-  "sha256": "f3fa751d31ae73a77728334dde4554b7fd725b9ab7987509ea73b5dd15f5d156",
+  "artifact_url": "https://github.com/JJBurtenshaw/Supermodel-PS5/releases/download/v1.1.0/Supermodel-PS5-v1.1.0.zip",
+  "sha256": "3c81e2997a456030e3fee96442ccc827a2472a9535b49d1c51ae9df9b014343c",
   "icon_url": null,
   "icon_member": "PPSA99033/sce_sys/icon0.png"
 }
