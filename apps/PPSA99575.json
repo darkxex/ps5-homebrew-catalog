@@ -6,10 +6,10 @@
   "description": "Runs language and decision models on the PS5's GPU with llama.cpp and serves them to your network over OpenAI and Anthropic APIs. Decision models powered by Ollaya.",
   "license": "GPL-3.0",
   "author": "Mert Cobanov",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "source_repo": "https://github.com/cobanov/PS5LM",
-  "artifact_url": "https://github.com/cobanov/PS5LM/releases/download/v0.11.0/ps5lm-app-v0.11.0.zip",
-  "sha256": "5421748f70080d212dfe99cfedb6bee3bc465eaea7883588497574490df5b42b",
+  "artifact_url": "https://github.com/cobanov/PS5LM/releases/download/v0.12.0/ps5lm-app-v0.12.0.zip",
+  "sha256": "c6e512fed9ae8a00dc89bef0e922d456f0f2b48a376720676890d155a12dd64b",
   "icon_url": null,
   "icon_member": "PPSA99575/sce_sys/icon0.png"
 }
