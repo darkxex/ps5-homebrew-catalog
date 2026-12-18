@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA91085",
+  "name": "PS5 Volume Bridge",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Control your TV or amplifier volume and mute from DualSense gestures on a jailbroken PS5, with 17 built-in output adapters and custom HTTP profiles.",
+  "license": "GPL-3.0",
+  "author": "HulkHogan420",
+  "version": "2.3.0",
+  "source_repo": "https://github.com/HulkHogan420/ps5-volbridge",
+  "artifact_url": "https://github.com/HulkHogan420/ps5-volbridge/releases/download/v2.3.0/PPSA91085.zip",
+  "sha256": "99bf584cb614a55f10e3878d10af5b726a4974d304f2e2640b3cf8eae79b580f",
+  "icon_url": "https://raw.githubusercontent.com/HulkHogan420/ps5-volbridge/v2.3.0/native/sce_sys/icon0.png"
+}
