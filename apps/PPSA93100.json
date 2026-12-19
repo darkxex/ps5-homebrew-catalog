@@ -6,10 +6,10 @@
   "description": "Drakengard 3 (PS3) static recompilation using ps3recomp",
   "license": "Unlicensed",
   "author": "SoyJack",
-  "version": "0.8.10-alpha",
+  "version": "0.8.11-alpha",
   "source_repo": "https://github.com/soyjxck/dod3-recomp",
-  "artifact_url": "https://github.com/soyjxck/dod3-recomp/releases/download/v0.8.10-alpha/dod3-recomp-v0.8.10-alpha-ps5.zip",
-  "sha256": "95ec101f98e17eee51981b7ff587b4b7f23c8c8ef1f35a1c510fe8700321a6c5",
+  "artifact_url": "https://github.com/soyjxck/dod3-recomp/releases/download/v0.8.11-alpha/dod3-recomp-v0.8.11-alpha-ps5.zip",
+  "sha256": "257e1755b2cc01ed651c0fcfad4f2de5014bbf33e64cd4926ad32688e511fa38",
   "icon_url": null,
   "icon_member": "PPSA93100/sce_sys/icon0.png"
 }
