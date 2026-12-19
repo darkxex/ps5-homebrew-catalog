@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99007",
+  "name": "Yamagi Quake II",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "Native PS5 port of Yamagi Quake II with DualSense controls and a 120 FPS target at up to 4K. Includes the Quake II 3.14 demo.",
+  "license": "GPL-3.0",
+  "author": "BlackBearRevived",
+  "version": "1.000.010",
+  "source_repo": "https://github.com/BlackBearRevived/ps5-yamagi-quake2",
+  "artifact_url": "https://github.com/BlackBearRevived/ps5-yamagi-quake2/releases/download/1.000.010/PPSA99007.zip",
+  "sha256": "0b59c55a90e8d0a05465c87d2bd0cae2f2d72fd6c4fd5d91fe1c7a96b68ea293",
+  "icon_url": "https://raw.githubusercontent.com/BlackBearRevived/ps5-yamagi-quake2/1.000.010/sce_sys/icon0.png"
+}
