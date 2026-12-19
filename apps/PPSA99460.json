@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99460",
+  "name": "Ghost Stream",
+  "kind": "app",
+  "category": "streaming",
+  "description": "Stream your PS5 to a PC, a Mac or OBS with the console's own encoder. Needs ps5stream-engine.elf from the GitHub release in Payload Manager. Tested on 13.60.",
+  "license": "GPL-3.0",
+  "author": "theghostonline",
+  "version": "1.0.1",
+  "source_repo": "https://github.com/theghostonline1/Ghost-Stream",
+  "artifact_url": "https://github.com/theghostonline1/Ghost-Stream/releases/download/v1.0.1/Ghost-Stream-PPSA99460.zip",
+  "sha256": "1afc6d2ad10473a2b2dd7ccca8e28c61fac46533d5fce8a070b3e36ad87ab586",
+  "icon_url": null,
+  "icon_member": "PPSA99460/sce_sys/icon0.png"
+}
