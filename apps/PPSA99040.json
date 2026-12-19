@@ -6,9 +6,9 @@
   "description": "Read and recite the complete Quran on your TV: 114 surahs in Arabic, 111 translations in 44 languages, word-by-word recitation highlighting, search, bookmarks and day/night themes.",
   "license": "GPL-3.0",
   "author": "Zahir Ali",
-  "version": "01.000.009",
+  "version": "01.000.011",
   "source_repo": "https://github.com/jet2230/ps5-al-quran",
-  "artifact_url": "https://github.com/jet2230/ps5-al-quran/releases/download/01.000.009/PPSA99040.zip",
-  "sha256": "fc55594a730ad3b8dcd910f9875e34017b19927fba89e39b539b03ab30e76a63",
-  "icon_url": "https://raw.githubusercontent.com/jet2230/ps5-al-quran/01.000.009/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/jet2230/ps5-al-quran/releases/download/01.000.011/PPSA99040.zip",
+  "sha256": "4ce11499d9d8eddd89e05e34fd398f44c3fad2190eea3f0366f3c30787125299",
+  "icon_url": "https://raw.githubusercontent.com/jet2230/ps5-al-quran/01.000.011/sce_sys/icon0.png"
 }
