@@ -6,9 +6,9 @@
   "description": "Native IPTV client for PS5.",
   "license": "GPL-3.0",
   "author": "ThatGuyKalvin",
-  "version": "01.000.120",
+  "version": "01.000.130",
   "source_repo": "https://github.com/ThatGuyKalvin/ProsperoTV",
-  "artifact_url": "https://github.com/ThatGuyKalvin/ProsperoTV/releases/download/01.000.120/PPSA99003.zip",
-  "sha256": "bd2b567b92a99f735ea2fea52ae93557c78495b3a1c209cd57c29d64b4863b3c",
-  "icon_url": "https://raw.githubusercontent.com/ThatGuyKalvin/ProsperoTV/01.000.120/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/ThatGuyKalvin/ProsperoTV/releases/download/01.000.130/PPSA99003.zip",
+  "sha256": "5d1e401f0f5f16a6959396b14f1155701a572f3d653f060a4e47fb0a1c895abf",
+  "icon_url": "https://raw.githubusercontent.com/ThatGuyKalvin/ProsperoTV/01.000.130/sce_sys/icon0.png"
 }
