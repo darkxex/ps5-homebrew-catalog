@@ -6,9 +6,9 @@
   "description": "Native 4K OpenGL IPTV & media player (M3U/Xtream) with 5-language UI (incl. Arabic RTL), multiview, and QR code web portal (14-day trial + paid activation).",
   "license": "GPL-3.0",
   "author": "ApazPlayer",
-  "version": "1.0.10",
+  "version": "1.0.12",
   "source_repo": "https://github.com/apazplayertv/apazplayer-ps5",
-  "artifact_url": "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.10/ApazPlayer-PS5-1.0.10-PPSA88127.zip",
-  "sha256": "ec133711c0b270f73ad3b29873408661c0ce207f02f31e607f4870ada394ef78",
-  "icon_url": "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.10/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.12/ApazPlayer-PS5-1.0.12-PPSA88127.zip",
+  "sha256": "a442c920742e6e291d3f4a019ee101c8a1d1771462c35b7162fa4bafa2617caf",
+  "icon_url": "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.12/sce_sys/icon0.png"
 }
