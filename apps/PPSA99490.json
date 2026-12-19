@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99490",
+  "name": "Ghost Launcher",
+  "kind": "app",
+  "category": "store",
+  "description": "A homebrew store: every theghostonline app plus community homebrew, installed, updated, rolled back and opened from the console.",
+  "license": "GPL-3.0",
+  "author": "theghostonline",
+  "version": "2.0.1",
+  "source_repo": "https://github.com/theghostonline1/Ghost-Launcher",
+  "artifact_url": "https://github.com/theghostonline1/Ghost-Launcher/releases/download/v2.0.1/Ghost-Launcher-PPSA99490.zip",
+  "sha256": "7c126889e8695e247b84b3cfceffd9a61deca5fbea2f1af43cba2fd5c8351ad4",
+  "icon_url": null,
+  "icon_member": "PPSA99490/sce_sys/icon0.png"
+}
