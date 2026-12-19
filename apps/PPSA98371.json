@@ -6,9 +6,9 @@
   "description": "An open-source engine for Juiced (2005): street racing, crews, bets and pink slips. Needs your own copy of the PC game's files.",
   "license": "GPL-3.0",
   "author": "Fatih Doğan",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "source_repo": "https://github.com/fthdgn-gh/Engstrom",
-  "artifact_url": "https://github.com/fthdgn-gh/Engstrom/releases/download/v0.2.0/PPSA98371.zip",
-  "sha256": "1288bfe4efe1c14335489580d29e1e782c89f5b43cda66740ad2ed64f88fe428",
-  "icon_url": "https://raw.githubusercontent.com/fthdgn-gh/Engstrom/v0.2.0/docs/branding/icon.png"
+  "artifact_url": "https://github.com/fthdgn-gh/Engstrom/releases/download/v0.2.2/PPSA98371.zip",
+  "sha256": "b4c5297aed38e71a6781b1f078f993deed6f8b0943ac7f56d76130133a6cabc0",
+  "icon_url": "https://raw.githubusercontent.com/fthdgn-gh/Engstrom/v0.2.2/docs/branding/icon.png"
 }
