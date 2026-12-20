@@ -6,9 +6,9 @@
   "description": "Standalone Xbox Series X|S (GDK), preliminary Xbox One & PC/GOG game library/runtime for PS5: GOG installer, Wine Mono, Touchpad HUD, Mouse+KB toggle, LAN input, Web Companion & FrameGen.",
   "license": "MIT",
   "author": "grzegorz2047",
-  "version": "v0.2.21",
+  "version": "v0.3.0",
   "source_repo": "https://github.com/grzegorz2047/TrinityXSX",
-  "artifact_url": "https://github.com/grzegorz2047/TrinityXSX/releases/download/v0.2.21/PPSA83601.zip",
-  "sha256": "96ae9e74120799022e20abfc3e294a9267ed64b9e524a8c59259f0bfc156e359",
-  "icon_url": "https://raw.githubusercontent.com/grzegorz2047/TrinityXSX/v0.2.21/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/grzegorz2047/TrinityXSX/releases/download/v0.3.0/PPSA83601.zip",
+  "sha256": "d68a3d8e2b18fc3430fa8dfd55938e44bb77cfafda75b40d2b89317306f51085",
+  "icon_url": "https://raw.githubusercontent.com/grzegorz2047/TrinityXSX/v0.3.0/sce_sys/icon0.png"
 }
