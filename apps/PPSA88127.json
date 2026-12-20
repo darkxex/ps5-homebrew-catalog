@@ -3,12 +3,12 @@
   "name": "ApazPlayer",
   "kind": "app",
   "category": "video",
-  "description": "Native 4K OpenGL IPTV player (M3U/Xtream) with 8-language UI (incl. Chinese, Russian, Japanese & Arabic RTL), 2-panel Live TV with deduplication, and 1-scan QR portal (14-day trial).",
+  "description": "Native 4K OpenGL IPTV player (M3U/Xtream) with 8 languages (incl. ZH/RU/JA/AR), 2-panel Live TV with deduplication, smart 4K-first VOD sorting, and 1-scan QR portal (14-day trial).",
   "license": "GPL-3.0",
   "author": "ApazPlayer",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "source_repo": "https://github.com/apazplayertv/apazplayer-ps5",
-  "artifact_url": "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.17/ApazPlayer-PS5-1.0.17-PPSA88127.zip",
-  "sha256": "1513e3bcf1c6a386e93a093c7cd2e2e4cce91cde41b853e164b359f255ed61ed",
-  "icon_url": "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.17/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.18/ApazPlayer-PS5-1.0.18-PPSA88127.zip",
+  "sha256": "a007730833c762c38291a02de683f0dc78070f0f94b0de1eec661f3c87c17aa4",
+  "icon_url": "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.18/sce_sys/icon0.png"
 }
