@@ -19,7 +19,9 @@ have no common format and no defined order.
 ## The rules
 
 1. **Use the format `NN.NNN.NNN`**: two digits, three digits, three digits,
-   for example `01.000.070`. Anything else is treated as unknown.
+   for example `01.000.070`. A one-digit major such as `1.000.070` is read as
+   the same version and published as `01.000.070`, the form every client
+   compares. Anything else is treated as unknown.
 2. **Raise it in every release.** A release whose `contentVersion` is the same
    as the previous one is invisible to consoles: they have nothing to compare.
    Many templates ship `01.000.000` and never change it.
