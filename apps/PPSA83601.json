@@ -4,7 +4,7 @@
   "kind": "app",
   "category": "emulators",
   "description": "Standalone Xbox Series X|S (GDK), preliminary Xbox One & PC/GOG game library/runtime for PS5: GOG installer, Wine Mono, Touchpad HUD, Mouse+KB toggle, LAN input, Web Companion & FrameGen.",
-  "license": "GPL-2.0",
+  "license": "MIT",
   "author": "grzegorz2047",
   "version": "v0.2.21",
   "source_repo": "https://github.com/grzegorz2047/TrinityXSX",
