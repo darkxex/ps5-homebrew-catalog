@@ -592,16 +592,26 @@
       return state.assets[Number(asset.value) || 0];
     }
 
+    /* Text the way the catalog accepts it (catalog/records.py, text_problem): line breaks and tabs become one space,
+       the other controls, invisible formatting, surrogates, private use, unassigned and line separators are dropped,
+       the text is NFC and has no leading or trailing space. */
+    function tidy(value) {
+      return String(value || "")
+        .replace(/[\p{Zl}\p{Zp}\r\n\t\v\f]+/gu, " ")
+        .replace(/[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}]/gu, "")
+        .normalize("NFC").replace(/\s+/g, " ").trim();
+    }
+
     /* The listing as the catalog stores it: the fields in their order, two spaces, a final newline. */
     function record() {
       var file = chosen();
       var digest = file && file.digest && file.digest.indexOf("sha256:") === 0 ? file.digest.slice(7) : "";
       var data = {
-        titleid: state.titleid, name: state.title, kind: kind.value, category: category.value,
-        description: description.value.trim(), license: license.value.trim(), author: author.value.trim(),
+        titleid: state.titleid, name: tidy(state.title), kind: kind.value, category: category.value,
+        description: tidy(description.value), license: tidy(license.value), author: tidy(author.value),
         version: tagVersion(state.tag), source_repo: state.sourceRepo,
         artifact_url: state.sourceRepo + "/releases/download/" + encodeURIComponent(state.tag) + "/" + (file ? file.name : ""),
-        sha256: digest, icon_url: state.iconMember ? null : iconUrl.value.trim()
+        sha256: digest, icon_url: state.iconMember ? null : tidy(iconUrl.value)
       };
       if (state.iconMember) data.icon_member = state.iconMember;
       return data;
@@ -614,7 +624,7 @@
       var target = "apps/" + state.file + ".json";
       path.textContent = target;
       json.textContent = text;
-      chars.textContent = t("submit.chars", { n: description.value.trim().length });
+      chars.textContent = t("submit.chars", { n: tidy(description.value).length });
       var link = catalogRepo + "/new/main?filename=" + "apps/" + encodeURIComponent(state.file + ".json") + "&value=" + encodeURIComponent(text);
       var why = null;
       if (!data.sha256) why = problem("submit.err.digest", { file: chosen() ? chosen().name : "?" });
@@ -995,7 +1005,11 @@
     });
     [asset, kind, category, description, author, license].forEach(function (control) {
       control.addEventListener("input", refresh);
-      control.addEventListener("change", refresh);
+      control.addEventListener("change", function () {
+        // On leaving a text field, show it as it will be saved (no line breaks or disallowed characters).
+        if (control === description || control === author || control === license) control.value = tidy(control.value);
+        refresh();
+      });
     });
     open.addEventListener("click", function (event) {
       if (open.getAttribute("aria-disabled") === "true") event.preventDefault();
