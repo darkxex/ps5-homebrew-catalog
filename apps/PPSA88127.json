@@ -1,14 +1,14 @@
 {
-    "titleid":  "PPSA88127",
-    "name":  "ApazPlayer",
-    "kind":  "app",
-    "category":  "video",
-    "description":  "Fast native 4K 60fps IPTV player (M3U/Xtream) built for DualSense — 1-Year Free PS5 License, EPG, Catch-up, VOD, Multiview \u0026 1-scan QR phone setup.",
-    "license":  "GPL-3.0",
-    "author":  "ApazPlayer",
-    "version":  "1.0.21",
-    "source_repo":  "https://github.com/apazplayertv/apazplayer-ps5",
-    "artifact_url":  "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.21/ApazPlayer-PS5-1.0.21-PPSA88127.zip",
-    "sha256":  "9e9e531b8b012011b298f3b00e5462a79065a0710676242f916cd138ee3864d9",
-    "icon_url":  "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.21/sce_sys/icon0.png"
+  "titleid": "PPSA88127",
+  "name": "ApazPlayer",
+  "kind": "app",
+  "category": "video",
+  "description": "Fast native 4K 60fps IPTV player (M3U/Xtream) built for DualSense — 1-Year Free PS5 License, EPG, Catch-up, VOD, Multiview & 1-scan QR phone setup.",
+  "license": "GPL-3.0",
+  "author": "ApazPlayer",
+  "version": "1.0.21",
+  "source_repo": "https://github.com/apazplayertv/apazplayer-ps5",
+  "artifact_url": "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.21/ApazPlayer-PS5-1.0.21-PPSA88127.zip",
+  "sha256": "9e9e531b8b012011b298f3b00e5462a79065a0710676242f916cd138ee3864d9",
+  "icon_url": "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.21/sce_sys/icon0.png"
 }
