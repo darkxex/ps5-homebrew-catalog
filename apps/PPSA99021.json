@@ -3,7 +3,7 @@
   "name": "Mariachii",
   "kind": "app",
   "category": "emulators",
-  "description": "Mariachii is a Switch 2 emulator written from scratch for PS5 and PS5 Pro using HLE (High-Level Emulation) - no Switch firmware, prod.keys or other decryption keys required. \nNote: This is NOT a fork",
+  "description": "Mariachii is a Switch 2 emulator written from scratch for PS5 and PS5 Pro using HLE (High-Level Emulation) - no Switch firmware, prod.keys or other decryption keys required. Note: This is NOT a fork",
   "license": "GPL-3.0",
   "author": "Mihawk",
   "version": "01.000.001",
