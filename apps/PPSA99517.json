@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99517",
+  "name": "World of Padman",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "World of Padman (WoP) is a free ioquake3-based first-person shooter where you battle as miniature action figures in giant everyday rooms. Play solo with bots or online in native 4K at 60 FPS.",
+  "license": "GPL-2.0",
+  "author": "chrhaeusler",
+  "version": "1.7.0-ports-beta1",
+  "source_repo": "https://github.com/chrhaeusler/worldofpadman",
+  "artifact_url": "https://github.com/chrhaeusler/worldofpadman/releases/download/v1.7.0-ports-beta1/wop-1.7.0-beta1-ps5-PPSA99517.zip",
+  "sha256": "fdac3e948b1d8f817bb5003a4a34d57b5d8a7f3e8702b6276af3988c23bc1776",
+  "icon_url": "https://raw.githubusercontent.com/chrhaeusler/worldofpadman/refs/heads/ports/misc/ps5/icon0.png"
+}
