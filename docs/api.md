@@ -186,7 +186,7 @@ badge in lists.
       "kind": "app",
       "category": "streaming",
       "description": "A media streaming app for the PS5.",
-      "author": "BlackBearReloaded",
+      "author": "BlackBearRevived",
       "version": "01.000.070",
       "content_version": "01.000.070",
       "format": "zip",
@@ -195,7 +195,7 @@ badge in lists.
       "updated": "2026-10-01T04:17:55Z",
       "icon_small": "https://prosperostore.net/api/v1/icons/PPSA99002-256.png",
       "icon_hash": "9f2c4d7e1a6b3c58",
-      "owner": "BlackBearReloaded",
+      "owner": "BlackBearRevived",
       "downloads": 1234
     }
   ]
@@ -319,7 +319,7 @@ Do this in the background, at most once per launch, and never make the app
 wait for it or fail because of it: the catalog may be unreachable, and the
 user may be offline.
 
-**Ready-made:** the [update check](https://github.com/blackbearreloaded/ps5-native-app-boilerplate/blob/main/docs/UPDATE_CHECK.md) in `ps5-native-app-boilerplate` is
+**Ready-made:** the [update check](https://github.com/blackbearrevived/ps5-native-app-boilerplate/blob/main/docs/UPDATE_CHECK.md) in `ps5-native-app-boilerplate` is
 these four steps as two files (`update_check.h` and `update_check.c`) that you
 copy into your project. It uses the console's own HTTPS with certificate
 verification, needs no elevation, and has been run on a PS5 against this API.

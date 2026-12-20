@@ -3,4 +3,4 @@
 # file directly; closing a listing pull request without merging also stops the
 # job from proposing that app again.
 
-blackbearreloaded/ps5-native-app-boilerplate   # template for new apps, not an app
+blackbearrevived/ps5-native-app-boilerplate   # template for new apps, not an app

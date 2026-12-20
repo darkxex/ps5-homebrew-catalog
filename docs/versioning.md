@@ -109,5 +109,5 @@ Neither of these blocks a listing; they are there so you notice.
    (see [Updating your app](submitting.md#updating-your-app)).
 
 To have your app tell its own users about a new release, add the
-[update check](https://github.com/blackbearreloaded/ps5-native-app-boilerplate/blob/main/docs/UPDATE_CHECK.md): two files that ask the catalog and compare content
+[update check](https://github.com/blackbearrevived/ps5-native-app-boilerplate/blob/main/docs/UPDATE_CHECK.md): two files that ask the catalog and compare content
 versions.

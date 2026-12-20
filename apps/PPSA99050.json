@@ -5,7 +5,7 @@
   "category": "showcases",
   "description": "Explore themes and animated widgets for PS5 homebrew apps with your controller, from browsing the Cinema Library shelves to picking a country on the World Atlas.",
   "license": "GPL-3.0-or-later",
-  "author": "BlackBearReloaded",
+  "author": "BlackBearRevived",
   "version": "1.000.020",
   "source_repo": "https://github.com/BlackBearRevived/ps5-homebrew-ui",
   "artifact_url": "https://github.com/BlackBearRevived/ps5-homebrew-ui/releases/download/1.000.020/PPSA99050.zip",

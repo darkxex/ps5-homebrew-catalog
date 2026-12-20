@@ -147,7 +147,7 @@ class SiteBuildTests(unittest.TestCase):
         page = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn('abc1234</a></span><span data-i18n="foot.updated" data-v-time="2026-10-03T04:05:00Z"> · last updated '
                       '3 Oct 2026, 04:05 UTC</span>.', page)
-        self.assertIn('Maintained by <a href="https://github.com/darkxex">darkxex</a>, created by <a href="https://github.com/blackbearreloaded">BlackBearReloaded</a> · Built from', page)
+        self.assertIn('Maintained by <a href="https://github.com/darkxex">darkxex</a>, created by <a href="https://github.com/blackbearrevived">BlackBearRevived</a> · Built from', page)
         self.assertIn('<a class="notice"', page)
         self.assertIn('href="https://github.com/darkxex/ProsperoStore/releases"', page)
         tv = (self.out / "tv" / "index.html").read_text(encoding="utf-8")
@@ -155,7 +155,7 @@ class SiteBuildTests(unittest.TestCase):
         # The QR library is one of the site's own files and comes before the script that uses it.
         self.assertRegex(tv, r'<script src="/assets/qrcode\.[0-9a-f]+\.js" defer></script>\n<script src="/assets/tv\.')
         self.assertIn('<p class="tv-credit"><span data-i18n="tv.credit" data-v-short="abc1234">Maintained by darkxex, created by '
-                      'BlackBearReloaded · Built from abc1234</span><span data-i18n="foot.updated" data-v-time="2026-10-03T04:05:00Z">'
+                      'BlackBearRevived · Built from abc1234</span><span data-i18n="foot.updated" data-v-time="2026-10-03T04:05:00Z">'
                       ' · last updated 3 Oct 2026, 04:05 UTC</span></p>', tv)
         self.assertEqual(site._commit_time_html(None), "")
 

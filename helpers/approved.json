@@ -28,56 +28,56 @@
       "name": "ProsperoRadio: self-updater.elf",
       "titleid": "PPSA99001",
       "version": "01.000.010",
-      "source": "https://github.com/blackbearreloaded/ProsperoRadio"
+      "source": "https://github.com/blackbearrevived/ProsperoRadio"
     },
     {
       "sha256": "f168399b149b0db5b4f68883dee154b9cde10fbd7571fad3b3d87177a1ce3253",
       "name": "ProsperoRadio: lapy.elf",
       "titleid": "PPSA99001",
       "version": "01.000.010",
-      "source": "https://github.com/blackbearreloaded/ProsperoRadio"
+      "source": "https://github.com/blackbearrevived/ProsperoRadio"
     },
     {
       "sha256": "cd92ee7902c7ffe510fcd9c1b899cc48f52b8caa57834a92a18b4add5262de59",
       "name": "ProsperoLight: lapy.elf",
       "titleid": "PPSA99002",
       "version": "01.000.090",
-      "source": "https://github.com/blackbearreloaded/ProsperoLight"
+      "source": "https://github.com/blackbearrevived/ProsperoLight"
     },
     {
       "sha256": "20bbe0720a7e53e8e117ec3b6b1bc73f808c79ab3b0db43b33056faba3c0c806",
       "name": "ProsperoLight: self-updater.elf",
       "titleid": "PPSA99002",
       "version": "01.000.090",
-      "source": "https://github.com/blackbearreloaded/ProsperoLight"
+      "source": "https://github.com/blackbearrevived/ProsperoLight"
     },
     {
       "sha256": "c70e997c6d184d46cc829662c0a5d3fd22ee79235979b273b72a7b0f3aff5833",
       "name": "ProsperoTV: lapy.elf",
       "titleid": "PPSA99003",
       "version": "01.000.020",
-      "source": "https://github.com/blackbearreloaded/ProsperoTV"
+      "source": "https://github.com/blackbearrevived/ProsperoTV"
     },
     {
       "sha256": "413c064a86fe1aa7841fbfbe5ac28462782c671b98787df1801b8817ac1a7504",
       "name": "ProsperoTV: self-updater.elf",
       "titleid": "PPSA99003",
       "version": "01.000.020",
-      "source": "https://github.com/blackbearreloaded/ProsperoTV"
+      "source": "https://github.com/blackbearrevived/ProsperoTV"
     },
     {
       "sha256": "00b9b33d75503aaa297e7aa645c9c4b7817fc655a5f194d4850130548c46005a",
       "name": "ProsperoEden: lapy.elf",
       "titleid": "PPSA99008",
       "version": "1.000.080",
-      "source": "https://github.com/blackbearreloaded/ProsperoEden"
+      "source": "https://github.com/blackbearrevived/ProsperoEden"
     },
     {
       "sha256": "eee2cd079b99f5c3982716ac811c5574e3e3b5ff56a84c1a40e506159a522520",
       "name": "ProsperoEden: self-updater.elf",
       "titleid": "PPSA99008",
       "version": "1.000.080",
-      "source": "https://github.com/blackbearreloaded/ProsperoEden"
+      "source": "https://github.com/blackbearrevived/ProsperoEden"
     }
   ]
 }

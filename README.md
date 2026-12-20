@@ -355,7 +355,7 @@ Third-party components, authors and licenses are listed in
 
 ## License
 
-Copyright © 2026 BlackBearReloaded. Maintained since October 2026 by darkxex. Licensed under GPL-3.0-or-later; see [LICENSE](LICENSE). Third-party components keep their own licenses. Each listed app is distributed by its own developer under the license in its record.
+Copyright © 2026 BlackBearRevived. Maintained since October 2026 by darkxex. Licensed under GPL-3.0-or-later; see [LICENSE](LICENSE). Third-party components keep their own licenses. Each listed app is distributed by its own developer under the license in its record.
 
 ## Disclaimer
 

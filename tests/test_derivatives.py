@@ -26,7 +26,7 @@ class FakeGitHub:
         return self.answer
 
 
-LISTED = [listing("PPSA99008", "ProsperoEden", "blackbearreloaded", "ProsperoEden"),
+LISTED = [listing("PPSA99008", "ProsperoEden", "blackbearrevived", "ProsperoEden"),
           listing("PPSA99310", "Mario 64", "griches", "PS5_Ghostship")]
 
 
@@ -37,9 +37,9 @@ class DerivativeNotesTests(unittest.TestCase):
 
     def test_a_fork_of_a_listed_app_names_the_listing(self):
         new = listing("PPSA01234", "Switch Look", "someone", "SwitchPS5")
-        hub = FakeGitHub({"fork": True, "parent": {"full_name": "BlackBearReloaded/ProsperoEden"}})
+        hub = FakeGitHub({"fork": True, "parent": {"full_name": "BlackBearRevived/ProsperoEden"}})
         [note] = derivative_notes(new, LISTED, hub)
-        self.assertIn("fork of BlackBearReloaded/ProsperoEden, which is listed as ProsperoEden (PPSA99008)", note)
+        self.assertIn("fork of BlackBearRevived/ProsperoEden, which is listed as ProsperoEden (PPSA99008)", note)
 
     def test_a_fork_of_a_fork_is_matched_through_its_source(self):
         new = listing("PPSA01234", "Vulkan Harkinian", "someone", "PS5_Shipwright")
