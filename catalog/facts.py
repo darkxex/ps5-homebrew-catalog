@@ -35,6 +35,8 @@ from .github import GitHub, GitHubError
 from .records import Record
 
 CONTENT_VERSION = re.compile(r"[0-9]{2}\.[0-9]{3}\.[0-9]{3}")
+# The same version without its leading zero (1.000.350 for 01.000.350), as some apps write it.
+ONE_DIGIT_MAJOR = re.compile(r"[0-9]\.[0-9]{3}\.[0-9]{3}")
 MAX_PARAM_BYTES = 65536
 MAX_PARAM_FILES = 5     # param.json files tried when the repository has several (vendored samples)
 MAX_NOTES = 40000       # characters of release notes kept
@@ -56,9 +58,22 @@ class Facts:
     downloads_top: bool = False            # downloads counts only the most downloaded .zip of each release (older answers added every .zip)
 
 
+def canonical_content_version(value: object) -> str | None:
+    """A content version as NN.NNN.NNN; a one-digit major gains its leading zero. None when it isn't one.
+
+    Clients compare content versions as fixed-width strings or as three numbers, so the API always
+    publishes the two-digit form: 1.000.350 is published as 01.000.350, which every client reads."""
+    if not isinstance(value, str):
+        return None
+    if ONE_DIGIT_MAJOR.fullmatch(value):
+        return "0" + value
+    return value if CONTENT_VERSION.fullmatch(value) else None
+
+
 def content_version_key(value: str | None) -> tuple[int, int, int] | None:
     """A content version as three integers, the way clients order them; None when it isn't one."""
-    if not value or not CONTENT_VERSION.fullmatch(value):
+    value = canonical_content_version(value)
+    if not value:
         return None
     major, minor, patch = value.split(".")
     return int(major), int(minor), int(patch)
@@ -72,8 +87,7 @@ def _content_version(text: str, titleid: str) -> str | None:
         return None
     if not isinstance(param, dict) or param.get("titleId") != titleid:
         return None
-    value = param.get("contentVersion")
-    return value if isinstance(value, str) and CONTENT_VERSION.fullmatch(value) else None
+    return canonical_content_version(param.get("contentVersion"))
 
 
 def find_content_version(record: Record, github: GitHub, fetch=None) -> tuple[str | None, str | None]:
@@ -110,8 +124,8 @@ def find_content_version(record: Record, github: GitHub, fetch=None) -> tuple[st
         if found:
             return found, "release:" + member[0]
     # Releases tagged with the content version itself need no param.json in the repository.
-    if CONTENT_VERSION.fullmatch(data["version"]):
-        return data["version"], "version"
+    if version := canonical_content_version(data["version"]):
+        return version, "version"
     return None, None
 
 

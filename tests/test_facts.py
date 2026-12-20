@@ -108,9 +108,25 @@ class ContentVersionTests(unittest.TestCase):
             "v0.6.0", "01.000.070")))
         self.assertEqual(find_content_version(tagged, FakeGitHub(), fetch=no_download), ("01.000.070", "version"))
 
+    def test_a_one_digit_major_is_published_with_its_leading_zero(self):
+        github = FakeGitHub({"sce_sys/param.json": param(version="1.000.350")})
+        self.assertEqual(find_content_version(self.record, github, fetch=no_download),
+                         ("01.000.350", "sce_sys/param.json"))
+        self.zip_member.return_value = ("PPSA01234/sce_sys/param.json", param(version="1.000.351").encode())
+        self.assertEqual(find_content_version(self.record, FakeGitHub(), fetch=no_download)[0], "01.000.351")
+        tagged = Record(self.record.path, dict(DATA, version="1.000.352"))
+        self.zip_member.return_value = None
+        self.assertEqual(find_content_version(tagged, FakeGitHub(), fetch=no_download), ("01.000.352", "version"))
+        for bad in ("1.000.35", "1.000.3500", "v1.000.350", "001.000.350", "1-000-350", "a.000.350"):
+            files = {"sce_sys/param.json": param(version=bad)}
+            self.assertEqual(find_content_version(self.record, FakeGitHub(files), fetch=no_download), (None, None))
+
     def test_ordering(self):
         self.assertLess(content_version_key("01.000.009"), content_version_key("01.000.010"))
         self.assertLess(content_version_key("01.999.999"), content_version_key("02.000.000"))
+        self.assertEqual(content_version_key("1.000.350"), content_version_key("01.000.350"))
+        self.assertLess(content_version_key("01.000.110"), content_version_key("1.000.350"))
+        self.assertLess(content_version_key("9.999.999"), content_version_key("10.000.000"))
         self.assertIsNone(content_version_key("1.0"))
         self.assertIsNone(content_version_key(None))
 
