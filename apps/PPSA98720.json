@@ -3,7 +3,7 @@
   "name": "Breath of the Wild VR",
   "kind": "app",
   "category": "emulators",
-  "description": "Plays your Breath of the Wild dump in VR on PS VR2 with the Sense controllers: Crementif's BetterVR 1.0.3 running in Cemu on the console itself, no PC (firmware 5.50, 7.61, 8.40, 9.00, 10.00, 11.60, 12.40, 13.60; tested 13.60).",
+  "description": "Plays your Breath of the Wild dump in VR on PS VR2 with the Sense controllers: Crementif's BetterVR 1.0.3 running in Cemu on the console itself, no PC (firmware 5.50, 7.61, 8.40, 9.00, 10.00...",
   "license": "GPL-3.0",
   "author": "Papyszoo",
   "version": "1.0.0",
