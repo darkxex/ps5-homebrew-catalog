@@ -72,6 +72,7 @@ The first twelve fields after `schema` are the app's record, exactly as in
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `internalOnly` | boolean | Only present, and `true`, when the developer asks for the app to be installed on internal storage only. A store installs it there regardless of the user's chosen location. Absent means any location. |
+| `mirror_repo` | string | Only present when the developer also publishes the app's releases on a Forgejo or Gitea server: that repository, `https://<server>/<owner>/<repository>`. Its downloads are in `downloads`. |
 | `schema` | integer | Schema revision of this file; see [Versioning of the API](#versioning-of-the-api). |
 | `shared` (in `index.json` and `versions.json`) | array / object | Only present when apps share a title ID or use a prefix other than `PPSA` (such as `FAKE`): the entries (or versions) of every app that is not the first to use its title ID, and of every app whose title ID does not start with `PPSA`. `apps` lists one `PPSA` app per title ID, as before, so a store released before shared title IDs and custom prefixes keeps working. A client that knows shared title IDs reads both; one that does not know custom prefixes (ProsperoStore 1.000.101 to 1.000.109) rejects the whole index on meeting one, so such a store must be updated by hand. |
 | `id` | string | The app's identity in the catalog: its title ID, or `<TITLEID>-<owner>` for an app that shares its title ID with an earlier one. Use it for every address (`apps/<id>.json`, `icons/<id>.png`, `app/<id>/`) and as the key in `versions.json`. `titleid` is what the console knows the app as. |
@@ -223,7 +224,8 @@ release with several ZIPs counts once), so a new version keeps the total of
 the earlier ones instead of starting at zero, even when the file's name carries the
 version. It counts every download of those files, so reinstalls and downloads outside
 the store are in it: show it as "downloads", not as installs. When the list of releases can't be
-read, it falls back to the listed release's own count. It is only in the index: it
+read, it falls back to the listed release's own count. For an app with a `mirror_repo`, the
+releases there are added the same way (see [mirror_repo](metadata.md#mirror_repo)). It is only in the index: it
 changes every day, and an app's own file must not.
 
 `added` is when the catalog first listed the app (the first commit of its

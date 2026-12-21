@@ -24,7 +24,7 @@ UPDATE_BOT = "ps5-catalog-bot[bot]"
 UPDATE_BRANCH = "catalog-update/all"
 
 # Fields a developer who owns the repository may also change in a release bump.
-OWNER_FIELDS = ("description", "license", "internalOnly")
+OWNER_FIELDS = ("description", "license", "internalOnly", "mirror_repo")
 
 # Fields the owner may correct without a new release: the text of the record and its icon.
 CORRECTION_FIELDS = OWNER_FIELDS + ("icon_url",)
@@ -186,9 +186,9 @@ def release_bump_reasons(old: Record, new: Record, github: GitHub, author: str |
     With an author, it must also be the app's developer; the bot's pull request passes none."""
     reasons = []
     try:
-        # The description, the license and internalOnly may change only with an author, who must also own the repository.
+        # The description, the license, internalOnly and mirror_repo may change only with an author, who must also own the repository.
         if not is_release_bump(old, new, github, OWNER_FIELDS if author is not None else ()):
-            reasons.append("it changes more than the release (version, file, sha256, icon, description, license, internalOnly), "
+            reasons.append("it changes more than the release (version, file, sha256, icon, description, license, internalOnly, mirror_repo), "
                            f"or the release is not the newest of {new.owner}/{new.repo}")
         if author is not None and not owns(author, new, github):
             reasons.append(f"@{author} does not own {new.owner}/{new.repo}")

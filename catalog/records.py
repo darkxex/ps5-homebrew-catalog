@@ -55,12 +55,14 @@ assert CATEGORY_KIND.keys() == CATEGORIES.keys() and set(CATEGORY_KIND.values())
 # icon_url is then null (docs/metadata.md, Icon inside the release file).
 # internalOnly: true makes the store always install the app to the console's internal storage,
 # whatever install location the user chose. A boolean; leave it out for the default behaviour.
-OPTIONAL_FIELDS = ("icon_member", "internalOnly")
+# mirror_repo: the app's repository on a Forgejo or Gitea server the developer also releases on; its
+# release downloads are added to GitHub's (docs/metadata.md, mirror_repo).
+OPTIONAL_FIELDS = ("icon_member", "internalOnly", "mirror_repo")
 MAX_FILE_BYTES = 8192
 MAX_LENGTH = {
     "titleid": 9, "name": 64, "kind": 4, "category": 16, "description": 200, "license": 64,
     "author": 64, "version": 32, "source_repo": 200, "artifact_url": 500,
-    "sha256": 64, "icon_url": 500, "icon_member": 200,
+    "sha256": 64, "icon_url": 500, "icon_member": 200, "mirror_repo": 200,
 }
 # Title IDs that templates ship with; publishing under them guarantees collisions.
 RESERVED_TITLE_IDS = {"PPSA99999": "the ps5-native-app-boilerplate default"}
@@ -76,6 +78,8 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+_-]*")
 LICENSE = re.compile(r"[A-Za-z0-9.+-]+(?: (?:AND|OR|WITH) [A-Za-z0-9.+-]+)*")
 REPO_PART = re.compile(r"[A-Za-z0-9_.-]+")
+# A host name of two or more labels, ending in letters: no IP addresses, ports or user names.
+HOST_NAME = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?")
 ASSET_NAME = re.compile(r"[^/?#%\s]+\.(?:zip|ffpfsc|ffpkg)")
 TAG = re.compile(r"[^/?#\s]+")
 ICON_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
@@ -219,6 +223,8 @@ def _check_fields(data: dict) -> list[str]:
                 problems.append(f"{field} must be null in a reservation (artifact_url is null)")
     if reservation and "icon_member" in data:
         problems.append("icon_member must be absent in a reservation (artifact_url is null)")
+    if reservation and "mirror_repo" in data:
+        problems.append("mirror_repo must be absent in a reservation (artifact_url is null)")
     if "internalOnly" in data and data["internalOnly"] is not True:
         problems.append("internalOnly must be true, or left out")
     for field, value in data.items():
@@ -293,6 +299,8 @@ def _check_fields(data: dict) -> list[str]:
 
     if "icon_member" in data:
         problems.extend(_icon_member_problems(data))
+    if "mirror_repo" in data:
+        problems.extend(_mirror_repo_problems(data["mirror_repo"]))
     if data["icon_url"] is not None:
         icon = urlsplit(data["icon_url"])
         if not (icon.scheme == "https" and icon.hostname and not icon.username and not icon.password
@@ -313,6 +321,19 @@ def _icon_member_problems(data: dict) -> list[str]:
             or not member.lower().endswith(ICON_EXTENSIONS)):
         problems.append("icon_member must be a relative path inside the ZIP ending in .png, .jpg, .jpeg or .webp")
     return problems
+
+
+def _mirror_repo_problems(url: str) -> list[str]:
+    mirror = urlsplit(url)
+    parts = mirror.path.strip("/").split("/")
+    if not (mirror.scheme == "https" and HOST_NAME.fullmatch(mirror.netloc)
+            and mirror.path == "/" + "/".join(parts) and len(parts) == 2
+            and all(REPO_PART.fullmatch(p) and p not in {".", ".."} for p in parts)
+            and not mirror.query and not mirror.fragment):
+        return ["mirror_repo must be https://<server>/<owner>/<repository> on a Forgejo or Gitea server"]
+    if mirror.netloc in ("github.com", "www.github.com"):
+        return ["mirror_repo must be on another server than GitHub: GitHub's downloads are already counted"]
+    return []
 
 
 def _field_set_problems(data: dict) -> list[str]:

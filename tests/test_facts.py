@@ -1,10 +1,11 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from catalog import artifacts
+from catalog import artifacts, forge
 from catalog.facts import Facts, cached, content_version_key, find_content_version, lookup, prune, update_note
 from catalog.github import GitHubError
 from catalog.records import Record
@@ -173,6 +174,78 @@ class FactsTests(unittest.TestCase):
         github.earlier = [100]
         github.releases_fail = True
         self.assertEqual(lookup(self.record, github, self.fetch).downloads, 5)
+
+    MIRROR = "https://forge.example.dev/example/example-app"
+
+    def mirror_releases(self, size=4096, name="PPSA01234.zip"):
+        """The mirror's releases: the listed one (v0.6.0) and two older ones, one of them with a runtime ZIP."""
+        return [{"tag_name": "v0.6.0", "assets": [{"name": name, "size": size, "download_count": 700},
+                                                  {"name": "SHA256SUMS", "size": 90, "download_count": 60}]},
+                {"tag_name": "v0.5.0", "assets": [{"name": "PPSA01234.zip", "size": 4000, "download_count": 650},
+                                                  {"name": "runtime-1.zip", "size": 9, "download_count": 400}]},
+                {"tag_name": "v0.4.0", "assets": [{"name": "SHA256SUMS", "size": 90, "download_count": 80}]}]
+
+    def mirrored(self):
+        return Record(self.record.path, DATA | {"mirror_repo": self.MIRROR})
+
+    def test_downloads_add_the_top_zip_of_every_release_of_the_mirror(self):
+        github = FakeGitHub()
+        github.downloads = 42
+        asked = []
+        read = lambda url: asked.append(url) or self.mirror_releases()
+        facts = lookup(self.mirrored(), github, self.fetch, read_mirror=read)
+        self.assertEqual((facts.downloads, facts.mirror_downloads, asked), (99 + 1350, 1350, [self.MIRROR]))   # 700 + 650
+        self.assertEqual(lookup(self.record, github, self.fetch, read_mirror=read).mirror_downloads, None)
+        self.assertEqual(asked, [self.MIRROR])                     # a record without mirror_repo asks no server
+
+    def test_a_mirror_without_the_listed_file_is_not_counted(self):
+        github = FakeGitHub()
+        github.downloads = 42
+        for releases in (self.mirror_releases(size=4095), self.mirror_releases(name="PPSA01234-other.zip"),
+                         self.mirror_releases()[1:], []):
+            with self.subTest(releases=releases):
+                facts = lookup(self.mirrored(), github, self.fetch, read_mirror=lambda url: releases)
+                self.assertEqual((facts.downloads, facts.mirror_downloads), (99, None))
+
+    def test_a_mirror_that_does_not_answer_keeps_its_last_count(self):
+        github = FakeGitHub()
+        github.downloads = 42
+
+        def down(url):
+            raise forge.ForgeError("forge.example.dev did not answer")
+
+        facts = lookup(self.mirrored(), github, self.fetch, read_mirror=down)
+        self.assertEqual((facts.downloads, facts.mirror_downloads), (99, None))
+        older = Facts(downloads=1000, mirror_downloads=900)
+        facts = lookup(self.mirrored(), github, self.fetch, older=older, read_mirror=down)
+        self.assertEqual((facts.downloads, facts.mirror_downloads), (99 + 900, 900))
+        github.downloads = None                                    # GitHub has no count: nothing is claimed
+        facts = lookup(self.mirrored(), github, self.fetch, read_mirror=lambda url: self.mirror_releases())
+        self.assertEqual((facts.downloads, facts.mirror_downloads), (None, 1350))
+
+    def test_an_answer_cached_for_another_mirror_is_asked_again(self):
+        github = FakeGitHub()
+        github.downloads = 42
+        with mock.patch("catalog.forge.releases", side_effect=lambda url: self.mirror_releases()) as read:
+            self.assertEqual(cached(self.record, github, self.cache, self.fetch)[0].downloads, 99)
+            self.assertEqual(read.call_count, 0)
+            facts, _ = cached(self.mirrored(), github, self.cache, self.fetch)      # the record gains a mirror_repo
+            self.assertEqual((facts.downloads, github.calls, read.call_count), (99 + 1350, 2, 1))
+            cached(self.mirrored(), github, self.cache, self.fetch)                 # and that answer is kept
+            self.assertEqual((github.calls, read.call_count), (2, 1))
+            self.assertEqual(cached(self.record, github, self.cache, self.fetch)[0].downloads, 99)   # and dropped again
+            self.assertEqual(github.calls, 3)
+
+    def test_a_stale_answer_keeps_the_mirror_count_when_the_mirror_is_down(self):
+        github = FakeGitHub()
+        github.downloads = 42
+        with mock.patch("catalog.forge.releases", side_effect=lambda url: self.mirror_releases()):
+            cached(self.mirrored(), github, self.cache, self.fetch)
+        entry = self.cache / "facts" / ("a" * 64 + ".json")
+        os.utime(entry, (0, 0))                                    # due to be asked again
+        with mock.patch("catalog.forge.releases", side_effect=forge.ForgeError("down")):
+            facts, problem = cached(self.mirrored(), github, self.cache, self.fetch)
+        self.assertEqual((facts.downloads, facts.mirror_downloads, problem, github.calls), (99 + 1350, 1350, None, 2))
 
     def test_an_answer_cached_before_downloads_were_read_is_asked_again(self):
         github = FakeGitHub()

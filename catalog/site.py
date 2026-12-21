@@ -35,7 +35,7 @@ import subprocess
 import time
 from pathlib import Path
 from string import Template
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlsplit
 
 from . import artifacts
 from .records import CATEGORIES, KINDS, UNLICENSED, Record, load_catalog
@@ -643,8 +643,8 @@ def write_api(root: Path, url: str, records: list[Record], report: Report, *, up
                # Who the apps are grouped under (the website's developer pages): the owner of the repository, as
                # GitHub spells it; null for a reservation, which has no repository yet.
                "owner": None if record.reserved else record.owner,
-               # How many times GitHub served the listed file. It moves every day, so it is in the index, which
-               # changes with every build anyway, and not in the app's own file, which keeps its ETag.
+               # How many times GitHub (and the record's mirror_repo) served the app's files. It moves every day, so it
+               # is in the index, which changes with every build anyway, and not in the app's own file, which keeps its ETag.
                "downloads": facts.downloads})
         # A store released before shared title IDs refuses an index with a title ID twice and a
         # versions file with a key that isn't a title ID, and one released before custom prefixes
@@ -899,7 +899,12 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
             if count is not None:
                 values["downloads_chip"] = (f'<li data-i18n="n.downloads" data-v-n="{count}">'
                                             f'{count} download{"" if count == 1 else "s"}</li>')
-                values["downloads_row"] = (f'<div><dt data-i18n="d.downloads">Downloads</dt><dd>{count}</dd></div>')
+                # When the developer's mirror_repo is counted too, the row says how much came from each server.
+                mirror = known[record.id][0].mirror_downloads
+                split = (f' <span translate="no">(GitHub {count - mirror}, '
+                         f'{e(urlsplit(d["mirror_repo"]).netloc)} {mirror})</span>'
+                         if mirror is not None and d.get("mirror_repo") else "")
+                values["downloads_row"] = (f'<div><dt data-i18n="d.downloads">Downloads</dt><dd>{count}{split}</dd></div>')
             fmt = artifact_format(record)
             values.update(
                 source_short=e(f"{record.owner}/{record.repo}"),

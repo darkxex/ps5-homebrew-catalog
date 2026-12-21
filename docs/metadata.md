@@ -3,7 +3,8 @@
 Each app is one UTF-8 JSON file at `apps/<TITLEID>.json` (or `apps/<TITLEID>-<owner>.json`, see [Shared title IDs](#shared-title-ids)), at most 8 KiB,
 containing a single object with the twelve fields below, plus `icon_member` only
 when the icon is [inside the release file](#icon-inside-the-release-file), and
-`internalOnly` only when you want it ([see below](#internalonly)). No
+`internalOnly` and `mirror_repo` only when you want them ([internalOnly](#internalonly),
+[mirror_repo](#mirror_repo)). No
 field may be missing and no other fields are allowed. Values are non-empty
 strings; only [reservations](#reservations-coming-soon) use `null`, and
 `icon_url` when `icon_member` is present.
@@ -34,6 +35,26 @@ drive. Once the new copy is in place, the store uninstalls the older one it
 installed on that other drive (the app's saved data stays). The only accepted value is `true`; leave the field out, or remove it later, for the
 normal behaviour (the location chosen in the store's settings). The API
 repeats it in `apps/<ID>.json`.
+
+## mirror_repo
+
+Optional. When you also publish your releases on a Forgejo or Gitea server
+(your own, or one like Codeberg), add the repository there, for example
+`"mirror_repo": "https://codeberg.org/example/example-app"`. The app's
+downloads then add up the releases of both: GitHub's, and the mirror's, counted
+the same way (the most downloaded `.zip` of each release). The app's page shows
+how many came from each server.
+
+| Field | Max length | Rules |
+| --- | ---: | --- |
+| `mirror_repo` | 200 | `https://<server>/<owner>/<repository>`: a host name (no IP address, port or user name), then the owner and the repository, nothing after them. Not on GitHub. Absent in a reservation. |
+
+The mirror counts only while its release with the same tag as `artifact_url`
+carries the listed file, with the same name and size as on GitHub, and while its
+API answers anonymously at `https://<server>/api/v1/repos/<owner>/<repository>/releases`.
+When the server doesn't answer, the last count it gave is kept. Only the
+repository's owner can add or change it in a pull request the bot merges, like
+the description and the license. The API repeats it in `apps/<ID>.json`.
 
 ## Categories
 

@@ -119,7 +119,9 @@ dist/
   release facts (so at most a day old). It counts every download of those files from GitHub, repeat
   installs and downloads outside the store included, so it is a rough sign of popularity and not the
   number of consoles that have the app. GitHub's automatic source-code archives, checksums and other
-  non-ZIP files are not counted. Nothing is collected from the store or from visitors.
+  non-ZIP files are not counted. Nothing is collected from the store or from visitors. For an app with a
+  [`mirror_repo`](metadata.md#mirror_repo), the releases on that Forgejo or Gitea server are added the same
+  way, and the app's page shows how many came from GitHub and how many from that server.
 - **Developer pages** (`/dev/<owner>/`, the owner of `source_repo`, lowercase) are public: there is no login.
   Each lists the owner's apps with version, update date, downloads, likes and comments (the last two read like
   the app page's) and an **Edit listing** button that opens `apps/<ID>.json` in GitHub's editor. An app's

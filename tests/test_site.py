@@ -345,12 +345,28 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn('data-i18n="n.downloads" data-v-n="1234">1234 downloads</li>', page)
         self.assertIn('<dt data-i18n="d.downloads">Downloads</dt><dd>1234</dd>', page)
         self.assertIn('<a href="/dev/example/">Example Dev</a>', page)
+        self.assertNotIn("(GitHub ", page)                             # no mirror_repo: nothing to split
         # The top bar's "Submit app" opens the submit page, which reads the repository in the browser.
         submit = (self.out / "submit" / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/submit/" data-i18n="link.submit"', submit)
         self.assertIn('data-catalog="/catalog/v1.json"', submit)
         self.assertRegex(submit, r'<script src="/assets/submit\.[0-9a-f]+\.js"></script>')
         self.assertIn('<option value="emulators" data-i18n="cat.emulators">Emulators</option>', submit)
+
+    def test_downloads_from_a_mirror_are_shown_beside_github_s(self):
+        from catalog import facts as facts_module
+        write_record(self.apps, record(mirror_repo="https://forge.example.dev/example/example-app"))
+        known = facts_module.Facts(downloads=1234, mirror_downloads=1000)
+        with mock.patch.object(facts_module, "cached", lambda record, github, cache, fetch=None:
+                               (facts_module.Facts(), None) if record.reserved else (known, None)):
+            self.build()
+        page = (self.out / "app" / "PPSA01234" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-i18n="n.downloads" data-v-n="1234">1234 downloads</li>', page)
+        self.assertIn('<dd>1234 <span translate="no">(GitHub 234, forge.example.dev 1000)</span></dd>', page)
+        index = json.loads((self.out / "api" / "v1" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["apps"][0]["downloads"], 1234)
+        app = json.loads((self.out / "api" / "v1" / "apps" / "PPSA01234.json").read_text(encoding="utf-8"))
+        self.assertEqual(app["mirror_repo"], "https://forge.example.dev/example/example-app")
 
     def test_the_submit_page_offers_each_kind_its_own_categories(self):
         from catalog.records import CATEGORIES, KINDS

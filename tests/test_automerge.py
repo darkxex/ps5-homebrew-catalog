@@ -80,6 +80,17 @@ class BumpReasonsTests(unittest.TestCase):
         self.assertEqual(self.reasons(new=new), [])
         self.assertEqual(self.reasons(new=new, author="stranger"), ["@stranger does not own example/example-app"])
 
+    def test_a_mirror_repo_is_merged_only_for_the_owner(self):
+        mirror = "https://codeberg.org/example/example-app"
+        new = self.load("changed", record(**{**NEW, "mirror_repo": mirror}))
+        self.assertEqual(self.reasons(new=new), [])
+        self.assertEqual(self.reasons(new=new, author="stranger"), ["@stranger does not own example/example-app"])
+        old = self.load("old", record(**NEW))       # added to the release already listed
+        new = self.load("new", record(**{**NEW, "mirror_repo": mirror}))
+        self.assertEqual(self.reasons(old=old, new=new), [])
+        self.assertEqual(self.reasons(old=old, new=new, author="stranger"),
+                         ["@stranger does not own example/example-app"])
+
     def test_the_owner_may_correct_the_license_of_the_release_already_listed(self):
         old = self.load("old", record(**NEW))
         new = self.load("new", record(**{**NEW, "license": "MIT"}))

@@ -152,6 +152,24 @@ class RecordTests(unittest.TestCase):
             with self.subTest(value=bad):
                 self.assertRejected(record(internalOnly=bad), "internalOnly must be true, or left out")
 
+    def test_mirror_repo_is_optional_and_names_a_repository_on_another_server(self):
+        self.assertEqual(self.errors(record(mirror_repo="https://codeberg.org/example/example-app")), [])
+        self.assertEqual(self.errors(record(mirror_repo="https://git.example.dev/Example/example_app.v2")), [])
+        for bad in ("http://codeberg.org/example/example-app", "https://codeberg.org/example",
+                    "https://codeberg.org/example/example-app/", "https://codeberg.org/example/example-app/releases",
+                    "https://codeberg.org/example/example-app?tab=releases", "https://codeberg.org/example/example-app#top",
+                    "https://user@codeberg.org/example/example-app", "https://codeberg.org:8443/example/example-app",
+                    "https://10.0.0.1/example/example-app", "https://localhost/example/example-app",
+                    "https://Codeberg.org/example/example-app", "https://codeberg.org/example/..",
+                    "codeberg.org/example/example-app"):
+            with self.subTest(url=bad):
+                self.assertRejected(record(mirror_repo=bad), "mirror_repo must be https://<server>/<owner>/<repository>")
+        self.assertRejected(record(mirror_repo="https://github.com/example/example-app"),
+                            "mirror_repo must be on another server than GitHub")
+        self.assertRejected(record(mirror_repo=None), "mirror_repo must not be null")
+        self.assertRejected(reservation(mirror_repo="https://codeberg.org/example/future-game"),
+                            "mirror_repo must be absent in a reservation")
+
     def test_only_reservations_may_be_null(self):
         self.assertRejected(record(icon_url=None), "icon_url must not be null")
         self.assertRejected(record(version=None), "version must not be null")
