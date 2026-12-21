@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA77450",
+  "name": "Disc Dumper",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Copies the disc in the drive to an ISO image, a ZIP archive or a folder, with MD5 and SHA-256 checksums and retry of unreadable sectors.",
+  "license": "GPL-3.0",
+  "author": "Spolaryzowany",
+  "version": "01.000.000",
+  "source_repo": "https://github.com/Spolaryzowany/Disc-Dumper-PS5",
+  "artifact_url": "https://github.com/Spolaryzowany/Disc-Dumper-PS5/releases/download/01.000.000/PPSA77450.zip",
+  "sha256": "8b612d6bdd5076e9b7ed899637bdae0412bf471dddd96243fbcd8e3e79e91c38",
+  "icon_url": "https://raw.githubusercontent.com/Spolaryzowany/Disc-Dumper-PS5/01.000.000/launcher/sce_sys/icon0.png"
+}
