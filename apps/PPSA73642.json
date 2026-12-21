@@ -6,9 +6,9 @@
   "description": "Minecraft Java on PS5 with up to four players in local or online split screen, native PS VR2 and Sense controllers, up to 120 fps and shaders. Requires Java Edition.",
   "license": "GPL-3.0",
   "author": "Tom",
-  "version": "0.8.4",
+  "version": "0.9",
   "source_repo": "https://github.com/Shadow1363/MCVR",
-  "artifact_url": "https://github.com/Shadow1363/MCVR/releases/download/v0.8.4/PPSA73642.zip",
-  "sha256": "f820a6fa1613edbfd42f96561af854e227d3454e3dc052a7a9380ee7515a2ee7",
-  "icon_url": "https://raw.githubusercontent.com/Shadow1363/MCVR/v0.8.4/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Shadow1363/MCVR/releases/download/v0.9/PPSA73642.zip",
+  "sha256": "70dc904bc3d335d98c5a6db32d080aaf41461e6cfed04a832910dfd99eff03d4",
+  "icon_url": "https://raw.githubusercontent.com/Shadow1363/MCVR/v0.9/sce_sys/icon0.png"
 }
