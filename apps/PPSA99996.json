@@ -6,10 +6,10 @@
   "description": "Nuvio Pro is a controller-first streaming app for jailbroken PS5s, with EVO Player playback, PS5 keyboard search, profiles and resume support. The console hosts its own UI. Tested on firmware 12.70.",
   "license": "GPL-3.0",
   "author": "Shashank",
-  "version": "0.2.0-alpha.8",
+  "version": "0.3.0-alpha.1",
   "source_repo": "https://github.com/speed-y/nuvio-pro-ps5",
-  "artifact_url": "https://github.com/speed-y/nuvio-pro-ps5/releases/download/v0.2.0-alpha.8/PPSA99996.zip",
-  "sha256": "2c5b8b24b2ce9404ddc7d37b7afcab3e1948ea44aa16ba91781ab887bc8f8f50",
-  "icon_url": "https://raw.githubusercontent.com/speed-y/nuvio-pro-ps5/v0.2.0-alpha.8/assets/icon.png",
+  "artifact_url": "https://github.com/speed-y/nuvio-pro-ps5/releases/download/v0.3.0-alpha.1/PPSA99996.zip",
+  "sha256": "d507009ff87004fecc5ff0ab976a5c8f91242ced1d0982f40e79d75c736ece1e",
+  "icon_url": "https://raw.githubusercontent.com/speed-y/nuvio-pro-ps5/v0.3.0-alpha.1/assets/icon.png",
   "internalOnly": true
 }
