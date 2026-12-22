@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98662",
+  "name": "ChihiroStation",
+  "kind": "app",
+  "category": "emulators",
+  "description": "Sega Chihiro arcade games on a jailbroken PS5, with xbased",
+  "license": "GPL-3.0",
+  "author": "Jonathan Burtenshaw",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/JJBurtenshaw/ChihiroStation-PS5",
+  "artifact_url": "https://github.com/JJBurtenshaw/ChihiroStation-PS5/releases/download/v1.0.0/ChihiroStation-PS5-v1.0.0.zip",
+  "sha256": "b03c75a1f773fa514000701bef8c45c4825d9c323da649909db162711d651680",
+  "icon_url": "https://raw.githubusercontent.com/JJBurtenshaw/ChihiroStation-PS5/b01b3139cb625d34dfb953ce513035813f1d1d54/sce_sys/icon0.png"
+}
