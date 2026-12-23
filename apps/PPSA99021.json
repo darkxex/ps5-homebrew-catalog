@@ -6,9 +6,9 @@
   "description": "Mariachii is an independent Switch 2 emulator for PS5 and PS5 Pro with a purpose-built core that uses high-level emulation (HLE) without guest firmware or game decryption keys.",
   "license": "GPL-3.0-only",
   "author": "Mihawk",
-  "version": "01.000.003",
+  "version": "01.000.004",
   "source_repo": "https://github.com/mihawk-99/PS5_Mariachii",
-  "artifact_url": "https://github.com/mihawk-99/PS5_Mariachii/releases/download/01.000.003/PPSA99021.zip",
-  "sha256": "bf6037f6397edc18d76d9b6efaf7f274553407e3468ebd26f00c9b86e00262ae",
-  "icon_url": "https://raw.githubusercontent.com/mihawk-99/PS5_Mariachii/01.000.003/platform/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/mihawk-99/PS5_Mariachii/releases/download/01.000.004/PPSA99021.zip",
+  "sha256": "df5a8faa68df44aadc66da448ec5f2f5d23612e8936e1cf6087295b82a3b74b4",
+  "icon_url": "https://raw.githubusercontent.com/mihawk-99/PS5_Mariachii/01.000.004/platform/ps5/sce_sys/icon0.png"
 }
