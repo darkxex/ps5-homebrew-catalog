@@ -6,9 +6,9 @@
   "description": "A PlayStation (PS1) emulator built on SwanStation, with a controller-first library, ES-DE themes and game videos, network shares, USB disc drives, CRT shaders and RetroAchievements.",
   "license": "GPL-3.0-or-later",
   "author": "Press5elect",
-  "version": "build32",
+  "version": "build33",
   "source_repo": "https://github.com/Press5elect/PSSwanStation",
-  "artifact_url": "https://github.com/Press5elect/PSSwanStation/releases/download/build32/PSSwanStation-PS5-PPSA99248-build32.zip",
-  "sha256": "6ef563f64c47202886316ae0283cf61099a9522c5b669062387a7b6353c13d33",
+  "artifact_url": "https://github.com/Press5elect/PSSwanStation/releases/download/build33/PSSwanStation-PS5-PPSA99248-build33.zip",
+  "sha256": "1f7fa07ca78808962f6c92f7d419f2c9bb85f5d96dd99785b26c0f3821706305",
   "icon_url": "https://raw.githubusercontent.com/Press5elect/PSSwanStation/build26/ps5/sce_sys/icon0.png"
 }
