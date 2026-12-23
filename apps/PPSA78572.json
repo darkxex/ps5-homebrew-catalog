@@ -6,10 +6,10 @@
   "description": "Remote desktop and game streaming: play your PC or another PS5 on this console, or stream this PS5 to a PC, phone or TV, with HDR, DualSense haptics and up to four players.",
   "license": "GPL-3.0",
   "author": "PulsarDesk",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "source_repo": "https://github.com/PulsarDesk/pulsar-embedded",
-  "artifact_url": "https://github.com/PulsarDesk/pulsar-embedded/releases/download/v0.8.1/pulsar-ps5-v0.8.1.zip",
-  "sha256": "c7c64a5c20ab3140c5dfcb59394bbcb8d4cdeb745c21ebbd63cc03f4e52c4b38",
-  "icon_url": "https://raw.githubusercontent.com/PulsarDesk/pulsar-embedded/v0.8.1/app/sce_sys/icon0.png",
+  "artifact_url": "https://github.com/PulsarDesk/pulsar-embedded/releases/download/v0.9.0/pulsar-ps5-v0.9.0.zip",
+  "sha256": "75829fca81022daf59fdd0e56101bb25fed5c919c23b390c60cf4b526bdaf74a",
+  "icon_url": "https://raw.githubusercontent.com/PulsarDesk/pulsar-embedded/v0.9.0/app/sce_sys/icon0.png",
   "internalOnly": true
 }
