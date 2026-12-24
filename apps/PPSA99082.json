@@ -6,9 +6,9 @@
   "description": "Native PS5 GeForce NOW client with hardware video decoding, GPU presentation and keyboard/mouse forwarding.",
   "license": "GPL-3.0",
   "author": "OpenCloudGaming",
-  "version": "0.4.9",
+  "version": "0.4.10-test",
   "source_repo": "https://github.com/OpenCloudGaming/OpenNOW-PS5",
-  "artifact_url": "https://github.com/OpenCloudGaming/OpenNOW-PS5/releases/download/0.4.9/OpenNOW-PS5-0.4.9.zip",
-  "sha256": "2dba3dbc97d017acc407ebb967d183ff0303796a72ef321bb8b5b3a557ebf492",
-  "icon_url": "https://raw.githubusercontent.com/OpenCloudGaming/OpenNOW-PS5/0.4.9/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/OpenCloudGaming/OpenNOW-PS5/releases/download/0.4.10-test/OpenNOW-PS5-0.4.10-test.zip",
+  "sha256": "dfbde88da38482444544e5d838da7ba1891a62039cafb5d9aae678eb3ecf8b88",
+  "icon_url": "https://raw.githubusercontent.com/OpenCloudGaming/OpenNOW-PS5/0.4.10-test/sce_sys/icon0.png"
 }
