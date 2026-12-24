@@ -1,15 +1,14 @@
 {
   "titleid": "PPSA99875",
-  "name": "Soul Calibur 2 (RO)",
+  "name": "RingOut",
   "kind": "game",
   "category": "console-ports",
-  "description": "RingOut 1.1 Beta updates combat audio and Vulkan. Prepare your US GameCube disc on Windows for Link. Add Xbox and US PS2 discs during setup for Spawn and Heihachi. Existing players can keep their...",
+  "description": "Play Link, Spawn and Heihachi on one PS5 roster in 1.0 Beta. Link comes from your US GameCube disc. Use the Windows Setup Kit to import Spawn from Xbox and Heihachi from US PS2.",
   "license": "GPL-2.0",
   "author": "GUMMIBRI",
   "version": "1.1.0-beta",
   "source_repo": "https://github.com/GUMMIBRI/RingOut-PS5",
   "artifact_url": "https://github.com/GUMMIBRI/RingOut-PS5/releases/download/v1.1.0-beta/RingOut-1.1-Beta-PS5-v2.zip",
   "sha256": "0fd24c1240768904455506dbc2c1bea3dfa0f18a47016d784b0e7d46f0cfeb88",
-  "icon_url": null,
-  "icon_member": "PPSA99875/sce_sys/icon0.png"
+  "icon_url": "https://raw.githubusercontent.com/GUMMIBRI/RingOut-PS5/v1.1.0-beta/ringout-icon.png"
 }
