@@ -3,13 +3,13 @@
   "name": "GridClash",
   "kind": "game",
   "category": "homebrew-games",
-  "description": "Party car game for up to 8 players: ram rivals off a shrinking platform. Up to 4 controllers, bots, online rooms and crossplay with PC, Android and browser. Online: EU server only.",
+  "description": "Party car game for up to 8 players: ram rivals off a shrinking platform. Up to 4 controllers, bots, online rooms and crossplay with PC, Android and browser. Online: EU server only. The first launch takes a little longer (shaders are compiled once).",
   "license": "GPL-3.0",
   "author": "Comatron",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "source_repo": "https://github.com/comatron/GridClash-PS5",
-  "artifact_url": "https://github.com/comatron/GridClash-PS5/releases/download/v1.2.0/PPSA97310.zip",
-  "sha256": "47732fc4bc30c13a12b6a3e43a792014e6ce0d8edddf968d30871cb57a2953a6",
+  "artifact_url": "https://github.com/comatron/GridClash-PS5/releases/download/v1.2.1/PPSA97310.zip",
+  "sha256": "09159959f8e303f5bc42f791bf806b09c54dfd2ab207d08929744f5efe3dc52b",
   "icon_url": null,
   "icon_member": "PPSA97310/sce_sys/icon0.png"
 }
