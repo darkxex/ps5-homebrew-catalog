@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99403",
+  "name": "PS5SXP",
+  "kind": "app",
+  "category": "emulators",
+  "description": "PS5SXP: PSP games on a PS5",
+  "license": "GPL-3.0",
+  "author": "Sword",
+  "version": "sxp-0-3",
+  "source_repo": "https://github.com/Swordpdf/PS5SXP",
+  "artifact_url": "https://github.com/Swordpdf/PS5SXP/releases/download/sxp-0-3/PS5SXP-sxp-0-3.zip",
+  "sha256": "185f3d1443c9e32168d788e26c53d71138bbf895668e39a6cfbeea0f3838573b",
+  "icon_url": "https://raw.githubusercontent.com/Swordpdf/PS5SXP/e200bd99db44e865edd054afbfb14b0ca2081e48/sce_sys/icon0.png"
+}
