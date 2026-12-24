@@ -6,9 +6,9 @@
   "description": "Odin, the Sega Hikaru and Gaelco 3D arcade emulator, ported to jailbroken PS5 with Vulkan",
   "license": "GPL-3.0",
   "author": "Jonathan Burtenshaw",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source_repo": "https://github.com/JJBurtenshaw/OdinStation-PS5",
-  "artifact_url": "https://github.com/JJBurtenshaw/OdinStation-PS5/releases/download/v1.0.0/OdinStation-PS5-v1.0.0.zip",
-  "sha256": "244801b4787ba3a1095eebd0a2c78eedf8909d4b8b7c5318413088af86309337",
+  "artifact_url": "https://github.com/JJBurtenshaw/OdinStation-PS5/releases/download/v1.1.0/OdinStation-PS5-v1.1.0.zip",
+  "sha256": "bae24121b3e4d2dbee9a27d89da24276936fc545de46c830acdaf60c147c6507",
   "icon_url": "https://raw.githubusercontent.com/JJBurtenshaw/OdinStation-PS5/19f9ccaf7cffe9f99df1b981daa6c60b9dfc429d/sce_sys/icon0.png"
 }
