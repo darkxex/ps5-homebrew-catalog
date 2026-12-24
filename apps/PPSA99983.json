@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99983",
+  "name": "Not Even a Mouse",
+  "kind": "game",
+  "category": "homebrew-games",
+  "description": "A 2D game about being quiet: a dark house you see only by sound, where the sleepers hear you too. Idea, design and code entirely by Claude Opus 5.6, given free rein.",
+  "license": "GPL-3.0",
+  "author": "Claude Opus 5.6 (tested by shwan-ps5)",
+  "version": "01.000.000",
+  "source_repo": "https://github.com/shwan-ps5/not-even-a-mouse",
+  "artifact_url": "https://github.com/shwan-ps5/not-even-a-mouse/releases/download/01.000.000/NotEvenAMouse-01.000.000.zip",
+  "sha256": "5b664c4608ff034d96036c59345bc11f7df76b2a8e9826b8bc0bd62b6a62c8ad",
+  "icon_url": "https://raw.githubusercontent.com/shwan-ps5/not-even-a-mouse/01.000.000/ps5/art/icon0.png"
+}
