@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99072",
+  "name": "Dcord",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Unofficial Discord client, not affiliated with or endorsed by Discord or Sony: chat, voice and Go Live. Test builds are on GitHub; a store release is coming.",
+  "license": "AGPL-3.0-only",
+  "author": "abhi245y",
+  "version": null,
+  "source_repo": null,
+  "artifact_url": null,
+  "sha256": null,
+  "icon_url": null
+}
