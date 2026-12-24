@@ -3,13 +3,13 @@
   "name": "Parasite Eve 2 PS5",
   "kind": "game",
   "category": "console-ports",
-  "description": "Discord: https://discord.gg/Yg88tHYXK. PS5 beta: Modern screen-relative stick/D-pad movement, Classic selectable, optional HD rooms and app-local saves. Requires own USA discs.",
+  "description": "Discord: https://discord.gg/Yg88tHYXK. Modern or Classic controls and wardrobe options. Requires your own US discs. Copy PC HD packs manually. In-game downloads and verification failed in testing.",
   "license": "CC0-1.0",
   "author": "GUMMIBRI",
-  "version": "v0.3.9.8-ps5-beta",
+  "version": "v0.4.0-ps5-beta",
   "source_repo": "https://github.com/GUMMIBRI/parasite-eve-ii-pc",
-  "artifact_url": "https://github.com/GUMMIBRI/parasite-eve-ii-pc/releases/download/v0.3.9.8-ps5-beta/Parasite-Eve-2-PS5-0.3.9.8-beta.zip",
-  "sha256": "50cf9a9588932750a674a65f9ea34b9c81948f4ffd621f379ff17e9f8cde7eef",
+  "artifact_url": "https://github.com/GUMMIBRI/parasite-eve-ii-pc/releases/download/v0.4.0-ps5-beta/Parasite-Eve-2-PS5-0.4.0-beta.zip",
+  "sha256": "33acdabb80ec89674930a926bc46959bd09588c33e293661b71d1b367f412290",
   "icon_url": null,
   "icon_member": "PPSA77023/sce_sys/icon0.png"
 }
