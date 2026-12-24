@@ -6,9 +6,9 @@
   "description": "Pokémon Platinum decomp port for the PS5",
   "license": "MIT",
   "author": "cybervisi0n",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "source_repo": "https://github.com/cybervisi0n/pokeplatinum",
-  "artifact_url": "https://github.com/cybervisi0n/pokeplatinum/releases/download/v0.3.0/release_ps5.zip",
-  "sha256": "f3a8e3b4ff0cc2f02989b16be5130f6455923d7efc6dde88c3aff0db24031f42",
+  "artifact_url": "https://github.com/cybervisi0n/pokeplatinum/releases/download/v0.3.1/release_ps5.zip",
+  "sha256": "c7a3964e08019af4272571e2487793173451498d215484742fab9e5a5920ec5e",
   "icon_url": "https://raw.githubusercontent.com/cybervisi0n/pokeplatinum/f983c87a547023a79df2d04833e45804456ae454/prospero/sce_sys/icon0.png"
 }
