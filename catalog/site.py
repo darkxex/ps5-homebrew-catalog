@@ -186,6 +186,51 @@ def first_listed(apps_dir: Path) -> dict[str, str]:
     return dates
 
 
+def _app_title(record: Record) -> str:
+    """The page title of an app: its name with the words people search for."""
+    what = "coming soon" if record.reserved else "homebrew download"
+    return f"{record.data['name']} for PS5 — {what} | PS5 Homebrew Store"
+
+
+def _app_description(record: Record) -> str:
+    """The record's description, followed by what it is, who made it and which version."""
+    d = record.data
+    text = d["description"].strip()
+    if text and text[-1] not in ".!?":
+        text += "."
+    version = f", {version_label(d['version'])}" if d["version"] and not record.reserved else ""
+    return f"{text} PS5 homebrew {KIND_LABELS[d['kind']].lower()} by {d['author']}{version}.".strip()
+
+
+def _structured_data(record: Record, home: str, page: str, image: str) -> str:
+    """schema.org data for an app page; a JSON block is data, so the script policy does not apply."""
+    d = record.data
+    app = {
+        "@type": "SoftwareApplication", "name": d["name"], "description": d["description"], "url": page,
+        "image": image, "operatingSystem": "PlayStation 5", "author": {"@type": "Person", "name": d["author"]},
+        "applicationCategory": "GameApplication" if d["kind"] == "game" else "UtilitiesApplication",
+    }
+    if d["version"] and not record.reserved:
+        app["softwareVersion"] = d["version"]
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "PS5 Homebrew Store", "item": home},
+        {"@type": "ListItem", "position": 2, "name": d["name"], "item": page},
+    ]}
+    data = json.dumps({"@context": "https://schema.org", "@graph": [app, crumbs]},
+                      ensure_ascii=False, separators=(",", ":"))
+    # "<" is escaped so no value can close the element.
+    return '\n<script type="application/ld+json">' + data.replace("<", "\\u003c") + "</script>"
+
+
+def _sitemap(pages: list[tuple[str, str | None]]) -> str:
+    """The sitemap of the website's pages."""
+    entries = "".join(
+        f"  <url><loc>{e(url)}</loc>" + (f"<lastmod>{e(date)}</lastmod>" if date else "") + "</url>\n"
+        for url, date in pages)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + "</urlset>\n")
+
+
 def display_date(iso: str) -> str:
     months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
     year, month, day = iso[:10].split("-")
@@ -1002,20 +1047,26 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                            "from the developer's GitHub release and is pinned by SHA-256.",
                canonical=site_url + base, body=index_body, page_class="page-home")
 
+    # Every page a search engine should index, with the date its listing last changed when known.
+    indexed: list[tuple[str, str | None]] = [(site_url + base, None)]
+
     # App pages.
     for record in records:
         values = dict(shared, **numbered[record.id])
         if not record.reserved:
             values["steps"] = _install_steps(record)
         write_page(root / "app" / record.id / "index.html",
-                   title=f"{record.data['name']} — PS5 Homebrew Store", description=record.data["description"],
+                   title=_app_title(record), description=_app_description(record),
                    canonical=site_url + page_url(record),
-                   body=theme_obj.render("app-soon.html" if record.reserved else "app.html", values),
+                   body=theme_obj.render("app-soon.html" if record.reserved else "app.html", values)
+                   + _structured_data(record, site_url + base, site_url + page_url(record), site_url + icons[record.id]),
                    og_image=site_url + icons[record.id], page_class="page-app")
+        indexed.append((site_url + page_url(record), _utc(updated.get(record.path.name))))
 
     # Submit page: a form that reads the developer's repository in the browser (site/shared/submit.js).
     submit_template = theme_obj.template("submit.html")
     if submit_template:
+        indexed.append((f"{site_url}{base}submit/", None))
         category_options = "".join(f'<option value="{key}" data-i18n="cat.{key}">{e(label)}</option>'
                                    for key, label in CATEGORIES.items())
         kind_options = "".join(f'<option value="{kind}" data-i18n="kind.{kind}">{e(KIND_LABELS[kind])}</option>'
@@ -1049,6 +1100,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
             names = sorted({r.data["author"] for r in group}, key=str.casefold)
             credit = "" if [n.casefold() for n in names] == [owner.casefold()] else \
                 f'<p class="page__line" translate="no">{e(", ".join(names))}</p>'
+            indexed.append((f"{site_url}{base}dev/{key}/", None))
             write_page(root / "dev" / key / "index.html", title=f"{owner} — PS5 Homebrew Store",
                        description=f"{len(group)} native PS5 app(s) by {owner} in the PS5 Homebrew Store.",
                        canonical=f"{site_url}{base}dev/{key}/", page_class="page-dev",
@@ -1197,5 +1249,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
         _write_json(root / "api" / API_VERSION / "apps" / f"{gone}.json",
                     {"schema": API_SCHEMA, "id": gone, "titleid": gone[:9], "status": "withdrawn"})
     (out / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
-    (out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    (root / "sitemap.xml").write_text(_sitemap(indexed), encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site_url}{base}sitemap.xml\n",
+                                    encoding="utf-8")
     return total

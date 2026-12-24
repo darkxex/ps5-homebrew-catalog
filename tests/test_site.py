@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from xml.etree import ElementTree
 
 from catalog.report import Report
 from catalog import site
@@ -81,6 +82,23 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn("/ps5/* /:splat 301", redirects)
         self.assertNotIn(" 302", redirects)
         self.assertFalse((root / "list").exists())
+
+    def test_search_engines_get_a_sitemap_and_structured_data(self):
+        self.build()
+        sitemap = ElementTree.fromstring((self.out / "sitemap.xml").read_bytes())
+        urls = [loc.text for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        self.assertIn("https://catalog.example/", urls)
+        self.assertIn("https://catalog.example/app/PPSA01234/", urls)
+        self.assertNotIn("https://catalog.example/tv/", urls)
+        for url in urls:
+            path = url.removeprefix("https://catalog.example/")
+            self.assertTrue((self.out / path / "index.html").is_file(), url)
+        self.assertIn("Sitemap: https://catalog.example/sitemap.xml",
+                      (self.out / "robots.txt").read_text(encoding="utf-8"))
+        page = (self.out / "app" / "PPSA01234" / "index.html").read_text(encoding="utf-8")
+        block = page.split('<script type="application/ld+json">')[1].split("</script>")[0]
+        self.assertEqual(json.loads(block)["@graph"][0]["name"], "Evil <script>alert(1)</script>")
+        self.assertNotIn("<", block)
 
     def test_two_apps_can_share_a_title_id(self):
         write_record(self.apps, record(
