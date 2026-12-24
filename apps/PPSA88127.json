@@ -6,9 +6,9 @@
     "description":  "Fast native 4K 60fps IPTV player (M3U/Xtream) for PS5 (FW 4.xx–14.42) — 11 languages, EPG, VOD \u0026 1-scan QR setup.",
     "license":  "GPL-3.0",
     "author":  "ApazPlayer",
-    "version":  "1.0.37",
+    "version":  "1.0.38",
     "source_repo":  "https://github.com/apazplayertv/apazplayer-ps5",
-    "artifact_url":  "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.37/ApazPlayer-PS5-1.0.37-PPSA88127.zip",
-    "sha256":  "73ce0de78e0995179111c162e5571d933148a21622bf508142e0467b026dacbc",
-    "icon_url":  "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.37/sce_sys/icon0.png"
+    "artifact_url":  "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.38/ApazPlayer-PS5-1.0.38-PPSA88127.zip",
+    "sha256":  "41782a29db07bb3ccf9d2a7e59221994b9659845983242de16d2ccf0d91e430d",
+    "icon_url":  "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.38/sce_sys/icon0.png"
 }
