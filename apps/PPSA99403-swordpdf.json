@@ -5,7 +5,7 @@
   "category": "emulators",
   "description": "PS5SXP: PSP games on a PS5",
   "license": "GPL-3.0",
-  "author": "Sword",
+  "author": "Swordpdf",
   "version": "sxp-0-3",
   "source_repo": "https://github.com/Swordpdf/PS5SXP",
   "artifact_url": "https://github.com/Swordpdf/PS5SXP/releases/download/sxp-0-3/PS5SXP-sxp-0-3.zip",
