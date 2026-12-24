@@ -3,7 +3,7 @@
   "name": "GridClash",
   "kind": "game",
   "category": "homebrew-games",
-  "description": "Party car game for up to 8 players: ram rivals off a shrinking platform. Up to 4 controllers, bots, online rooms and crossplay with PC, Android and browser. Online: EU server only. The first launch takes a little longer (shaders are compiled once).",
+  "description": "Party car game for up to 8 players: ram rivals off a shrinking platform. Up to 4 controllers, bots, online rooms and crossplay with PC, Android and browser. Online: EU server only. The first launch...",
   "license": "GPL-3.0",
   "author": "Comatron",
   "version": "1.2.1",
