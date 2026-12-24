@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99982",
+  "name": "Hand in Hand",
+  "kind": "game",
+  "category": "homebrew-games",
+  "description": "A skating game for two people and one controller: draw glowing loops on the ice to light the lanterns. Idea, design, code and music entirely by Claude Opus 5.6, given free rein.",
+  "license": "GPL-3.0",
+  "author": "Claude Opus 5.6 (tested by shwan-ps5)",
+  "version": "01.000.000",
+  "source_repo": "https://github.com/shwan-ps5/hand-in-hand",
+  "artifact_url": "https://github.com/shwan-ps5/hand-in-hand/releases/download/01.000.000/HandInHand-01.000.000.zip",
+  "sha256": "8f9250f0462709ad959a3b9f29c22d99ed5c03dcc2df0ce52f901382ae6788c9",
+  "icon_url": "https://raw.githubusercontent.com/shwan-ps5/hand-in-hand/01.000.000/ps5/art/icon0.png"
+}
