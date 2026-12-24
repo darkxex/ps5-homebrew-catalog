@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99303",
+  "name": "PS5SX3",
+  "kind": "app",
+  "category": "emulators",
+  "description": "Unofficial port of the RPCS3 PS3 emulator to a jailbroken PS5 (work in progress). Not affiliated with RPCS3 or Sony.",
+  "license": "GPL-2.0",
+  "author": "Swordpdf",
+  "version": "1.0",
+  "source_repo": "https://github.com/Swordpdf/PS5SX3",
+  "artifact_url": "https://github.com/Swordpdf/PS5SX3/releases/download/v1.0/PS5SX3-1.0.zip",
+  "sha256": "19126bf05510f572f45296843be33a45c24d997a45cd736d42fff2ed74a722af",
+  "icon_url": "https://raw.githubusercontent.com/Swordpdf/PS5SX3/e28d7deea6a920f7382c534c14446a73d58a63e3/rpcs3/ps5/title/sce_sys/icon0.png"
+}
