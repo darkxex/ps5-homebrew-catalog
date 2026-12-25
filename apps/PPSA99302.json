@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99302",
+  "name": "Squid2Recomp",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Unofficial PS5 port of Splatoon Raiders for Nintendo Switch 2. The store installs a guide; you build the game on a computer from your own dump (1.1.1).",
+  "license": "GPL-3.0",
+  "author": "MochiKernel",
+  "version": "0.1.1-beta",
+  "source_repo": "https://github.com/MochiKernel/Squid2Recomp",
+  "artifact_url": "https://github.com/MochiKernel/Squid2Recomp/releases/download/v0.1.1-beta/PPSA99302.zip",
+  "sha256": "ec6b8470ff46f67238af6c9b6fea8c644d955abbe7c28685f3aeacbeca73e474",
+  "icon_url": "https://raw.githubusercontent.com/MochiKernel/Squid2Recomp/v0.1.1-beta/title/sce_sys/icon0.png",
+  "internalOnly": true
+}
