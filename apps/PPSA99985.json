@@ -6,9 +6,9 @@
   "description": "A gravity puzzle for PS VR2: sling comets past suns, pulsars and black holes to wake the stars. Idea, design and code entirely by Claude Opus 5.6, given free rein.",
   "license": "GPL-3.0",
   "author": "Claude Opus 5.6 (tested by shwan-ps5)",
-  "version": "01.000.000",
+  "version": "01.000.001",
   "source_repo": "https://github.com/shwan-ps5/perihelion",
-  "artifact_url": "https://github.com/shwan-ps5/perihelion/releases/download/01.000.000/Perihelion-01.000.000.zip",
-  "sha256": "635883c00ef9343a2d0eb1658ebd02f9da6b0030438b6897edfd7d94fce05cab",
-  "icon_url": "https://raw.githubusercontent.com/shwan-ps5/perihelion/01.000.000/ps5/art/icon0.png"
+  "artifact_url": "https://github.com/shwan-ps5/perihelion/releases/download/01.000.001/Perihelion-01.000.001.zip",
+  "sha256": "ef42e5a1228a8b288bcdde6dbab3beb6fb4c7fdc9f4ae4cf88b4639676ca13dd",
+  "icon_url": "https://raw.githubusercontent.com/shwan-ps5/perihelion/01.000.001/ps5/art/icon0.png"
 }
