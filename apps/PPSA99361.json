@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99361",
+  "name": "GoldenNote",
+  "kind": "game",
+  "category": "homebrew-games",
+  "description": "Karaoke game for up to four singers that plays a song's YouTube video with scrolling lyrics, scores everyone on pitch, and lets you use phones as microphones or sing online.",
+  "license": "GPL-3.0",
+  "author": "exploitizm",
+  "version": "01.000.000",
+  "source_repo": "https://github.com/exploitizm/GoldenNote",
+  "artifact_url": "https://github.com/exploitizm/GoldenNote/releases/download/01.000.000/PPSA99361-folder.zip",
+  "sha256": "a390545be8469a43a0261314905ed3960deae6add46c643c074e9ae9b95c9054",
+  "icon_url": "https://raw.githubusercontent.com/exploitizm/GoldenNote/733e3ce172e84ce678cf40e78d6fdd368b51ec79/sce_sys/icon0.png"
+}
