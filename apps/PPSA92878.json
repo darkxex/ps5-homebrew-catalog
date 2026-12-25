@@ -6,9 +6,9 @@
   "description": "Custom fan curve for the PS5: choose how fast the fan runs at each temperature, with live readings, 24-hour history and presets.",
   "license": "GPL-3.0",
   "author": "Milad",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "source_repo": "https://github.com/MiladRTX/Breeze",
-  "artifact_url": "https://github.com/MiladRTX/Breeze/releases/download/v1.9.1/PPSA92878.zip",
-  "sha256": "1feb0321a4b79c965b86e8ebd3b7b6a7294a19ef311df5ba831a642dd4dd527e",
-  "icon_url": "https://raw.githubusercontent.com/MiladRTX/Breeze/v1.9.1/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/MiladRTX/Breeze/releases/download/v1.9.2/PPSA92878.zip",
+  "sha256": "2826b4a846609f8dcb5f2589f8a7a4a7de7d99a23e971ddedfe8b27274a8b634",
+  "icon_url": "https://raw.githubusercontent.com/MiladRTX/Breeze/v1.9.2/app/sce_sys/icon0.png"
 }
