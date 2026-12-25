@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99330",
+  "name": "Wild2Recomp",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Unofficial PS5 port of Breath of the Wild, Nintendo Switch 2 Edition. The store installs a guide; you build the game on a computer from your own dump (1.9.0).",
+  "license": "GPL-3.0",
+  "author": "MochiKernel",
+  "version": "0.1.2-beta",
+  "source_repo": "https://github.com/MochiKernel/Wild2Recomp",
+  "artifact_url": "https://github.com/MochiKernel/Wild2Recomp/releases/download/v0.1.2-beta/PPSA99330.zip",
+  "sha256": "59d252f5dfe578f7fb0d6f5b8fdc056d8ac83ca97534364daee9c027d2692cc8",
+  "icon_url": "https://raw.githubusercontent.com/MochiKernel/Wild2Recomp/v0.1.2-beta/title/sce_sys/icon0.png",
+  "internalOnly": true
+}
