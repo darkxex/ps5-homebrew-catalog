@@ -6,9 +6,9 @@
   "description": "Syncs your emulator saves and states with a RomM server and downloads games from your RomM library.",
   "license": "GPL-3.0",
   "author": "s0liton",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "source_repo": "https://github.com/s0liton/RommPS",
-  "artifact_url": "https://github.com/s0liton/RommPS/releases/download/v1.5.0/PPSA76677.zip",
-  "sha256": "b06bc67b9259fc855347d623f4b2e959c784aae98ee4dd67945b2e2354b9496e",
-  "icon_url": "https://raw.githubusercontent.com/s0liton/RommPS/v1.5.0/platform/ps5/app/rommps/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/s0liton/RommPS/releases/download/v1.5.1/PPSA76677.zip",
+  "sha256": "85eb23d88873cddf241b3eda089b3bb92ccc0cb081ad7583a5c70fd1ea816251",
+  "icon_url": "https://raw.githubusercontent.com/s0liton/RommPS/v1.5.1/platform/ps5/app/rommps/ps5/sce_sys/icon0.png"
 }
