@@ -502,7 +502,7 @@ site's header rules.
 | `sha256` | The record; it must equal the digest GitHub computes for the file | Same |
 | `size`, `released`, `prerelease` | GitHub's API for the release | Read when the release is first built into the site, then again at a rebuild, at most once a day |
 | `release_notes` | The release's notes in GitHub's API, reduced to plain text | Same |
-| `content_version` | `sce_sys/param.json` in the app's repository at the release tag | Same; see [App versions](versioning.md) |
+| `content_version` | `sce_sys/param.json` in the release's `.zip`, or else in the app's repository at the release tag | Same; see [App versions](versioning.md) |
 | `updated` | The record's history in this repository | Every build |
 | Icons | `icon_url`, converted to PNG | Every build, cached |
 | `manifest.json` | The hashes of the files this build produced; `sequence` is the number of commits in the catalog's history | Every build |

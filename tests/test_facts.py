@@ -66,11 +66,17 @@ class ContentVersionTests(unittest.TestCase):
         self.zip_member = patcher.start()
         self.addCleanup(patcher.stop)
 
-    def test_falls_back_to_the_release_zip_when_the_repository_has_none(self):
+    def test_read_from_the_release_zip(self):
         self.zip_member.return_value = ("PPSA01234/sce_sys/param.json", param(version="01.000.033").encode())
         self.assertEqual(find_content_version(self.record, FakeGitHub(), fetch=no_download),
                          ("01.000.033", "release:PPSA01234/sce_sys/param.json"))
         self.assertEqual(self.zip_member.call_args.args[:2], (DATA["artifact_url"], "sce_sys/param.json"))
+
+    def test_the_release_zip_wins_over_a_stale_repository(self):
+        self.zip_member.return_value = ("PPSA01234/sce_sys/param.json", param(version="02.010.800").encode())
+        github = FakeGitHub({"sce_sys/param.json": param(version="02.010.300")})
+        found = find_content_version(self.record, github, fetch=lambda url, limit: param(version="02.010.300").encode())
+        self.assertEqual(found, ("02.010.800", "release:PPSA01234/sce_sys/param.json"))
 
     def test_the_release_zip_must_hold_this_titles_param_json(self):
         self.zip_member.return_value = ("sce_sys/param.json", param("PPSA09999").encode())
@@ -142,7 +148,7 @@ class FactsTests(unittest.TestCase):
     def test_lookup(self):
         self.assertEqual(lookup(self.record, FakeGitHub(), self.fetch), Facts(
             size=4096, released="2026-09-01T10:00:00Z", prerelease=True, content_version="01.000.020",
-            param_path="app/sce_sys/param.json", downloads_total=True, downloads_zips=True, downloads_top=True))
+            param_path="app/sce_sys/param.json", downloads_total=True, downloads_zips=True, downloads_top=True, zip_first=True))
 
     def test_downloads_count_the_top_zip_of_the_listed_release(self):
         github = FakeGitHub()

@@ -212,7 +212,8 @@ specification, including how clients find updates and how the API is versioned.
 
 Besides the records, it carries each release's download size, release date and
 content version. They come from GitHub's API and from the `param.json` in the
-app's repository; no artifact is downloaded. Each belongs to one exact file, so
+release's `.zip` (or else in the app's repository); no artifact is downloaded
+whole. Each belongs to one exact file, so
 it is looked up once and kept in the build's cache next to the icons. An
 offline build (`--no-icons`) leaves them `null`.
 

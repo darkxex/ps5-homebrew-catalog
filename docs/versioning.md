@@ -29,9 +29,9 @@ have no common format and no defined order.
    numbers, left to right: `01.000.009` < `01.000.010` < `01.001.000` <
    `02.000.000`.
 4. **Keep `param.json` in your repository**, with the value the release
-   actually ships, in the commit your release tag points at. If you don't, the
-   catalog falls back to the copy inside your release's `.zip` (see below), but
-   a committed file is the reliable way.
+   actually ships, in the commit your release tag points at. The catalog reads
+   the copy inside your release's `.zip` first (see below) and uses the
+   repository's when the `.zip` gives none.
 
 ```json
 {
@@ -62,17 +62,16 @@ instead; then rules 2 and 4 are what make updates work:
 
 The release is never downloaded: the `sha256` is GitHub's own digest of the
 file. When a release is listed, the catalog looks for a `sce_sys/param.json`
-whose `titleId` is your app's, first in your repository **at the release tag**:
+whose `titleId` is your app's:
 
-1. next to the icon, when `icon_url` points at `…/sce_sys/icon0.png` in the
-   same repository;
-2. otherwise anywhere in the repository, nearest the root first (other titles'
-   `param.json` files, such as vendored samples, are skipped);
-3. otherwise, inside the release's `.zip`, at `sce_sys/param.json` (nearest the
-   top first). Only the ZIP's file list and that one small file are fetched,
-   with HTTP range requests, never the whole archive. This also lets a
-   submission whose repository holds no `sce_sys/` folder pass the `param.json`
-   check; reviewers are told it was read from the ZIP;
+1. inside the release's `.zip`, at `sce_sys/param.json` (nearest the top first).
+   This is what gets installed, so it wins over your repository. Only the ZIP's
+   file list and that one small file are fetched, with HTTP range requests,
+   never the whole archive;
+2. otherwise, in your repository **at the release tag**, next to the icon, when
+   `icon_url` points at `…/sce_sys/icon0.png` in the same repository;
+3. otherwise anywhere in the repository at the tag, nearest the root first
+   (other titles' `param.json` files, such as vendored samples, are skipped);
 4. otherwise, if the record's `version` is already in the `NN.NNN.NNN` format,
    that is used.
 
@@ -81,10 +80,8 @@ API. The app is still listed and installable; clients just can't tell whether
 an installed copy is current.
 
 If your build generates `param.json` and ships it only in the ZIP, it is read
-from there. Otherwise, do one of these: commit the generated
-file, commit a `sce_sys/param.json` with the right `titleId` and
-`contentVersion` and have the build start from it, or tag releases with the
-content version.
+from there. If the ZIP has none, commit a `sce_sys/param.json` with the right
+`titleId` and `contentVersion`, or tag releases with the content version.
 
 ## What the checks tell you
 
@@ -93,7 +90,7 @@ Neither of these blocks a listing; they are there so you notice.
 | Where | Message | Meaning |
 | --- | --- | --- |
 | Submission check | `contentVersion 01.000.070 (from sce_sys/param.json)` | Read correctly. |
-| Submission check | `no contentVersion found for this release …` | Rule 4: nothing to read at the tag. |
+| Submission check | `no contentVersion found for this release …` | Nothing to read in the `.zip` or at the tag. |
 | Submission check | `contentVersion … is not higher than the listed release's …` | Rule 2 or 3: consoles won't see this release as an update. |
 | Daily update pull request | `` `contentVersion`: `01.000.060` → `01.000.070` `` | The update will reach consoles. |
 | Daily update pull request | `` `contentVersion` is still `01.000.000` `` | Listed, but consoles won't see it as an update. |

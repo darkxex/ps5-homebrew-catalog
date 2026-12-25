@@ -68,7 +68,8 @@ For a pull request the checker:
    ZIP became the only accepted format keeps validating; that a new listing or
    a new release is a `.zip` is checked in review.
 6. **Reads the content version.** It looks for the release's `contentVersion`
-   in the repository's `sce_sys/param.json` at the release tag and reports it.
+   in `sce_sys/param.json` inside the release's `.zip`, or else in the
+   repository at the release tag, and reports it.
    It warns, without failing, when there is none or when it isn't higher than
    the listed release's, because consoles then can't see the release as an
    update ([App versions](versioning.md)).
@@ -292,7 +293,8 @@ commits that don't go through a pull request.
 
 The deploy that follows builds the website and the [store API](api.md). For
 each release it hasn't seen, the build asks GitHub for the download size and
-release date and reads the content version from the repository's `param.json`;
+release date and reads the content version from the `param.json` in the ZIP
+(or else in the repository);
 the answers are cached with the icons, keyed by the file's sha256, so later
 builds ask only about new releases. If GitHub can't be reached, the build
 still succeeds: those fields are `null` for that app until the next build.

@@ -1,15 +1,17 @@
 """Facts about a listed release that GitHub knows and the record doesn't state.
 
 The store API (docs/api.md) publishes each app's download size, release date
-and content version. None of them needs the artifact: the size and date come
-from the release in GitHub's API, and the content version from the
-`sce_sys/param.json` the repository holds at the release tag.
+and content version. The size and date come from the release in GitHub's
+API, and the content version from the `sce_sys/param.json` inside the release's
+ZIP, or the one the repository holds at the release tag.
 
 The content version (`contentVersion`, "01.000.070") is what a console reports
 for an installed title, so it is the value clients compare to find updates. It
-is `None` when neither the repository at the tag nor the release's ZIP (read with range
-requests, never downloaded whole) has a param.json for this title, or
-its contentVersion isn't in the PlayStation format; clients then can't tell
+is read from the release's ZIP first (with range requests, never downloaded
+whole), because that is what gets installed and the repository's copy can be
+behind it. It is `None` when neither the ZIP nor the repository at the tag has a
+param.json for this title with a contentVersion in the PlayStation format, and
+the version isn't one either; clients then can't tell
 whether an installed copy is current.
 
 Facts belong to one exact file, so they are cached by the record's sha256 and
@@ -48,7 +50,7 @@ class Facts:
     size: int | None = None                # bytes of the listed file
     released: str | None = None            # when the release was published (ISO 8601, UTC)
     prerelease: bool | None = None
-    content_version: str | None = None     # param.json contentVersion at the tag
+    content_version: str | None = None     # param.json contentVersion of the release
     param_path: str | None = None          # where it was read from ("version" when taken from the record)
     notes: str | None = None               # the release's notes as the developer wrote them (GitHub Markdown)
     uploader: str | None = None            # who attached the file: "actions" (a workflow) or "developer"
@@ -56,6 +58,7 @@ class Facts:
     downloads_total: bool = False          # downloads adds up every release of the file (older answers counted one)
     downloads_zips: bool = False           # downloads adds up the .zip files of every release (older answers matched one file name)
     downloads_top: bool = False            # downloads counts only the most downloaded .zip of each release (older answers added every .zip)
+    zip_first: bool = False                # content_version looked for in the ZIP first (older answers preferred the repository)
 
 
 def canonical_content_version(value: object) -> str | None:
@@ -90,10 +93,26 @@ def _content_version(text: str, titleid: str) -> str | None:
     return canonical_content_version(param.get("contentVersion"))
 
 
+def _zip_content_version(data: dict) -> tuple[str | None, str | None]:
+    """(contentVersion, where) from the param.json inside the release's ZIP; (None, None) when it gives none."""
+    if not data["artifact_url"].lower().endswith(".zip"):
+        return None, None
+    try:
+        member = artifacts.read_zip_member(data["artifact_url"], "sce_sys/param.json", MAX_PARAM_BYTES)
+    except (artifacts.DownloadError, OSError):
+        return None, None
+    found = member and _content_version(member[1].decode("utf-8", errors="replace"), data["titleid"])
+    return (found, "release:" + member[0]) if found else (None, None)
+
+
 def find_content_version(record: Record, github: GitHub, fetch=None) -> tuple[str | None, str | None]:
     """(contentVersion, where it was found) for the record's release; raises GitHubError when GitHub can't answer."""
     fetch = fetch or artifacts.fetch_small
     data = record.data
+    # The ZIP is what a console installs, so it wins over the repository's copy.
+    found, where = _zip_content_version(data)
+    if found:
+        return found, where
     # The icon usually sits next to param.json; that path costs one plain download and no API request.
     raw = f"https://raw.githubusercontent.com/{record.owner}/{record.repo}/"
     icon = data["icon_url"] or ""
@@ -114,15 +133,6 @@ def find_content_version(record: Record, github: GitHub, fetch=None) -> tuple[st
         found = _content_version(github.file_text(record.owner, record.repo, path, record.tag) or "", data["titleid"])
         if found:
             return found, path
-    # A repository that doesn't commit param.json still ships it inside the release's ZIP.
-    if data["artifact_url"].lower().endswith(".zip"):
-        try:
-            member = artifacts.read_zip_member(data["artifact_url"], "sce_sys/param.json", MAX_PARAM_BYTES)
-        except (artifacts.DownloadError, OSError):
-            member = None
-        found = member and _content_version(member[1].decode("utf-8", errors="replace"), data["titleid"])
-        if found:
-            return found, "release:" + member[0]
     # Releases tagged with the content version itself need no param.json in the repository.
     if version := canonical_content_version(data["version"]):
         return version, "version"
@@ -168,7 +178,7 @@ def lookup(record: Record, github: GitHub, fetch=None) -> Facts:
     count = count if isinstance(count, int) and count >= 0 else None
     if count is not None:
         count = total_downloads(record, github, count)
-    return Facts(size=asset.get("size"), downloads=count, downloads_total=True, downloads_zips=True, downloads_top=True,
+    return Facts(size=asset.get("size"), downloads=count, downloads_total=True, downloads_zips=True, downloads_top=True, zip_first=True,
                  released=release.get("published_at"),
                  prerelease=release.get("prerelease"), content_version=content_version, param_path=where,
                  notes=body[:MAX_NOTES] if isinstance(body, str) and body.strip() else None, uploader=uploader)
@@ -183,10 +193,11 @@ def cached(record: Record, github: GitHub | None, cache: Path | None, fetch=None
     if entry and entry.is_file():
         try:
             saved = json.loads(entry.read_text(encoding="utf-8"))
-            # An entry without "notes", "uploader", "downloads", "downloads_total", "downloads_zips" or "downloads_top" was
-            # written before they were read (or before downloads were counted as the top ZIP of each release).
+            # An entry without "notes", "uploader", "downloads", "downloads_total", "downloads_zips", "downloads_top" or "zip_first"
+            # was written before they were read (or before the current way of counting downloads or finding the version).
             if (saved.pop("icon_url", None) == record.icon_source
-                    and all(key in saved for key in ("notes", "uploader", "downloads", "downloads_total", "downloads_zips", "downloads_top"))):
+                    and all(key in saved for key in ("notes", "uploader", "downloads", "downloads_total", "downloads_zips", "downloads_top",
+                                                 "zip_first"))):
                 older = Facts(**saved)
                 if github is None or time.time() - entry.stat().st_mtime < FRESH_SECONDS:
                     return older, None
