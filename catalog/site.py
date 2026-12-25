@@ -1106,6 +1106,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                        canonical=f"{site_url}{base}dev/{key}/", page_class="page-dev",
                        body=dev_template.substitute(
                            shared, owner=e(owner), owner_url=e(f"https://github.com/{owner}"), credit_line=credit,
+                          avatar_url=e(f"https://avatars.githubusercontent.com/{owner}?size=192"),
                            apps="\n".join(rows), app_total=str(len(group)),
                            badge_path=e(f"{base}press/"), badge_site=e(f"{site_url}{base}press/"),
                            badge_options="".join(
@@ -1200,7 +1201,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
               added=added, news=news_items)
 
     # Header and redirect rules, for a host that reads _headers and _redirects; GitHub Pages ignores them.
-    csp = ("default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; "
+    csp = ("default-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com; "
            "style-src 'self' https://fonts.googleapis.com; "
            "font-src https://fonts.gstatic.com; script-src 'self' https://www.googletagmanager.com; "
            "connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://translate.googleapis.com "
