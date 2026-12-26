@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import os
@@ -360,7 +361,7 @@ class SiteBuildTests(unittest.TestCase):
         # The developer rankings sum each developer's downloads, count their listed apps and lead to their page.
         self.assertIn('data-i18n="n.downloads" data-v-n="2468">2468 downloads</b>', home)
         self.assertIn('data-i18n="n.apps" data-v-n="2">2 apps</b>', home)
-        self.assertIn('<a class="devtile" href="/dev/example/">', home)
+        self.assertIn('<a class="devtile tone-dev-example" href="/dev/example/">', home)
         self.assertEqual(home.count('data-downloads="1234"'), 2)       # the tile of each of the two apps
         # The app's page shows its downloads and leads to the developer.
         page = (self.out / "app" / "PPSA01234" / "index.html").read_text(encoding="utf-8")
@@ -530,13 +531,16 @@ class SiteBuildTests(unittest.TestCase):
         html = (self.out / "index.html").read_text(encoding="utf-8")
         pictures = sorted(path.name for path in (self.out / "assets").glob("ambient-*.png"))
         self.assertEqual([name.split(".")[0] for name in pictures],
-                         ["ambient-PPSA01234", "ambient-PPSA04321", "ambient-PPSA05555"])
+                         ["ambient-PPSA01234", "ambient-PPSA04321", "ambient-PPSA05555", "ambient-dev-example"])
         self.assertIn(f'src="/assets/{pictures[0]}"', html)
         css = next((self.out / "assets").glob("farlight.*.css")).read_text(encoding="utf-8")
         # The test icon is plain red; the reservation takes its colour from the shared picture.
         self.assertIn(".tone-PPSA01234{--tone:#ff0000}", css)
         self.assertRegex(css, r"\.tone-PPSA05555\{--tone:#[0-9a-f]{6}\}")
         self.assertIn('data-accent="#ff0000"', html)
+        # A ranked developer's card takes its colour from the avatar, the same way.
+        self.assertIn(".tone-dev-example{--tone:#ff0000}", css)
+        self.assertIn(f'<img class="devtile__field" src="/assets/{pictures[-1]}"', html)
         # A grey icon, or none, gets the theme's own violet.
         self.assertEqual(site.make_ambient(None)[1], "#42358f")
 
@@ -593,10 +597,10 @@ class IconCacheTests(unittest.TestCase):
             root = Path(tmp)
             apps, cache = root / "apps", root / "cache"
             write_record(apps, record())
-            fetches = []
+            fetches, avatars = [], []
 
             def fake_fetch(url, limit):
-                fetches.append(url)
+                (avatars if url.startswith("https://avatars.") else fetches).append(url)
                 return self.PNG
 
             with mock.patch.object(site.artifacts, "fetch_small", fake_fetch), \
@@ -605,13 +609,14 @@ class IconCacheTests(unittest.TestCase):
                 for n in range(2):
                     site.build_site(root / f"out{n}", apps, Report(), icon_cache=cache)
                 self.assertEqual(len(fetches), 1)
-                self.assertEqual(len(list(cache.glob("*.img"))), 1)
+                self.assertEqual(len(list(cache.glob("*.img"))), 2)
                 write_record(apps, record(icon_url="https://example.com/new.png"))
                 site.build_site(root / "out3", apps, Report(), icon_cache=cache)
                 self.assertEqual(len(fetches), 2)
-                self.assertEqual(len(list(cache.glob("*.img"))), 1)
+                self.assertEqual(len(list(cache.glob("*.img"))), 2)
                 # A copy older than a day is fetched again; when that fails, the copy is still used.
-                entry, = cache.glob("*.img")
+                self.assertEqual(avatars, ["https://avatars.githubusercontent.com/example?size=192"])
+                entry = cache / (hashlib.sha256(b"https://example.com/new.png").hexdigest() + ".img")
                 old = entry.stat().st_mtime - site.ICON_MAX_AGE - 60
                 os.utime(entry, (old, old))
                 site.build_site(root / "out4", apps, Report(), icon_cache=cache)

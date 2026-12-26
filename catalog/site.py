@@ -505,6 +505,27 @@ def _icon(url: str, cache: Path | None, fetch=None) -> tuple[bytes, str, bytes]:
     return (*result, data)
 
 
+RANKING_SIZE = 20  # developers shown in each ranking of the web front page
+
+
+def _avatar_url(owner: str) -> str:
+    return f"https://avatars.githubusercontent.com/{owner}?size=192"
+
+
+def developer_rankings(records: list[Record], known: dict) -> tuple[list[tuple], list[tuple]]:
+    """The top developers by downloads and by number of apps, grouped like the developer pages (by the
+    repository's owner). Each is (key, owner, apps, downloads)."""
+    by_owner: dict[str, list[Record]] = {}
+    for record in records:
+        if not record.reserved:
+            by_owner.setdefault(record.owner.casefold(), []).append(record)
+    developers = [(key, group[0].owner, len(group), sum(known[r.id][0].downloads or 0 for r in group))
+                  for key, group in by_owner.items()]
+    most_served = sorted((d for d in developers if d[3]), key=lambda d: (-d[3], -d[2], d[0]))
+    most_apps = sorted(developers, key=lambda d: (-d[2], -d[3], d[0]))
+    return most_served[:RANKING_SIZE], most_apps[:RANKING_SIZE]
+
+
 def _prepare_output(out: Path) -> None:
     if out.exists():
         if not (out / MARKER).exists() and any(out.iterdir()):
@@ -787,6 +808,11 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                 backdrops[record.id] = assets.add(f"backdrop-{record.id}", "webp", content)
                 backdrop_files[record.id] = content
 
+    # Release facts (size, dates), asked once: the pages show the size, the API publishes all.
+    from . import facts as release_facts
+    known = {r.id: release_facts.cached(r, github, icon_cache) for r in records}
+    most_served, most_apps = developer_rankings(records, known)
+
     # Each app's ambient picture and main colour, for the themes that show them. The colours
     # go into the stylesheet as one rule per app: the pages carry no inline styles.
     ambients: dict[str, str] = {}
@@ -802,6 +828,22 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                 continue
             ambients[record.id] = assets.add(f"ambient-{record.id}", "png", made[0])
             accents[record.id] = made[1]
+    # The same for the ranked developers, from their GitHub avatar.
+    dev_ambients: dict[str, str] = {}
+    if theme in AMBIENT_THEMES:
+        for key, owner in sorted({(d[0], d[1]) for d in (*most_served, *most_apps)}):
+            avatar = None
+            if fetch_icons:
+                try:
+                    avatar = _icon(_avatar_url(owner), icon_cache)[2]
+                except (artifacts.DownloadError, OSError, ValueError) as error:
+                    report.warning(f"dev/{key}", f"avatar not read, using the theme's colour: {error}")
+            made = make_ambient(avatar)
+            if made is None:
+                dev_ambients[key] = assets.add("ambient", "png", (theme_obj.directory / "field.png").read_bytes())
+                continue
+            dev_ambients[key] = assets.add(f"ambient-dev-{key}", "png", made[0])
+            accents[f"dev-{key}"] = made[1]
         style += b"\n/* Each app's main colour, from its icon. */\n" + "".join(
             f".tone-{rid}{{--tone:{colour}}}\n" for rid, colour in sorted(accents.items())).encode()
     css = assets.add(f"{theme}", "css", style)
@@ -810,6 +852,8 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                   for r in records if r.icon_source}
         wanted |= {hashlib.sha256((r.icon_source + BACKDROP_CACHE_KEY).encode()).hexdigest() + ".bg"
                    for r in records if r.icon_source}
+        wanted |= {hashlib.sha256(_avatar_url(d[1]).encode()).hexdigest() + ".img"
+                   for d in (*most_served, *most_apps)}
         for entry in (*icon_cache.glob("*.img"), *icon_cache.glob("*.bg")):
             if entry.name not in wanted:
                 entry.unlink()
@@ -820,10 +864,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
     added = first_listed(apps_dir)
     from . import news as catalog_news
     news_items = catalog_news.load(ROOT / catalog_news.FILE, report)
-    # Release facts (size, dates), asked once: the pages show the size, the API publishes all.
-    from . import facts as release_facts
     from . import notes as release_notes
-    known = {r.id: release_facts.cached(r, github, icon_cache) for r in records}
     from .scan import load_approved
     approved = load_approved()
     summaries = load_scans(scans, records)
@@ -1038,29 +1079,22 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                              for fmt in sorted({artifact_format(r) for r in releases}))
 
 
-    # Developer rankings for the web front page, grouped like the developer pages (by the repository's owner).
-    by_owner: dict[str, list[Record]] = {}
-    for record in releases:
-        by_owner.setdefault(record.owner.casefold(), []).append(record)
-    developers = [(key, group[0].owner, len(group), sum(known[r.id][0].downloads or 0 for r in group))
-                  for key, group in by_owner.items()]
-
     def dev_ranking(ranked: list[tuple], word: str, noun: str, column: int) -> str:
         tiles = []
-        for place, developer in enumerate(ranked[:20], 1):
+        for place, developer in enumerate(ranked, 1):
             key, owner, count = developer[0], developer[1], developer[column]
+            field = (f'<img class="devtile__field" src="{e(dev_ambients[key])}" alt="" width="96" height="54" '
+                     'loading="lazy" decoding="async">') if key in dev_ambients else ""
+            tone = f" tone-dev-{key}" if key in dev_ambients else ""
             tiles.append(
-                f'<li><a class="devtile" href="{e(f"{base}dev/{key}/")}">'
+                f'<li><a class="devtile{e(tone)}" href="{e(f"{base}dev/{key}/")}">{field}'
                 f'<span class="tile__rank">{place}</span>'
-                f'<img class="devtile__avatar" src="{e(f"https://avatars.githubusercontent.com/{owner}?size=192")}" '
+                f'<img class="devtile__avatar" src="{e(_avatar_url(owner))}" '
                 'alt="" width="96" height="96" loading="lazy" decoding="async">'
                 f'<span class="devtile__name" translate="no">{e(owner)}</span>'
                 f'<b class="devtile__count" data-i18n="n.{word}" data-v-n="{count}">{count} {noun}{"" if count == 1 else "s"}</b>'
                 '</a></li>')
         return "".join(tiles)
-
-    most_served = sorted((d for d in developers if d[3]), key=lambda d: (-d[3], -d[2], d[0]))
-    most_apps = sorted(developers, key=lambda d: (-d[2], -d[3], d[0]))
 
     index_body = theme_obj.template("index.html").substitute(
         shared, cards=items("card.html", records), rows=items("row.html", records),

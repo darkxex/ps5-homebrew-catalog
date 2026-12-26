@@ -303,9 +303,12 @@ code { font: 0.9em var(--mono); }
 .shelf__go[disabled] { opacity: 0; pointer-events: none; }
 
 /* The developer rankings: place, avatar, name and figure. */
-.devtile { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--u)); padding: calc(28 * var(--u)) calc(16 * var(--u)) calc(20 * var(--u)); border: 1.5px solid rgba(244, 239, 230, 0.14); border-radius: calc(22 * var(--u)); background: rgba(244, 239, 230, 0.05); text-align: center; transition: border-color 0.2s, background 0.2s; }
-.devtile:hover, .devtile:focus-visible { border-color: var(--accent); background: rgba(244, 239, 230, 0.09); }
-.devtile__avatar { width: calc(128 * var(--u)); height: calc(128 * var(--u)); min-width: 88px; min-height: 88px; border-radius: 50%; background: rgba(244, 239, 230, 0.08); }
+/* A developer's card is dressed like an app's tile: the field made from the avatar, the avatar as an icon. */
+.devtile { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--u)); padding: calc(28 * var(--u)) calc(16 * var(--u)) calc(20 * var(--u)); border-radius: calc(18 * var(--u)); overflow: hidden; isolation: isolate; background: linear-gradient(180deg, #3a3170, #14142c); outline: 1.5px solid rgba(244, 239, 230, 0.1); outline-offset: -1.5px; text-align: center; transition: transform 0.24s var(--ease), box-shadow 0.24s ease; }
+.devtile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(9, 9, 22, 0.1) 34%, rgba(9, 9, 22, 0.62)); }
+.devtile__field { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.devtile:hover, .devtile:focus-visible { z-index: 2; transform: scale(1.06); outline: 3px solid rgba(244, 239, 230, 0.95); outline-offset: 0; box-shadow: 0 calc(18 * var(--u)) calc(42 * var(--u)) rgba(0, 0, 0, 0.6), 0 0 calc(34 * var(--u)) calc(4 * var(--u)) var(--tone-ring, rgba(255, 209, 102, 0.3)); }
+.devtile__avatar { width: calc(128 * var(--u)); height: calc(128 * var(--u)); min-width: 88px; min-height: 88px; border-radius: 22%; object-fit: cover; background: rgba(244, 239, 230, 0.08); box-shadow: 0 0 0 1px rgba(244, 239, 230, 0.2), 0 0 calc(60 * var(--u)) calc(2 * var(--u)) var(--tone-glow, rgba(120, 108, 200, 0.35)); }
 .devtile__name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 calc(26 * var(--u))/1.3 var(--body); }
 .devtile__count { font: 600 calc(19 * var(--u))/1.25 var(--body); color: var(--accent); }
 
@@ -637,6 +640,8 @@ textarea.portal__input { resize: vertical; min-height: calc(120 * var(--u)); }
 @supports (color: color-mix(in srgb, red, blue)) {
   .tile { background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 75%, var(--mid)) 0%, color-mix(in srgb, var(--tone) 14%, var(--deep)) 100%); }
   .tile { --tone-glow: color-mix(in srgb, color-mix(in srgb, var(--tone) 80%, var(--ink)) 35%, transparent); --tone-ring: color-mix(in srgb, color-mix(in srgb, var(--tone) 65%, var(--accent)) 36%, transparent); }
+  .devtile { background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 75%, var(--mid)) 0%, color-mix(in srgb, var(--tone) 14%, var(--deep)) 100%); }
+  .devtile { --tone-glow: color-mix(in srgb, color-mix(in srgb, var(--tone) 80%, var(--ink)) 35%, transparent); --tone-ring: color-mix(in srgb, color-mix(in srgb, var(--tone) 65%, var(--accent)) 36%, transparent); }
   .stage { --glow: color-mix(in srgb, color-mix(in srgb, var(--tint) 82%, var(--ink)) 40%, transparent); }
   .page { --glow: color-mix(in srgb, color-mix(in srgb, var(--tone) 82%, var(--ink)) 34%, transparent); }
 }
