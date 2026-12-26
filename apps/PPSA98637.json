@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98637",
+  "name": "Pleazyng",
+  "kind": "app",
+  "category": "video",
+  "description": "Experimental native PS5 media client with Plex, Jellyfin and Emby integrations, built on EVO Player.",
+  "license": "GPL-3.0",
+  "author": "Snape Tech",
+  "version": "v3.0.64",
+  "source_repo": null,
+  "artifact_url": null,
+  "sha256": null,
+  "icon_url": null
+}
