@@ -1106,7 +1106,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                        canonical=f"{site_url}{base}dev/{key}/", page_class="page-dev",
                        body=dev_template.substitute(
                            shared, owner=e(owner), owner_url=e(f"https://github.com/{owner}"), credit_line=credit,
-                          avatar_url=e(f"https://avatars.githubusercontent.com/{owner}?size=192"),
+                          avatar_url=e(f"https://avatars.githubusercontent.com/{owner}?size=460"),
                            apps="\n".join(rows), app_total=str(len(group)),
                            badge_path=e(f"{base}press/"), badge_site=e(f"{site_url}{base}press/"),
                            badge_options="".join(

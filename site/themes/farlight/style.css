@@ -588,6 +588,11 @@ textarea.portal__input { resize: vertical; min-height: calc(120 * var(--u)); }
   .dev-app__stats, .dev-app__actions { min-width: 0; }
   .dev-app__stats { flex-wrap: wrap; }
   .dev-app__actions { display: flex; flex-wrap: wrap; justify-content: flex-start; }
+  /* Developer header: a large avatar, centered above the name. */
+  .dev-title { flex-direction: column; gap: 14px; margin-left: 0; text-align: center; }
+  .dev-title__avatar { width: 144px; height: 144px; }
+  [data-dev] .chips { justify-content: center; }
+  [data-dev] .page__line { text-align: center; }
   .find { width: 170px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
   .stage__inner { min-height: 0; padding-top: 30px; }
