@@ -6,9 +6,9 @@
   "description": "Theme manager for the PS5 home screen: download community themes, preview and apply .p5theme packs, import them from USB and restore the originals.",
   "license": "GPL-3.0",
   "author": "Darkatek7",
-  "version": "01.000.046",
+  "version": "01.000.047",
   "source_repo": "https://github.com/Darkatek7/ProsperoThemes",
-  "artifact_url": "https://github.com/Darkatek7/ProsperoThemes/releases/download/01.000.046/PPSA90210.zip",
-  "sha256": "92991dc40d3054b967e49fc7e67758474d864a0ce8ad2dd1e832d9cb04cb5e06",
-  "icon_url": "https://raw.githubusercontent.com/Darkatek7/ProsperoThemes/01.000.046/ThemeApp/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Darkatek7/ProsperoThemes/releases/download/01.000.047/PPSA90210.zip",
+  "sha256": "ee0db0bc2781615d3fb691699086eaed6b2db8a213c89f64f4713a023ae7eb43",
+  "icon_url": "https://raw.githubusercontent.com/Darkatek7/ProsperoThemes/01.000.047/ThemeApp/sce_sys/icon0.png"
 }
