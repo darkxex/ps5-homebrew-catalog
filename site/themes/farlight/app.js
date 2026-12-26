@@ -304,12 +304,6 @@
         featured = changed.slice(0, FEATURED);
         addShelf({ title: I18N.t("shelf.changed"), apps: changed });
       }
-      // The developer rankings, written into the page when the site is built.
-      $$("template[data-dev-rank]").forEach(function (ranking) {
-        var content = ranking.content.cloneNode(true);
-        I18N.apply(content);
-        addShelf({ title: I18N.t(ranking.getAttribute("data-dev-rank")), items: Array.prototype.slice.call(content.children) });
-      });
       // The apps GitHub has served most: a rough sign of popularity, with each place and its count.
       var downloaded = available.filter(function (app) { return app.downloads > 0; }).sort(byDownloads).slice(0, MOST_LIKED);
       // Its tiles keep their likes and comments (paintStats dresses them); the place and the count are added.
@@ -326,6 +320,12 @@
         line.appendChild(count);
       } });
       topShelves = shelvesBox.children.length;      // "Most liked" goes after these, below "Most downloaded"
+      // The developer rankings, written into the page when the site is built.
+      $$("template[data-dev-rank]").forEach(function (ranking) {
+        var content = ranking.content.cloneNode(true);
+        I18N.apply(content);
+        addShelf({ title: I18N.t(ranking.getAttribute("data-dev-rank")), items: Array.prototype.slice.call(content.children) });
+      });
       // A category has no order of its own, so its shelf shows the apps the catalog listed last first.
       categories.forEach(function (one) {
         addShelf({ title: one.label, category: one.key, apps: available.filter(function (app) { return app.category === one.key; }).sort(byAdded) });
