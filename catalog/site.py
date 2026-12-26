@@ -1038,8 +1038,34 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
                              for fmt in sorted({artifact_format(r) for r in releases}))
 
 
+    # Developer rankings for the web front page, grouped like the developer pages (by the repository's owner).
+    by_owner: dict[str, list[Record]] = {}
+    for record in releases:
+        by_owner.setdefault(record.owner.casefold(), []).append(record)
+    developers = [(key, group[0].owner, len(group), sum(known[r.id][0].downloads or 0 for r in group))
+                  for key, group in by_owner.items()]
+
+    def dev_ranking(ranked: list[tuple], word: str, noun: str, column: int) -> str:
+        tiles = []
+        for place, developer in enumerate(ranked[:20], 1):
+            key, owner, count = developer[0], developer[1], developer[column]
+            tiles.append(
+                f'<li><a class="devtile" href="{e(f"{base}dev/{key}/")}">'
+                f'<span class="tile__rank">{place}</span>'
+                f'<img class="devtile__avatar" src="{e(f"https://avatars.githubusercontent.com/{owner}?size=192")}" '
+                'alt="" width="96" height="96" loading="lazy" decoding="async">'
+                f'<span class="devtile__name" translate="no">{e(owner)}</span>'
+                f'<b class="devtile__count" data-i18n="n.{word}" data-v-n="{count}">{count} {noun}{"" if count == 1 else "s"}</b>'
+                '</a></li>')
+        return "".join(tiles)
+
+    most_served = sorted((d for d in developers if d[3]), key=lambda d: (-d[3], -d[2], d[0]))
+    most_apps = sorted(developers, key=lambda d: (-d[2], -d[3], d[0]))
+
     index_body = theme_obj.template("index.html").substitute(
         shared, cards=items("card.html", records), rows=items("row.html", records),
+        dev_downloads=dev_ranking(most_served, "downloads", "download", 3),
+        dev_apps=dev_ranking(most_apps, "apps", "app", 2),
         toolbar=theme_obj.render("toolbar.html", dict(shared, chips="".join(chips), format_options=format_options)),
     )
     write_page(root / "index.html", title="PS5 Homebrew Store — community apps, games and tools",

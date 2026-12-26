@@ -304,6 +304,12 @@
         featured = changed.slice(0, FEATURED);
         addShelf({ title: I18N.t("shelf.changed"), apps: changed });
       }
+      // The developer rankings, written into the page when the site is built.
+      $$("template[data-dev-rank]").forEach(function (ranking) {
+        var content = ranking.content.cloneNode(true);
+        I18N.apply(content);
+        addShelf({ title: I18N.t(ranking.getAttribute("data-dev-rank")), items: Array.prototype.slice.call(content.children) });
+      });
       // The apps GitHub has served most: a rough sign of popularity, with each place and its count.
       var downloaded = available.filter(function (app) { return app.downloads > 0; }).sort(byDownloads).slice(0, MOST_LIKED);
       // Its tiles keep their likes and comments (paintStats dresses them); the place and the count are added.
@@ -332,7 +338,8 @@
     /* One shelf: its title, a row of tiles copied from the grid, and the two buttons that page it.
        `dress` may add to each tile; `before` is the shelf it goes in front of (the end without it). */
     function addShelf(shelf, before) {
-      if (!shelf.apps.length) return;
+      var list = shelf.items || shelf.apps;
+      if (!list.length) return;
       var section = document.createElement("section");
       section.className = "shelf";
       var heading = document.createElement("h2");
@@ -340,7 +347,7 @@
       heading.textContent = shelf.title;
       var number = document.createElement("span");
       number.className = "count";
-      number.textContent = shelf.apps.length;
+      number.textContent = list.length;
       heading.appendChild(number);
       if (shelf.category) {
         var all = document.createElement("a");
@@ -359,7 +366,8 @@
       row.className = "shelf__row";
       var tiles = document.createElement("ul");
       tiles.className = "shelf__tiles";
-      shelf.apps.slice(0, SHELF_TILES).forEach(function (app, position) {
+      (shelf.items || []).forEach(function (item) { tiles.appendChild(item); });
+      (shelf.apps || []).slice(0, SHELF_TILES).forEach(function (app, position) {
         var entry = document.createElement("li");
         var tile = app.item.firstElementChild.cloneNode(true);
         tile.style.animationDelay = "";

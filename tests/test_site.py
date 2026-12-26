@@ -357,6 +357,10 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn("Cache-Control: public, max-age=86400", (self.out / "_headers").read_text(encoding="utf-8"))
         # The catalog page's tiles carry the count, for the "Most downloaded" shelf and order.
         home = (self.out / "index.html").read_text(encoding="utf-8")
+        # The developer rankings sum each developer's downloads, count their listed apps and lead to their page.
+        self.assertIn('data-i18n="n.downloads" data-v-n="2468">2468 downloads</b>', home)
+        self.assertIn('data-i18n="n.apps" data-v-n="2">2 apps</b>', home)
+        self.assertIn('<a class="devtile" href="/dev/example/">', home)
         self.assertEqual(home.count('data-downloads="1234"'), 2)       # the tile of each of the two apps
         # The app's page shows its downloads and leads to the developer.
         page = (self.out / "app" / "PPSA01234" / "index.html").read_text(encoding="utf-8")
