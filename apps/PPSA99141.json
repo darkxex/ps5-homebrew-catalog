@@ -6,9 +6,9 @@
   "description": "A native Jellyfin client for the PS5 with a cover-wheel interface, HDR and surround sound passthrough. Beta.",
   "license": "GPL-3.0",
   "author": "mortaljinx",
-  "version": "1.0.0-beta.5",
+  "version": "1.0.1",
   "source_repo": "https://github.com/mortaljinx/mortalfin",
-  "artifact_url": "https://github.com/mortaljinx/mortalfin/releases/download/1.0.0-beta.5/Mortalfin-1.0.0-beta.5.zip",
-  "sha256": "acaba3bb0d14acbff26a8a66982e1c2727e2fe342d8078e36ecdb69c1e49abfe",
-  "icon_url": "https://raw.githubusercontent.com/mortaljinx/mortalfin/1.0.0-beta.5/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/mortaljinx/mortalfin/releases/download/1.0.1/Mortalfin-1.0.1.zip",
+  "sha256": "e7e21553d01d8d3fdf256b506f157fdd43a2ea6efa4f0e5f9cc2b527a14ce226",
+  "icon_url": "https://raw.githubusercontent.com/mortaljinx/mortalfin/1.0.1/ps5/sce_sys/icon0.png"
 }
