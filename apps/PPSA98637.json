@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98637",
+  "name": "Pleazyng",
+  "kind": "app",
+  "category": "video",
+  "description": "Native PS5 homebrew media player for your own Plex, Jellyfin and Emby libraries.",
+  "license": "GPL-3.0",
+  "author": "Snape Tech",
+  "version": "v3.0.64",
+  "source_repo": null,
+  "artifact_url": null,
+  "sha256": null,
+  "icon_url": null
+}
