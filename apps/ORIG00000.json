@@ -1,0 +1,14 @@
+{
+  "titleid": "ORIG00000",
+  "name": "Origami Launcher",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "A PlayStation 5 gaming environment that launches a Linux virtual machine to play games from Origami.",
+  "license": null,
+  "author": "Origami Studios",
+  "version": null,
+  "source_repo": null,
+  "artifact_url": null,
+  "sha256": null,
+  "icon_url": null
+}
