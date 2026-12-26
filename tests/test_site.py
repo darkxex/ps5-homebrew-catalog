@@ -644,6 +644,7 @@ class IconCacheTests(unittest.TestCase):
                 return member, self.PNG
 
             with mock.patch.object(site.artifacts, "read_zip_member", fake_zip), \
+                    mock.patch.object(site.artifacts, "fetch_small", lambda url, limit: self.PNG), \
                     mock.patch.object(site.artifacts, "fetch_backdrop", lambda data: None), \
                     mock.patch.object(site, "png_icons", lambda data: {512: b"large", 256: b"small"}), \
                     mock.patch.object(site, "process_icon", lambda data: (data, "png")):
@@ -652,7 +653,7 @@ class IconCacheTests(unittest.TestCase):
                     site.build_site(root / f"out{n}", apps, report, icon_cache=cache)
                     self.assertFalse([item for item in report.items if "icon" in item[2]])
             self.assertEqual(reads, [(record()["artifact_url"], "PPSA01234/sce_sys/icon0.png")])
-            self.assertEqual(len(list(cache.glob("*.img"))), 1)
+            self.assertEqual(len(list(cache.glob("*.img"))), 2)  # the icon and the avatar
             self.assertTrue(list((root / "out1").rglob("icon-PPSA01234*")))
 
 
