@@ -550,8 +550,11 @@ textarea.portal__input { resize: vertical; min-height: calc(120 * var(--u)); }
 .portal .article__note { margin: calc(24 * var(--u)) 0; }
 .portal .cta { margin-top: calc(34 * var(--u)); }
 
-.dev-title { display: flex; align-items: center; gap: 0.3em; min-width: 0; overflow-wrap: anywhere; }
-.dev-title__avatar { flex: none; width: 1em; height: 1em; border-radius: 50%; background: rgba(244, 239, 230, 0.08); }
+/* Developer header: a large avatar, centered above the name. */
+.dev-title { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-left: 0; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+.dev-title__avatar { flex: none; width: 144px; height: 144px; border-radius: 50%; background: rgba(244, 239, 230, 0.08); }
+[data-dev] .chips { justify-content: center; }
+[data-dev] .page__line { text-align: center; }
 .dev-apps { display: grid; gap: calc(18 * var(--u)); margin: calc(34 * var(--u)) 0 0; padding: 0; list-style: none; }
 .dev-app { display: grid; grid-template-columns: calc(96 * var(--u)) minmax(0, 1fr) auto auto; gap: calc(14 * var(--u)) calc(28 * var(--u)); align-items: center; padding: calc(20 * var(--u)) calc(26 * var(--u)); border: 1.5px solid rgba(244, 239, 230, 0.14); border-radius: calc(22 * var(--u)); background: linear-gradient(100deg, color-mix(in srgb, var(--tone) 38%, transparent), rgba(244, 239, 230, 0.05) 70%); }
 .dev-app__icon img { width: calc(96 * var(--u)); min-width: 56px; height: auto; aspect-ratio: 1; border-radius: 22%; object-fit: cover; }
@@ -588,11 +591,6 @@ textarea.portal__input { resize: vertical; min-height: calc(120 * var(--u)); }
   .dev-app__stats, .dev-app__actions { min-width: 0; }
   .dev-app__stats { flex-wrap: wrap; }
   .dev-app__actions { display: flex; flex-wrap: wrap; justify-content: flex-start; }
-  /* Developer header: a large avatar, centered above the name. */
-  .dev-title { flex-direction: column; gap: 14px; margin-left: 0; text-align: center; }
-  .dev-title__avatar { width: 144px; height: 144px; }
-  [data-dev] .chips { justify-content: center; }
-  [data-dev] .page__line { text-align: center; }
   .find { width: 170px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
   .stage__inner { min-height: 0; padding-top: 30px; }
