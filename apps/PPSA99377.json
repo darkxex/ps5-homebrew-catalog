@@ -6,9 +6,9 @@
   "description": "PRISM: local AI image studio on the PS5 GPU — Stable Diffusion, SDXL, FLUX, NVIDIA Nemotron-Labs-Image 30B, Ideogram 4.6 and Qwen-Image 2.1; web UI, API, model downloader.",
   "license": "GPL-3.0",
   "author": "m7md301",
-  "version": "2.2.4",
+  "version": "2.2.5",
   "source_repo": "https://github.com/m7md301/PRISM",
-  "artifact_url": "https://github.com/m7md301/PRISM/releases/download/v2.2.4/PPSA99377.zip",
-  "sha256": "de989293f365e4d1ec4340f6213124d9941a054802e412b037485f5b9ed6c58e",
-  "icon_url": "https://raw.githubusercontent.com/m7md301/PRISM/v2.2.4/ps5/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/m7md301/PRISM/releases/download/v2.2.5/PPSA99377.zip",
+  "sha256": "90eeae88ad46181d5ee5b000f8568eb5c20a4bbd89b5cf1820811c994f340d30",
+  "icon_url": "https://raw.githubusercontent.com/m7md301/PRISM/v2.2.5/ps5/app/sce_sys/icon0.png"
 }
