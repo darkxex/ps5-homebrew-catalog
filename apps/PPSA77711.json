@@ -6,9 +6,9 @@
   "description": "Unofficial Stremio client for the PS5",
   "license": "GPL-3.0",
   "author": "Argyris Vazaios",
-  "version": "1.2",
+  "version": "1.3",
   "source_repo": "https://github.com/Sp9nky/unofficial-stremio-ps5-port",
-  "artifact_url": "https://github.com/Sp9nky/unofficial-stremio-ps5-port/releases/download/v1.2/PPSA77711.ffpfsc",
-  "sha256": "eec6ef7d9a173fce4e0fdca8521e57a9d789742cb1257262d23bc834c3ef4fa7",
-  "icon_url": "https://raw.githubusercontent.com/Sp9nky/unofficial-stremio-ps5-port/v1.2/app/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Sp9nky/unofficial-stremio-ps5-port/releases/download/v1.3/PPSA77711.zip",
+  "sha256": "f2b0b8980dd673c84493dd788aceedb9d83f3c4cd5a74cfdc3e0c13648b9480b",
+  "icon_url": "https://raw.githubusercontent.com/Sp9nky/unofficial-stremio-ps5-port/v1.3/app/sce_sys/icon0.png"
 }
