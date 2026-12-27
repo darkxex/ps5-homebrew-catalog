@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99436",
+  "name": "Mochi Builder",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Builds a supported game from your own dump on the PS5 itself, no computer needed. For now: Splatoon Raiders 1.1.1, with the Squid2Recomp app.",
+  "license": "GPL-3.0",
+  "author": "MochiKernel",
+  "version": "0.1.0-beta",
+  "source_repo": "https://github.com/MochiKernel/MochiBuilder",
+  "artifact_url": "https://github.com/MochiKernel/MochiBuilder/releases/download/v0.1.0-beta/PPSA99436.zip",
+  "sha256": "5cdeb73cc087d174aed7f0942b8e34ce0ebcc531f0f05d60d1798c822bfd66cb",
+  "icon_url": "https://raw.githubusercontent.com/MochiKernel/MochiBuilder/v0.1.0-beta/builder/title/sce_sys/icon0.png"
+}
