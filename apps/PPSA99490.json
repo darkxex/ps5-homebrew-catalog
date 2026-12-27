@@ -6,10 +6,10 @@
   "description": "A homebrew store: every theghostonline app plus community homebrew, installed, updated, rolled back and opened from the console.",
   "license": "GPL-3.0",
   "author": "theghostonline",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "source_repo": "https://github.com/theghostonline1/Ghost-Launcher",
-  "artifact_url": "https://github.com/theghostonline1/Ghost-Launcher/releases/download/v2.0.2/Ghost-Launcher-PPSA99490.zip",
-  "sha256": "e5052390f9641f93c74f5b2b81f49e63716ac69ceda24185db61427fd3914525",
+  "artifact_url": "https://github.com/theghostonline1/Ghost-Launcher/releases/download/v2.0.3/Ghost-Launcher-PPSA99490.zip",
+  "sha256": "6547fef79152a5a8c326dcaafb24fbc5dfd8ab4214ca04344093c2443c640556",
   "icon_url": null,
   "icon_member": "PPSA99490/sce_sys/icon0.png"
 }
