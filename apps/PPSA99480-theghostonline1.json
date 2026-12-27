@@ -6,9 +6,9 @@
   "description": "PS4 PS VR, PC VR, flat PC and Quest games on PS VR2, from one app on the PS5.",
   "license": "GPL-3.0",
   "author": "theghostonline",
-  "version": "1.4.13",
+  "version": "1.4.14",
   "source_repo": "https://github.com/theghostonline1/Ghost-VR",
-  "artifact_url": "https://github.com/theghostonline1/Ghost-VR/releases/download/v1.4.13/Ghost-VR-PPSA99480.zip",
-  "sha256": "5f57e4132728edfd7de1ab08c611a22e3fd01de2955c0376cca7480587d74377",
+  "artifact_url": "https://github.com/theghostonline1/Ghost-VR/releases/download/v1.4.14/Ghost-VR-PPSA99480.zip",
+  "sha256": "6019f7818e6ef26122a403dd9fffe1b7ea6c96cb7e365442cc27517f3da6c82d",
   "icon_url": "https://raw.githubusercontent.com/theghostonline1/Ghost-VR/9c26ac811fa4bb28e0aed9f19f6886aef393dcd8/icon.png"
 }
