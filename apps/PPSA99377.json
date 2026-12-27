@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99377",
+  "name": "PRISM",
+  "kind": "tool",
+  "category": "ai",
+  "description": "PRISM: Stable Diffusion, SDXL and FLUX image generation on the PS5 GPU, with a web UI, A1111 and OpenAI compatible APIs and a built-in model downloader.",
+  "license": "GPL-3.0",
+  "author": "m7md301",
+  "version": "2.2.3",
+  "source_repo": "https://github.com/m7md301/PRISM",
+  "artifact_url": "https://github.com/m7md301/PRISM/releases/download/v2.2.3/PPSA99377.zip",
+  "sha256": "3142c0ad4755e1dae55f050541d7f42a7ea387825ce225766844285ac1ac2085",
+  "icon_url": "https://raw.githubusercontent.com/m7md301/PRISM/v2.2.3/ps5/app/sce_sys/icon0.png"
+}
