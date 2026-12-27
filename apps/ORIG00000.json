@@ -4,11 +4,11 @@
   "kind": "tool",
   "category": "utilities",
   "description": "A PlayStation 5 gaming environment that launches a Linux virtual machine to play games from Origami.",
-  "license": null,
+  "license": "Proprietary",
   "author": "Origami Studios",
-  "version": null,
-  "source_repo": null,
-  "artifact_url": null,
-  "sha256": null,
+  "version": "1.0.0 Beta",
+  "source_repo": "https://github.com/Origami-Game-Studios/OrigamiLauncherPS5/",
+  "artifact_url": "https://github.com/Origami-Game-Studios/OrigamiLauncherPS5/releases/latest/download/ORIG00000.zip",
+  "sha256": "0eb3fdd17055348f936a116beb7751624b44ec88fcb8eb9c25908d87878f8f58",
   "icon_url": "https://raw.githubusercontent.com/Origami-Game-Studios/OrigamiLauncherPS5/main/MainLogo.png"
 }
