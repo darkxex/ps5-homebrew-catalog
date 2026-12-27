@@ -6,9 +6,9 @@
   "description": "Padrino Store es una aplicación homebrew para PS5.",
   "license": "Unlicensed",
   "author": "Padrino",
-  "version": "1.73",
+  "version": "1.80",
   "source_repo": "https://github.com/B4ckd0orl/Padrino-Store",
-  "artifact_url": "https://github.com/B4ckd0orl/Padrino-Store/releases/download/v1.73/update-app.zip",
-  "sha256": "ff88ed33960ac9ebe47a36e31fefd7cfc521cada2cb6383ca7ac30231c446df8",
+  "artifact_url": "https://github.com/B4ckd0orl/Padrino-Store/releases/download/v1.80/update-app.zip",
+  "sha256": "3dd4dcbc32de30cdf3a4a330bc30fd8cece058967d8c49c192abc0673defbb9c",
   "icon_url": "https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/b9b072db084de505686fb71d37930f860d450c6d/app/sce_sys/icon0.png"
 }
