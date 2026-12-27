@@ -3,7 +3,7 @@
     "name":  "ApazPlayer",
     "kind":  "app",
     "category":  "video",
-    "description":  "Native 4K 60fps HDR10/HLG/DV5 IPTV player (M3U/Xtream) for PS5 (FW 4.xx–14.42) — 5 full-app themes (Vice Sunset, Tropical, Zen, Chill, Aurore), EPG, catch-up, Multiview, 11 languages, 1-scan QR \u0026 update indicator.",
+    "description":  "Native 4K 60fps HDR10/HLG/DV5 IPTV player (M3U/Xtream) for PS5 (FW 4.xx–14.42) — 5 full-app themes, EPG, catch-up, Multiview, 11 languages, QR setup \u0026 update pill.",
     "license":  "GPL-3.0",
     "author":  "ApazPlayer",
     "version":  "1.0.48",
