@@ -3,12 +3,12 @@
     "name":  "ApazPlayer",
     "kind":  "app",
     "category":  "video",
-    "description":  "Fast native 4K 60fps IPTV player (M3U/Xtream) for PS5 (FW 4.xx–14.42) — 11 languages, EPG, VOD \u0026 1-scan QR setup.",
+    "description":  "Native 4K 60fps HDR10/HLG/DV5 IPTV player (M3U/Xtream) for PS5 (FW 4.xx–14.42) — EPG, catch-up, Multiview, VOD, 11 languages, 1-scan QR setup \u0026 built-in update indicator.",
     "license":  "GPL-3.0",
     "author":  "ApazPlayer",
-    "version":  "1.0.46",
+    "version":  "1.0.47",
     "source_repo":  "https://github.com/apazplayertv/apazplayer-ps5",
-    "artifact_url":  "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.46/ApazPlayer-PS5-1.0.46-PPSA88127.zip",
-    "sha256":  "2cc5a8e667c698de7a6b12354d90caf9284f9439f18b644193abcb516e3ac5b0",
-    "icon_url":  "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.46/sce_sys/icon0.png"
+    "artifact_url":  "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.47/ApazPlayer-PS5-1.0.47-PPSA88127.zip",
+    "sha256":  "13e547ef5649eda5365698a6bd28b8ce640aacef46d2c0231e376befa9292b49",
+    "icon_url":  "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.47/sce_sys/icon0.png"
 }
