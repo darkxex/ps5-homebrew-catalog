@@ -6,9 +6,9 @@
   "description": "Terminal for jailbroken PS5: a built-in shell, SSH and SFTP, optional Alpine or Ubuntu Linux, and PS5 programs. Controller, keyboard or mouse.",
   "license": "GPL-3.0-or-later",
   "author": "phantomptr",
-  "version": "00.001.010",
+  "version": "00.001.011",
   "source_repo": "https://github.com/phantomptr/ps5term",
-  "artifact_url": "https://github.com/phantomptr/ps5term/releases/download/00.001.010/PS5Term-00.001.010.zip",
-  "sha256": "1888ace1b207b08f40e5c96071aff52f533d1a13f5a10bc5ccb729e3826d256e",
-  "icon_url": "https://raw.githubusercontent.com/phantomptr/ps5term/00.001.010/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/phantomptr/ps5term/releases/download/00.001.011/PS5Term-00.001.011.zip",
+  "sha256": "68800b3c88d525db65243a9069573d5eb8340de49f1c07f56387c121517049ba",
+  "icon_url": "https://raw.githubusercontent.com/phantomptr/ps5term/00.001.011/sce_sys/icon0.png"
 }
