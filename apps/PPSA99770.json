@@ -6,9 +6,9 @@
   "description": "Turns your photos into 3D Gaussian splat scenes on the console and lets you view them in PSVR2. Works offline; photos and scenes can also live on SMB or NFS shares.",
   "license": "GPL-3.0",
   "author": "Papyszoo",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "source_repo": "https://github.com/Papyszoo/photo-splat-vr",
-  "artifact_url": "https://github.com/Papyszoo/photo-splat-vr/releases/download/v0.7.0/photo-splat-vr-v0.7.0.zip",
-  "sha256": "1655f5873abd3f33e7f520147665237b5051924423888081e87efabaef2c348b",
-  "icon_url": "https://raw.githubusercontent.com/Papyszoo/photo-splat-vr/v0.7.0/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Papyszoo/photo-splat-vr/releases/download/v0.7.1/photo-splat-vr-v0.7.1.zip",
+  "sha256": "7edb014d11ca52e1e3ae13b54720518ab242668e7ec49a7343c9565a9d5e3691",
+  "icon_url": "https://raw.githubusercontent.com/Papyszoo/photo-splat-vr/v0.7.1/sce_sys/icon0.png"
 }
