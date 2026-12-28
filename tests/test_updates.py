@@ -10,7 +10,7 @@ import catalog.__main__ as cli
 from catalog.policy import check_publisher
 from catalog.records import Record
 from catalog.report import Report
-from catalog.updates import find_gone, find_replacement, find_update, is_older, is_release_bump, new_version, pick_asset
+from catalog.updates import find_gone, find_replacement, find_update, follow_rename, is_older, is_release_bump, new_version, pick_asset
 
 from helpers import record, reservation, write_record
 
@@ -272,6 +272,30 @@ class FindUpdateTests(unittest.TestCase):
 
     def test_reservations_are_skipped(self):
         self.assertEqual(self.find([], data=reservation(titleid="PPSA01234")), (None, "reservation"))
+
+
+class FollowRenameTests(unittest.TestCase):
+    def follow(self, full_name):
+        github = mock.Mock()
+        github.repo.return_value = {"full_name": full_name}
+        return follow_rename(Record(Path("PPSA01234.json"), OLD), github)
+
+    def test_a_renamed_repository_moves_every_url(self):
+        renamed, note = self.follow("example/new-name")
+        self.assertEqual(renamed.data["source_repo"], "https://github.com/example/new-name")
+        self.assertEqual(renamed.data["artifact_url"],
+                         OLD["artifact_url"].replace("example/example-app", "example/new-name"))
+        self.assertEqual(renamed.data["icon_url"],
+                         OLD["icon_url"].replace("example/example-app", "example/new-name"))
+        self.assertIn("new-name", note)
+
+    def test_the_same_name_changes_nothing(self):
+        same, note = self.follow("example/example-app")
+        self.assertEqual((same.data, note), (OLD, ""))
+
+    def test_a_move_to_another_owner_is_not_followed(self):
+        same, note = self.follow("someone-else/example-app")
+        self.assertEqual((same.data, note), (OLD, ""))
 
 
 class BumpPolicyTests(unittest.TestCase):

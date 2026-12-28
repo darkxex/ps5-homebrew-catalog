@@ -44,6 +44,7 @@ class Update:
     prerelease: bool
     notes: list[str] = field(default_factory=list)
     replaces: str = ""              # the listed release that is gone, when this is its replacement
+    rename_only: bool = False       # same release; only the repository's name changed
 
 
 def by_publication(releases: list[dict]) -> list[dict]:
@@ -229,6 +230,33 @@ def _propose(record: Record, release: dict, tag: str, icon_exists, archive_ok=No
     if _extension(asset["name"]) == "zip" and not (archive_ok or _archive_has_eboot)(data["artifact_url"], record.titleid):
         return None, f"newer release {tag} found, but {asset['name']} has no `eboot.bin`, so it is not a build of this app"
     return Update(record, data, tag, bool(release.get("prerelease")), notes), ""
+
+
+def follow_rename(record: Record, github: GitHub) -> tuple[Record, str]:
+    """The record under its repository's canonical name, and a note when that differs from the listed one.
+
+    Only a new spelling or a new repository name under the same owner is followed. A move to
+    another account is left as it is, for a maintainer to look at.
+    """
+    if record.reserved:
+        return record, ""
+    repo = github.repo(record.owner, record.repo)
+    if repo is None or repo.get("private") or not repo.get("full_name"):
+        return record, ""
+    old = record.data["source_repo"]
+    new = f"https://github.com/{repo['full_name']}"
+    if new == old or repo["full_name"].split("/")[0].casefold() != record.owner.casefold():
+        return record, ""
+
+    data = dict(record.data, source_repo=new)
+    old_path, new_path = old.removeprefix("https://github.com/"), repo["full_name"]
+    for key in ("artifact_url", "icon_url"):
+        for host in ("https://github.com/", "https://raw.githubusercontent.com/"):
+            if data[key] and data[key].startswith(f"{host}{old_path}/"):
+                data[key] = f"{host}{new_path}/" + data[key].removeprefix(f"{host}{old_path}/")
+    if validate(record.path.name, data):
+        return record, ""
+    return Record(record.path, data), f"the repository is now {new} (listed as {old})"
 
 
 def find_gone(record: Record, github: GitHub) -> str | None:
