@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA39393",
+  "name": "ReiPan PS5",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "PC and PS5 Port Of Fatal Frame 3 Based On AI Code Recreation",
+  "license": "AGPL-3.0",
+  "author": "Nikoru14",
+  "version": "0.2.1-PZ",
+  "source_repo": "https://github.com/Nikoru14/ReiPan-PZ",
+  "artifact_url": "https://github.com/Nikoru14/ReiPan-PZ/releases/download/v0.2.1-PZ/ReiPanPS5-v0.2.1-PZ.zip",
+  "sha256": "b76d1e4c62745fc47f1dc5f0d5effdd580b3fe408c10628ff7b3f892d7c0ca3e",
+  "icon_url": null,
+  "icon_member": "PPSA39393/sce_sys/icon0.png"
+}
