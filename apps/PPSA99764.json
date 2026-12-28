@@ -6,9 +6,9 @@
   "description": "A native GameCube and Wii emulator for jailbroken PS5, powered by Dolphin. Cover-flow library, box art, memory cards, original music.",
   "license": "GPL-3.0",
   "author": "Ruben Ripalda",
-  "version": "5.1",
+  "version": "5.5",
   "source_repo": "https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5",
-  "artifact_url": "https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/releases/download/v5.1/Porpoise-5.1.zip",
-  "sha256": "ecf63bc341286e43438ff0e2bd18fa12548da15b1c6959f0cd4dd734d8c0895f",
-  "icon_url": "https://raw.githubusercontent.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/v5.1/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/releases/download/v5.5/Porpoise-5.5.zip",
+  "sha256": "ba99c6efeb410862c98984754df67a21326637354476d418dff96a72d5cf9a0b",
+  "icon_url": "https://raw.githubusercontent.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/v5.5/sce_sys/icon0.png"
 }

@@ -6,9 +6,9 @@
   "description": "Unofficial native port of Nuvio TV for jailbroken PS5, written in Rust and C, with its own interface instead of the PS5 browser, 4K HDR playback and USB files.",
   "license": "GPL-3.0",
   "author": "mutexfs",
-  "version": "0.14.5",
+  "version": "0.14.6",
   "source_repo": "https://github.com/mutexfs/nuvio-rs-ps5",
-  "artifact_url": "https://github.com/mutexfs/nuvio-rs-ps5/releases/download/v0.14.5/Nuvio-RS-PS5-v0.14.5.zip",
-  "sha256": "0595dd81583fe07877cc996c4b5dc70fd149c331f3daf972d42155736f6af824",
+  "artifact_url": "https://github.com/mutexfs/nuvio-rs-ps5/releases/download/v0.14.6/Nuvio-RS-PS5-v0.14.6.zip",
+  "sha256": "19576be96c7b35b3419ed2726746137ac49b457e5229ca08161c0b6b88c2270d",
   "icon_url": "https://raw.githubusercontent.com/mutexfs/nuvio-rs-ps5/53d5648e4e932e32270213b1cf9e1c824aa938c3/pkg/PPSA98787/sce_sys/icon0.png"
 }
