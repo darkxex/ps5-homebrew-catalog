@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA39390",
+  "name": "MikuPan PS5",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "MikuPan is an in progress port of Fatal Frame 1 PS2 to PC running natively, no emulation. Still very early work.",
+  "license": "AGPL-3.0",
+  "author": "Nikoru14",
+  "version": "ps5-v0.1.0",
+  "source_repo": "https://github.com/Nikoru14/MikuPan-OTS-Prospero",
+  "artifact_url": "https://github.com/Nikoru14/MikuPan-OTS-Prospero/releases/download/ps5-v0.1.0/MikuPanPS5-v0.1.0-US.zip",
+  "sha256": "e979d09c24be9585411b20e8813e29733528596779def3b0d0757aeab64d90b3",
+  "icon_url": null,
+  "icon_member": "PPSA39390/sce_sys/icon0.png"
+}
