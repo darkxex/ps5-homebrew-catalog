@@ -6,10 +6,10 @@
   "description": "Unofficial Discord client, not affiliated with or endorsed by Discord or Sony: chat, voice calls, Go Live, in-game overlay and a Control Center menu.",
   "license": "AGPL-3.0-only",
   "author": "abhi245y",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "source_repo": "https://github.com/abhi245y/dcord",
-  "artifact_url": "https://github.com/abhi245y/dcord/releases/download/v0.9.1/dcord-app-v0.9.1.zip",
-  "sha256": "dc4a9f7e8b89c3f5bdeccf3193add88fdf42bb226f40f238bc4e09a9d3161d19",
-  "icon_url": "https://raw.githubusercontent.com/abhi245y/dcord/v0.9.1/app/sce_sys/icon0.png",
+  "artifact_url": "https://github.com/abhi245y/dcord/releases/download/v0.9.2/dcord-app-v0.9.2.zip",
+  "sha256": "0de025359e1cc0598179a78afbed2f452b63219a4c69a98e4d2334d190763d27",
+  "icon_url": "https://raw.githubusercontent.com/abhi245y/dcord/v0.9.2/app/sce_sys/icon0.png",
   "internalOnly": true
 }
