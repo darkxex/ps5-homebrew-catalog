@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99438",
+  "name": "HotelSuite3",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Unofficial PS5 port of LM3 for Switch, built on a computer from your own decrypted 1.4.0 dump. This app is only a guide; the game you build replaces it under the same title ID.",
+  "license": "GPL-3.0",
+  "author": "MochiKernel",
+  "version": "0.1.0-beta",
+  "source_repo": "https://github.com/MochiKernel/HotelSuite3",
+  "artifact_url": "https://github.com/MochiKernel/HotelSuite3/releases/download/v0.1.0-beta/PPSA99438.zip",
+  "sha256": "d09b16b9a2298b0918744ecd3ec573acac72ef77dd96071d784cd37fc5ded438",
+  "icon_url": "https://raw.githubusercontent.com/MochiKernel/HotelSuite3/v0.1.0-beta/title/sce_sys/icon0.png",
+  "internalOnly": true
+}
