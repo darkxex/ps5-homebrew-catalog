@@ -6,9 +6,9 @@
   "description": "Download manager for direct links and torrents that keeps going in the background, with debrid accounts (Real-Debrid, AllDebrid and more), search and a web panel for your phone or PC.",
   "license": "GPL-3.0-or-later",
   "author": "InsideMatrixDEV",
-  "version": "1.0-beta",
+  "version": "1.0.1",
   "source_repo": "https://github.com/MounirHero/Torrent-DL",
-  "artifact_url": "https://github.com/MounirHero/Torrent-DL/releases/download/v1.0-beta/PTDL00000.zip",
-  "sha256": "32388f14d9e63311eccf9dedabb2ded68fce470d3d6374f402f7f403cdbdbc1c",
-  "icon_url": "https://raw.githubusercontent.com/MounirHero/Torrent-DL/v1.0-beta/PTDL00000/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/MounirHero/Torrent-DL/releases/download/v1.0.1/PTDL00000.zip",
+  "sha256": "049e19ca2d7f3174ff1f306a9a6a5f221cb66bbf012429f813ad06ff1a4432f0",
+  "icon_url": "https://raw.githubusercontent.com/MounirHero/Torrent-DL/v1.0.1/PTDL00000/sce_sys/icon0.png"
 }
