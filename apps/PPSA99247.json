@@ -6,9 +6,9 @@
   "description": "Flycast (Dreamcast, NAOMI and Atomiswave) as a standalone PS5 title on RADV, with a controller-only interface.",
   "license": "GPL-2.0-only",
   "author": "Press5elect",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "source_repo": "https://github.com/Press5elect/PSFlycast",
-  "artifact_url": "https://github.com/Press5elect/PSFlycast/releases/download/v1.4.7/PSFlyCast-v1.4.7.zip",
-  "sha256": "4c6efc0c8d2b2c432b9d91be84f36b02a08d01a6f292f504b00a84aae02bf5bd",
-  "icon_url": "https://raw.githubusercontent.com/Press5elect/PSFlycast/v1.4.7/shell/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Press5elect/PSFlycast/releases/download/v1.4.8/PSFlyCast-v1.4.8.zip",
+  "sha256": "14ac692dc124ef466acbba31414e9746e3c542866fbd2c33b563d54ce4ceb276",
+  "icon_url": "https://raw.githubusercontent.com/Press5elect/PSFlycast/v1.4.8/shell/ps5/sce_sys/icon0.png"
 }
