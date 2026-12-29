@@ -3,7 +3,7 @@
     "name":  "ApazPlayer",
     "kind":  "app",
     "category":  "video",
-    "description":  "Fast native 4K 60fps IPTV player for PS5 (FW 4.xx-14.42) — Family profiles with cloud sync, +18 filter, 13 languages, 8 themes, quality grouping, EPG \u0026 1-scan QR setup.",
+    "description":  "Cinema-grade native 4K 60fps IPTV player for PS5 (M3U/Xtream). Family profiles, cross-device sync, EPG, 8 themes, 13 languages \u0026 1-scan QR setup—no typing.",
     "license":  "GPL-3.0",
     "author":  "ApazPlayer",
     "version":  "1.0.62",
