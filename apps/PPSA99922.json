@@ -6,9 +6,9 @@
   "description": "Snes9x (Super Nintendo) as a native PS5 app.",
   "license": "MIT",
   "author": "MisterTemaki",
-  "version": "v2.12",
+  "version": "v2.13",
   "source_repo": "https://github.com/MisterTemaki/snes9xPS5",
-  "artifact_url": "https://github.com/MisterTemaki/snes9xPS5/releases/download/v2.12/Snes9xPS5-v2.12-PPSA99922.zip",
-  "sha256": "45c99600a3988c54ef8b8ef42d0b81b347916655aad2793efc91245e10e6845c",
+  "artifact_url": "https://github.com/MisterTemaki/snes9xPS5/releases/download/v2.13/Snes9xPS5-v2.13-PPSA99922.zip",
+  "sha256": "7529f7b1800d792aa25c1a34d4f8873a1bae7045e8c160e5371c30cff64fe788",
   "icon_url": "https://raw.githubusercontent.com/MisterTemaki/snes9xPS5/main/ps5/app/sce_sys/icon0.png"
 }
