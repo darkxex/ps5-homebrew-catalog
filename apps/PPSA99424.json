@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99424",
+  "name": "ActionSTORE PS3",
+  "kind": "app",
+  "category": "store",
+  "description": "ActionSTORE PS3: PS3 PSN store for PS5.",
+  "license": "Unlicensed",
+  "author": "Action MAN",
+  "version": "0.3.9",
+  "source_repo": "https://github.com/DoctorXGR/ps3-store",
+  "artifact_url": "https://github.com/DoctorXGR/ps3-store/releases/download/v0.3.9/ActionStorePS3-PPSA99424-v0.3.9.zip",
+  "sha256": "6ea3c7f77a071ffdf05fc7af87ad139c7354d8332e56c1322771226f73f0405e",
+  "icon_url": "https://raw.githubusercontent.com/DoctorXGR/ps3-store/bccb7e8857c7a3ded9fbf02c50fe948cf76135e3/native/sce_sys/icon0.png"
+}
