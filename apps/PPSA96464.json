@@ -6,10 +6,10 @@
   "description": "Build and play your own Star Fox backup on PS5 with this port of SpaceAnimalsRecomp for update 2.0.0.",
   "license": "GPL-3.0",
   "author": "geeohgeesus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source_repo": "https://github.com/geeohgeesus/BRPS64",
-  "artifact_url": "https://github.com/geeohgeesus/BRPS64/releases/download/v1.0.0/PPSA96464.zip",
-  "sha256": "47d7bdcf77a9c3e92bcf4fb5e86a645ab8dc92c1698d380a504984756e726f98",
+  "artifact_url": "https://github.com/geeohgeesus/BRPS64/releases/download/v1.1.0/PPSA96464.zip",
+  "sha256": "ec887cadb2df75e99f20e6622ea6834679a98d8569d9adfd1c3988b5ed06c5dc",
   "icon_url": null,
   "icon_member": "PPSA96464/sce_sys/icon0.png"
 }
