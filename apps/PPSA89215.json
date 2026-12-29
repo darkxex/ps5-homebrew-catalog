@@ -6,10 +6,10 @@
   "description": "Native PS5 port of GNU FreeDink, the free engine for Dink Smallwood, with HD menus, add-on quests and separate saves. Requires your own copy of the game.",
   "license": "GPL-3.0",
   "author": "Aykoth",
-  "version": "v0.9.0",
+  "version": "v1.0.0",
   "source_repo": "https://github.com/Aykoth/freedink-ps5",
-  "artifact_url": "https://github.com/Aykoth/freedink-ps5/releases/download/v0.9.0/FreeDink-PS5-v0.9.0.zip",
-  "sha256": "747e0b1bfc16d1366d1f01b6e015185a3eb60417e961b2956944f868f3e74c36",
+  "artifact_url": "https://github.com/Aykoth/freedink-ps5/releases/download/v1.0.0/FreeDink-PS5-v1.0.0.zip",
+  "sha256": "1ce74a27c8770d15b72d2dc1bb24cea5c5dee6428f88eeb2d64419ac7d004a2f",
   "icon_url": null,
   "icon_member": "PPSA89215/sce_sys/icon0.png"
 }
