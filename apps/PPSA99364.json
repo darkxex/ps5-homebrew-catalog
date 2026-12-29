@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99364",
+  "name": "Prospero Horizon",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "Unofficial native port of Horizon, a Minecraft: Java Edition 26.4.1 client written in Rust; it needs no Java, and a Microsoft account that owns the game.",
+  "license": "LGPL-3.0",
+  "author": "canersin",
+  "version": "v0.1.0-alpha.4",
+  "source_repo": "https://github.com/canersin/prospero-horizon",
+  "artifact_url": "https://github.com/canersin/prospero-horizon/releases/download/v0.1.0-alpha.4/PPSA99364.zip",
+  "sha256": "370f72da0017995ae3a0749fde86fc2e62d738f61ec5f4236e710f674bc3d638",
+  "icon_url": "https://raw.githubusercontent.com/canersin/prospero-horizon/v0.1.0-alpha.4/tools/ps5/title/icon0.png"
+}
