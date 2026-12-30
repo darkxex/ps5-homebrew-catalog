@@ -3,7 +3,7 @@
   "name": "Project Ura Theme",
   "kind": "tool",
   "category": "utilities",
-  "description": "A one-tap PS5 app that applies the Project Ura cosmetic theme (icon, 4K background, hover music) to an installed Longshot Plus.",
+  "description": "Native PS5 Ocarina of Time, finished. Project Ura themes the PS5 port of The Legend of Zelda: Ocarina of Time (Longshot Plus) with a custom ocarina icon, 4K background and hover music — one tap, no reboot. Build the game from your own Switch 2 dump; Ura does the look.",
   "license": "GPL-3.0-or-later AND CC-BY-NC-4.0",
   "author": "ProjectUra",
   "version": "app-v1.0.0",
