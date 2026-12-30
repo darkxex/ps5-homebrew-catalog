@@ -6,9 +6,9 @@
   "description": "Launches your Steam, Epic, GOG and local Windows PC games natively on a jailbroken PS5, with QR sign-in, a private library and DualSense controls.",
   "license": "GPL-3.0-or-later",
   "author": "sysophelper",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "source_repo": "https://github.com/sysophelper-droid/ps5pcgl",
-  "artifact_url": "https://github.com/sysophelper-droid/ps5pcgl/releases/download/v1.5.1/PPSA99587-1.5.1.zip",
-  "sha256": "3af89e43888ae682d31a378d4ab5fdb2c89e0e2c103d5139ff4cd17710e07185",
-  "icon_url": "https://raw.githubusercontent.com/sysophelper-droid/ps5pcgl/v1.5.1/packaging/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/sysophelper-droid/ps5pcgl/releases/download/v1.6.0/PPSA99587-1.6.0.zip",
+  "sha256": "d80cd2ec3452726630846e607c532c9f297abfe991227880b7aa71edb76b3bff",
+  "icon_url": "https://raw.githubusercontent.com/sysophelper-droid/ps5pcgl/v1.6.0/packaging/sce_sys/icon0.png"
 }
