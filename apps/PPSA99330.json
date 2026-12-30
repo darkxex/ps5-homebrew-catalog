@@ -6,10 +6,10 @@
   "description": "Unofficial PS5 port of BOTW, Nintendo Switch 2 Edition. Install Mochi Builder too: it builds the game's code on the PS5 from your own dump (1.9.0).",
   "license": "GPL-3.0",
   "author": "MochiKernel",
-  "version": "0.2.0-beta",
+  "version": "0.2.1-beta",
   "source_repo": "https://github.com/MochiKernel/Wild2Recomp",
-  "artifact_url": "https://github.com/MochiKernel/Wild2Recomp/releases/download/v0.2.0-beta/PPSA99330.zip",
-  "sha256": "25494f64de3316ac8040e7164ed782b182e88137f0daffef707ae40fc150f260",
-  "icon_url": "https://raw.githubusercontent.com/MochiKernel/Wild2Recomp/v0.2.0-beta/title/sce_sys/icon0.png",
+  "artifact_url": "https://github.com/MochiKernel/Wild2Recomp/releases/download/v0.2.1-beta/PPSA99330.zip",
+  "sha256": "971a903fc5872f23d87f41db425d50a718252c2233cd7e6f08a0495569b2e474",
+  "icon_url": "https://raw.githubusercontent.com/MochiKernel/Wild2Recomp/v0.2.1-beta/title/sce_sys/icon0.png",
   "internalOnly": true
 }
