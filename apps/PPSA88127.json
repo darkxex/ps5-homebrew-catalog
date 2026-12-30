@@ -1,14 +1,14 @@
 {
-  "titleid": "PPSA88127",
-  "name": "ApazPlayer",
-  "kind": "app",
-  "category": "video",
-  "description": "Modern 4K media player for PS5 with a native OpenGL/DualSense UI, M3U/Xtream playback, and new Share with Friends cross-device recommendations (send & receive movie/series picks with artwork across...",
-  "license": "GPL-3.0",
-  "author": "ApazPlayer",
-  "version": "1.0.72",
-  "source_repo": "https://github.com/apazplayertv/apazplayer-ps5",
-  "artifact_url": "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.72/ApazPlayer-PS5-1.0.72-PPSA88127.zip",
-  "sha256": "aa566786d61c0b896ace0e826bcb9fbf5518431a93f696fa0f319e25586baa26",
-  "icon_url": "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.72/sce_sys/icon0.png"
+    "titleid":  "PPSA88127",
+    "name":  "ApazPlayer",
+    "kind":  "app",
+    "category":  "video",
+    "description":  "Modern 4K media player for PS5 with a native OpenGL/DualSense UI, M3U/Xtream playback, and Share with Friends cross-device recommendations (send \u0026 receive movie/series picks with artwork across PS5, Android, Windows \u0026 Web — even with different providers, zero playlist URLs shared). Full 13-language support.",
+    "license":  "GPL-3.0",
+    "author":  "ApazPlayer",
+    "version":  "1.0.73",
+    "source_repo":  "https://github.com/apazplayertv/apazplayer-ps5",
+    "artifact_url":  "https://github.com/apazplayertv/apazplayer-ps5/releases/download/v1.0.73/ApazPlayer-PS5-1.0.73-PPSA88127.zip",
+    "sha256":  "13ea37f4056714a4b3c447018e25413cd9551f83debe856b6401769f8058a136",
+    "icon_url":  "https://raw.githubusercontent.com/apazplayertv/apazplayer-ps5/v1.0.73/sce_sys/icon0.png"
 }
