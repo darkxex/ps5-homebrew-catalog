@@ -6,10 +6,10 @@
   "description": "IPTV player for your own M3U or Xtream playlist, with TV guide, catch-up and Trakt sync across devices. Contains no channels. Free for 3 days, then a paid licence.",
   "license": "GPL-3.0",
   "author": "larsoss",
-  "version": "0.6.11",
+  "version": "0.6.12",
   "source_repo": "https://github.com/larsoss/ultimateiptv-ps5",
-  "artifact_url": "https://github.com/larsoss/ultimateiptv-ps5/releases/download/v0.6.11/PPSA98686.zip",
-  "sha256": "581970c669bab139f7c659d395bd675a6a1177665de7a234acb365aaf6618559",
+  "artifact_url": "https://github.com/larsoss/ultimateiptv-ps5/releases/download/v0.6.12/PPSA98686.zip",
+  "sha256": "e429ad07b2eb19dc28095ce2a60e7015b3db2bc4a1212637f80b097eb2e74b3e",
   "icon_url": null,
   "icon_member": "PPSA98686/sce_sys/icon0.png"
 }
