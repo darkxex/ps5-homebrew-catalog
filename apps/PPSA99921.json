@@ -6,9 +6,9 @@
   "description": "Genesis Plus GX (Mega Drive, Sega CD, Master System, Game Gear) as a native PS5 app.",
   "license": "MIT",
   "author": "MisterTemaki",
-  "version": "v2.5.0",
+  "version": "v2.6.0",
   "source_repo": "https://github.com/MisterTemaki/genplusgxPS5",
-  "artifact_url": "https://github.com/MisterTemaki/genplusgxPS5/releases/download/v2.5.0/GenesisPlusGXPS5-v2.5.0-PPSA99921.zip",
-  "sha256": "f88aa980498a11db40c67dc296072e0fb886d51b614f948c5594cf4a91910473",
+  "artifact_url": "https://github.com/MisterTemaki/genplusgxPS5/releases/download/v2.6.0/GenesisPlusGXPS5-v2.6.0-PPSA99921.zip",
+  "sha256": "89c876aa3344925e19cc3f3dcf15b1b1f5109fb7d0f676dbdf03e4dd34f0d401",
   "icon_url": "https://raw.githubusercontent.com/MisterTemaki/genplusgxPS5/main/ps5/app/sce_sys/icon0.png"
 }
