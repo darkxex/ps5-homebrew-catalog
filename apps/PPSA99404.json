@@ -6,9 +6,9 @@
   "description": "Your own PC copy of Blur as a homebrew app on a jailbroken PS5, through prospero-win, with split screen and Amax online play (bring your own copy).",
   "license": "GPL-3.0",
   "author": "7tg",
-  "version": "01.009.000",
+  "version": "01.011.000",
   "source_repo": "https://github.com/7tg/sahin",
-  "artifact_url": "https://github.com/7tg/sahin/releases/download/01.009.000/PPSA99404.zip",
-  "sha256": "f4f0c01d87d252c1690b0a22c8a073d69754ed90abf67611800277204329f2b7",
-  "icon_url": "https://raw.githubusercontent.com/7tg/sahin/01.009.000/art/sahin.png"
+  "artifact_url": "https://github.com/7tg/sahin/releases/download/01.011.000/PPSA99404.zip",
+  "sha256": "0f9a5c96ad7c43be94e0f8ada3b92fe285f9f1e69889cb7997d8d8d74fddd78e",
+  "icon_url": "https://raw.githubusercontent.com/7tg/sahin/01.011.000/art/sahin.png"
 }
