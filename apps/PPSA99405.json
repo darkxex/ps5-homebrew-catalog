@@ -6,9 +6,9 @@
   "description": "Your own PC copy of Pro Evolution Soccer 2013 as a homebrew app on a jailbroken PS5, through prospero-win, squad updates and commentary mods included (bring your own copy).",
   "license": "GPL-3.0",
   "author": "7tg",
-  "version": "01.000.002",
+  "version": "01.000.003",
   "source_repo": "https://github.com/7tg/futbol13",
-  "artifact_url": "https://github.com/7tg/futbol13/releases/download/01.000.002/PPSA99405.zip",
-  "sha256": "6da4e6d24f5d51579a5ee78982f1c3b238d589cdbc893f101ebc1c2eae8c3fc8",
-  "icon_url": "https://raw.githubusercontent.com/7tg/futbol13/01.000.002/art/futbol13.png"
+  "artifact_url": "https://github.com/7tg/futbol13/releases/download/01.000.003/PPSA99405.zip",
+  "sha256": "d85c0c6aab2505c2718639c5fc73bca72ebf7c562ddfda7c40517fd8a9e941be",
+  "icon_url": "https://raw.githubusercontent.com/7tg/futbol13/01.000.003/art/futbol13.png"
 }
