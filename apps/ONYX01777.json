@@ -1,0 +1,14 @@
+{
+  "titleid": "ONYX01777",
+  "name": "Onyx Stream",
+  "kind": "app",
+  "category": "video",
+  "description": "A native PS5 media player for personal videos and authorized Xtream, M3U and HLS sources, with DualSense navigation.",
+  "license": null,
+  "author": "ysberkee",
+  "version": null,
+  "source_repo": null,
+  "artifact_url": null,
+  "sha256": null,
+  "icon_url": null
+}
