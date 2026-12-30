@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA48753",
+  "name": "netBlocker",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "PS5 DNS filtering with game profiles, custom blocklists, live activity and network diagnostics. Requires ShadowMountPlus and the matching netBlocker.elf service. PSN blocked by default.",
+  "license": "Unlicensed",
+  "author": "prastegar",
+  "version": "v0.10.1",
+  "source_repo": "https://github.com/prastegar/netblocker",
+  "artifact_url": "https://github.com/prastegar/netblocker/releases/download/v0.10.1/PPSA48753.zip",
+  "sha256": "02396bb7bb4d8b3b8527143ca3a1816d9c09dd3430892eddfcf7b8a918b5a1cf",
+  "icon_url": "https://raw.githubusercontent.com/prastegar/netblocker/v0.10.1/native/sce_sys/icon0.png",
+  "internalOnly": true
+}
