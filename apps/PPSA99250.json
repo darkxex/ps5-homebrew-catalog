@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99250",
+  "name": "Cemu PS5",
+  "kind": "app",
+  "category": "emulators",
+  "description": "Native PlayStation 5 port of Cemu, the Wii U emulator.",
+  "license": "MPL-2.0",
+  "author": "Press5elect",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/Press5elect/Cemu-PS5",
+  "artifact_url": "https://github.com/Press5elect/Cemu-PS5/releases/download/v1.0.0/Cemu-PS5-v1.0.0.zip",
+  "sha256": "9568d8adb0579b20e4748811b86fc4e7101ff94811036d8944936c839806e157",
+  "icon_url": "https://raw.githubusercontent.com/Press5elect/Cemu-PS5/cce2e5f4e567321e6240f5bf297018c85cfcda20/ps5/sce_sys/icon0.png"
+}
