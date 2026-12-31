@@ -6,10 +6,10 @@
   "description": "A media player for your files, shares, media servers and IPTV, with 4K HDR.",
   "license": "GPL-3.0",
   "author": "theghostonline",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "source_repo": "https://github.com/theghostonline1/Ghost-Play",
-  "artifact_url": "https://github.com/theghostonline1/Ghost-Play/releases/download/v1.2.0/Ghost-Play-PPSA99461.zip",
-  "sha256": "a6cb3122b164ca13abbe9fa8584892792d6ed841d258a034eb8d28ac8574a4cd",
+  "artifact_url": "https://github.com/theghostonline1/Ghost-Play/releases/download/v1.3.0/Ghost-Play-PPSA99461.zip",
+  "sha256": "0475d07a4fad7abc1b318bf72f37d0907e04fe6f6f3ef97fbe1492446055d885",
   "icon_url": null,
   "icon_member": "PPSA99461/sce_sys/icon0.png"
 }

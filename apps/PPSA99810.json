@@ -6,9 +6,9 @@
   "description": "Unofficial Xbox Cloud Gaming & GeForce NOW client: stream Xbox Cloud, GeForce NOW and Xbox Remote Play at 1080p60 with sound, DualSense support, and PSBox Loft.",
   "license": "GPL-3.0",
   "author": "RafaelNGP",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "source_repo": "https://github.com/RafaelNGP/psbox-cloud-gaming",
-  "artifact_url": "https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v2.0.1/PPSA99810.zip",
-  "sha256": "10ee51cca5ecf968d1bf57cc35bdff669d840acca11d32c68349e9c023e9d77c",
-  "icon_url": "https://raw.githubusercontent.com/RafaelNGP/psbox-cloud-gaming/v2.0.1/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/RafaelNGP/psbox-cloud-gaming/releases/download/v2.0.2/PPSA99810.zip",
+  "sha256": "41e3dfae84e49c896e6c88700d2dd7753e71a5a476eab5c80ce353ed2db3a00d",
+  "icon_url": "https://raw.githubusercontent.com/RafaelNGP/psbox-cloud-gaming/v2.0.2/ps5/sce_sys/icon0.png"
 }
