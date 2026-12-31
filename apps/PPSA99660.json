@@ -5,10 +5,10 @@
   "description": "Unofficial native port of Animal Crossing for GameCube; requires your own USA revision 0 game data.",
   "license": "GPL-3.0-or-later",
   "author": "mshivam019",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "source_repo": "https://github.com/mshivam019/ac-ps5",
-  "artifact_url": "https://github.com/mshivam019/ac-ps5/releases/download/v1.0.0/PPSA99660.zip",
-  "sha256": "de3b3ef792973c89556a56f3cce19e5a24b098fb4c1e33e168a526453433b60d",
-  "icon_url": "https://raw.githubusercontent.com/mshivam019/ac-ps5/v1.0.0/ps5/sce_sys/icon0.png",
+  "artifact_url": "https://github.com/mshivam019/ac-ps5/releases/download/v1.0.1/PPSA99660.zip",
+  "sha256": "3259c0f095be5cbd58efff087c893d96ef2622e33df462366d88a8e3ed155974",
+  "icon_url": "https://raw.githubusercontent.com/mshivam019/ac-ps5/v1.0.1/ps5/sce_sys/icon0.png",
   "category": "console-ports"
 }
