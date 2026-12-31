@@ -6,10 +6,10 @@
   "description": "NextPort Store is a native PS5 homebrew storefront and download manager.",
   "license": "GPL-3.0",
   "author": "youss17x",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "source_repo": "https://github.com/youss17x/nextport-store",
-  "artifact_url": "https://github.com/youss17x/nextport-store/releases/download/v1.2.1/PPSA13099-NextPort-Store-PS5-v1.2.1.zip",
-  "sha256": "15f45be7dc4f4dcb574831666eda06f7bc59abeb8f1e6ce51e1adcff1ae5647a",
+  "artifact_url": "https://github.com/youss17x/nextport-store/releases/download/v1.2.2/PPSA13099-NextPort-Store-PS5-v1.2.2.zip",
+  "sha256": "7a5182127d9b97f436839bbe4fc54e67e9f6c540eb9a586882f51e6a063c5bf7",
   "icon_url": null,
   "icon_member": "PPSA13099/sce_sys/icon0.png"
 }
