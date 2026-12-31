@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA97425",
+  "name": "TyzenTube",
+  "kind": "app",
+  "category": "video",
+  "description": "A native premium YouTube client for PS5 homebrew featuring personalized profiles, SponsorBlock, a floating video player and an audio visualizer for music and podcast streaming. Inspired by SmartTube.",
+  "license": "GPL-3.0",
+  "author": "VexAshen",
+  "version": "1.36.4",
+  "source_repo": "https://github.com/vexashen/TyzenTube",
+  "artifact_url": "https://github.com/vexashen/TyzenTube/releases/download/v1.36.4/TyzenTube-PS5-1.36.4.zip",
+  "sha256": "09e3e8d5eb656a54b6e3c1323390d2fcbd54333d779e8446fc8ab79f57c2d673",
+  "icon_url": "https://raw.githubusercontent.com/vexashen/TyzenTube/b9d641b51d22b223116a58bbf33c7ab641e68c8b/sce_sys/icon0.png"
+}
