@@ -109,13 +109,15 @@ lowercase hexadecimal, without a `sha256:` prefix.
 
 **The quick way:** the [submit page](https://prosperostore.net/submit/) does steps 3 and 4 for
 you. Paste your repository (or the app's RecompStore link, which names it) and it reads your releases in your browser, takes the title ID and name from
-`sce_sys/param.json` and the digest GitHub reports (the `param.json` is looked up anywhere in the repository, first on the default branch's latest commit, then at the release tag; one with an `icon0.png` beside it wins), and leaves you to choose the release and its
+`sce_sys/param.json` and the digest GitHub reports, and leaves you to choose the release and its
 file, the type, category and description. Its button opens the record in GitHub's editor, which forks this repository
 and opens the pull request from your account (the editor shows the file on one line; that is valid JSON).
-If the repository doesn't commit `sce_sys/param.json`, it reads it from the release's `.zip`, together with the
-`sce_sys/icon0.png` beside it: through the site's small ZIP reader ([`worker/zip-peek/`](../worker/zip-peek/README.md)),
+The release's `.zip` comes first, since it is what a console installs: `param.json` and the `sce_sys/icon0.png` beside
+it are read through the site's small ZIP reader ([`worker/zip-peek/`](../worker/zip-peek/README.md)),
 which fetches only the ZIP's index and those two files, never the whole archive (and shows a warning, because the file's
-SHA-256 can't be compared that way; the catalog's checks read the release file again). If the reader can't be used, the
+SHA-256 can't be compared that way; the catalog's checks read the release file again). Without a `.zip`, or if the
+reader can't give `param.json`, the repository's is used (looked up anywhere in it, first on the default branch's latest
+commit, then at the release tag; one with an `icon0.png` beside it wins). If neither works, the
 page asks for the release's `.zip` from your computer: it is read in your browser, never uploaded, and its SHA-256 must
 match the one GitHub lists for that release file, so it is the real one. An icon found in the ZIP is listed as
 `icon_member` with `icon_url` null ([icon inside the release file](metadata.md#icon-inside-the-release-file)); otherwise

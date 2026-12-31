@@ -116,8 +116,8 @@ def draft_record(repo_value: str, github: GitHub, apps_dir: Path, tag: str | Non
     record["version"] = tag_version(tag)
     draft.facts.append(f"file: {asset['name']} ({asset.get('size', 0):,} bytes), GitHub digest {digest}")
 
-    # Native title evidence: sce_sys/param.json on the default branch (its latest commit, pinned by SHA), else at the
-    # release tag, else inside the release's ZIP.
+    # Native title evidence: sce_sys/param.json inside the release's ZIP (what a console installs), else in the
+    # repository, on the default branch (its latest commit, pinned by SHA) or at the release tag.
     ref = tag
     params: list[str] = []
     branch = repo.get("default_branch")
@@ -129,28 +129,25 @@ def draft_record(repo_value: str, github: GitHub, apps_dir: Path, tag: str | Non
             draft.facts.append(f"sce_sys found on the default branch {branch} (commit {sha[:7]})")
     if not params:
         params = find_param_json(github.tree(owner, name, tag))
-    in_release = False
-    if params:
+    member = None
+    if asset["name"].lower().endswith(".zip"):
+        try:
+            member = artifacts.read_zip_member(record["artifact_url"], "sce_sys/param.json", PARAM_BYTES)
+        except (artifacts.DownloadError, OSError):
+            pass
+    in_release = member is not None
+    if member:
+        param_path = draft.param_path = f"{asset['name']}:{member[0]}"
+        param_text = member[1].decode("utf-8", errors="replace")
+    elif params:
         param_path = draft.param_path = params[0]
         if len(params) > 1:
             draft.todo.append(f"several param.json files {params}; {param_path} was used, confirm it is the app's")
         param_text = github.file_text(owner, name, param_path, ref) or ""
     else:
-        member = None
-        if asset["name"].lower().endswith(".zip"):
-            try:
-                member = artifacts.read_zip_member(record["artifact_url"], "sce_sys/param.json", PARAM_BYTES)
-            except (artifacts.DownloadError, OSError):
-                pass
-        if member is None:
-            draft.blockers.append(f"no sce_sys/param.json at {tag} or in {asset['name']}: "
-                                  "no evidence this is a native PS5 title")
-            return draft
-        in_release = True
-        param_path = draft.param_path = f"{asset['name']}:{member[0]}"
-        param_text = member[1].decode("utf-8", errors="replace")
-        draft.todo.append(f"the repository has no sce_sys/param.json at {tag}; it was read from inside "
-                          f"{asset['name']}. Ask the developer to commit it (docs/versioning.md)")
+        draft.blockers.append(f"no sce_sys/param.json in {asset['name']} or at {tag}: "
+                              "no evidence this is a native PS5 title")
+        return draft
     try:
         param = json.loads(param_text)
     except ValueError:
@@ -168,6 +165,7 @@ def draft_record(repo_value: str, github: GitHub, apps_dir: Path, tag: str | Non
     record["titleid"] = titleid
     record["name"] = title_name
 
+    icon_found = False
     if in_release:
         # The param.json came out of the ZIP, so the icon is read from the same folder of the ZIP.
         icon_path = member[0].rsplit("/", 1)[0] + "/icon0.png" if "/" in member[0] else "icon0.png"
@@ -177,15 +175,16 @@ def draft_record(repo_value: str, github: GitHub, apps_dir: Path, tag: str | Non
         except (artifacts.DownloadError, OSError):
             found, image_format, warnings = None, None, []
         if image_format:
+            icon_found = True
             record["icon_url"] = None
             record["icon_member"] = found[0]
             draft.facts.append(f"icon: {found[0]} inside {asset['name']} ({image_format})"
                                + (f"; {'; '.join(warnings)}" if warnings else ""))
-        else:
+        elif not params:
             draft.todo.append(f"no usable icon at {icon_path} inside {asset['name']}; find the app's icon in "
                               f"the repository, pinned to {tag}")
-    else:
-        icon_path = param_path.rsplit("/", 1)[0] + "/icon0.png"
+    if not icon_found and params:
+        icon_path = params[0].rsplit("/", 1)[0] + "/icon0.png"
         icon_url = f"https://raw.githubusercontent.com/{full_name}/{quote(ref, safe='')}/{quote(icon_path)}"
         try:
             image_format, warnings = artifacts.inspect_icon(artifacts.fetch_small(icon_url, artifacts.MAX_ICON_BYTES))

@@ -346,9 +346,10 @@
     });
   }
 
-  /* One release of the repository: its files and its param.json at the tag; rejects with a Stop when this release
-     can't be listed, or with a NeedZip when the repository doesn't hold param.json (the ZIP may). */
-  function inspectRelease(state, release) {
+  /* One release of the repository: its files and its param.json. The release's ZIP comes first (it is what a console
+     installs), through `fromZip` when the page has one; the repository is the fallback. Rejects with a Stop when this
+     release can't be listed, or with a NeedZip when neither gives param.json here (a chosen ZIP may). */
+  function inspectRelease(state, release, fromZip) {
     state.warnings = state.repoWarnings.slice();
     state.tag = release.tag_name;
     state.assets = (release.assets || []).filter(function (a) { return ARTIFACTS.test(a.name); });
@@ -371,12 +372,18 @@
     return onBranch.then(function (found) {
       return found || look(state.tag);
     }).then(function (found) {
-      if (!found) throw new NeedZip();
-      if (found.params.length > 1) state.warnings.push(problem("submit.warn.params", { path: found.params[0] }));
-      state.ref = found.ref;
-      state.paramPath = found.params[0];
-      return raw(RAW + "/" + state.fullName + "/" + encodeURIComponent(found.ref) + "/" + segments(found.params[0]));
-    }).then(function (text) {
+      return (fromZip ? fromZip(found) : Promise.resolve(null)).then(function (done) {
+        return done || fromRepo(state, found);
+      });
+    });
+  }
+
+  function fromRepo(state, found) {
+    if (!found) throw new NeedZip();
+    if (found.params.length > 1) state.warnings.push(problem("submit.warn.params", { path: found.params[0] }));
+    state.ref = found.ref;
+    state.paramPath = found.params[0];
+    return raw(RAW + "/" + state.fullName + "/" + encodeURIComponent(found.ref) + "/" + segments(found.params[0])).then(function (text) {
       return completeRelease(state, text, null);
     });
   }
@@ -399,8 +406,9 @@
     state.iconData = "";
     state.iconMember = "";
     // The icon is a link, and the listing needs one; the repository's icon0.png is only where to start looking.
-    // When param.json came from the ZIP its folder in the repository is unknown: the usual sce_sys/ at the root is tried.
-    var base = zip ? zip.param.slice(Math.max(0, zip.param.indexOf("sce_sys/"))) : state.paramPath;
+    // When param.json came from the ZIP its folder in the repository is the one the tree showed, if it did; else the usual
+    // sce_sys/ at the root is tried.
+    var base = zip ? zip.repoParam || zip.param.slice(Math.max(0, zip.param.indexOf("sce_sys/"))) : state.paramPath;
     var iconPath = base.replace(/param\.json$/, "icon0.png");
     state.iconMember = "";
     state.iconUrl = RAW + "/" + state.fullName + "/" + encodeURIComponent(state.ref || state.tag) + "/" + segments(iconPath);
@@ -823,7 +831,7 @@
     }
 
     /* The release's param.json and icon, read through the Worker from the first of its ZIPs (three at most) that has them. */
-    function peekRelease() {
+    function peekRelease(repoParam) {
       var zips = repoState.assets.filter(function (a) { return /\.zip$/i.test(a.name); }).slice(0, 3);
       var attempt = function (at) {
         if (at >= zips.length) return Promise.reject(new Error("none"));
@@ -845,7 +853,22 @@
         repoState.warnings.push(problem("submit.warn.peek"));
         repoState.paramPath = found.name;
         repoState.zipAsset = repoState.assets.indexOf(found.asset);
-        return completeRelease(repoState, new TextDecoder().decode(found.data), { param: found.name, icon: found.icon, iconName: found.iconName });
+        return completeRelease(repoState, new TextDecoder().decode(found.data),
+          { param: found.name, icon: found.icon, iconName: found.iconName, repoParam: repoParam });
+      });
+    }
+
+    /* The ZIP before the repository: resolves to the release read from it, or to null when the Worker can't give it
+       (no Worker, no ZIP, no param.json inside), so the repository is read instead. */
+    function zipFirst(found) {
+      if (!zipUrl || !repoState.assets.some(function (a) { return /\.zip$/i.test(a.name); })) return Promise.resolve(null);
+      // If the ZIP has no icon, the repository's one is looked for beside its param.json.
+      if (found) repoState.ref = found.ref;
+      return peekRelease(found ? found.params[0] : "").then(null, function (error) {
+        if (error instanceof Stop) throw error;
+        repoState.ref = repoState.tag;
+        repoState.warnings = repoState.repoWarnings.slice();
+        return null;
       });
     }
 
@@ -859,7 +882,7 @@
       blockers.hidden = true;
       status.textContent = t("submit.checking");
       releaseSelect.disabled = true;
-      inspectRelease(repoState, repoState.releases[index]).then(function (found) {
+      inspectRelease(repoState, repoState.releases[index], zipFirst).then(function (found) {
         if (mine !== ticket) return;
         releaseSelect.value = String(index);
         show(found, keep);

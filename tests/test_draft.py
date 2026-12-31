@@ -129,7 +129,6 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(result.blockers, [])
         self.assertEqual((result.record["titleid"], result.record["name"]), ("PPSA07777", "Example Port"))
         self.assertEqual(result.param_path, "Example-v1.2.0.zip:Example/sce_sys/param.json")
-        self.assertTrue(any("read from inside" in item for item in result.todo))
 
     def test_icon_is_read_from_the_zip_folder_that_holds_the_param_json(self):
         icon = PNG + b"\x00" * 20
@@ -144,6 +143,20 @@ class DraftTests(unittest.TestCase):
         self.assertIsNone(result.record["icon_url"])
         self.assertEqual(result.record["icon_member"], "Example/sce_sys/icon0.png")
         self.assertTrue(any("inside Example-v1.2.0.zip" in fact for fact in result.facts))
+
+    def test_the_release_zip_comes_before_the_repository(self):
+        # A repository with a param.json that has no icon0.png beside it: both come from the ZIP.
+        def zip_member(url, suffix, limit):
+            members = {"sce_sys/param.json": ("App/sce_sys/param.json", json.dumps(PARAM).encode()),
+                       "App/sce_sys/icon0.png": ("App/sce_sys/icon0.png", PNG)}
+            return members.get(suffix)
+        self.zip_member.side_effect = zip_member
+        github = FakeGitHub(paths=["sce_sys/param.json", "native/sce_sys/icon0.png"],
+                            param=dict(PARAM, titleId="PPSA01111"))
+        result = draft_record("Dev/Example", github, self.apps)
+        self.assertEqual(result.record["titleid"], "PPSA07777")
+        self.assertEqual(result.record["icon_member"], "App/sce_sys/icon0.png")
+        self.assertIsNone(result.record["icon_url"])
 
     def test_no_icon_in_the_zip_folder_is_a_todo(self):
         self.zip_member.side_effect = lambda url, suffix, limit: (
