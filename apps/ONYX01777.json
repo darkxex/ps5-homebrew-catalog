@@ -3,7 +3,7 @@
   "name": "Onyx Stream",
   "kind": "app",
   "category": "video",
-  "description": "Free, open source PS5 player for your own M3U playlists and Xtream accounts, with HLS streaming and DualSense navigation. No subscription or fees, no content included.",
+  "description": "Free, open source PS5 IPTV player for your own M3U playlists and Xtream accounts, with HLS streaming and DualSense navigation. No subscription or fees, no content included.",
   "license": "GPL-3.0",
   "author": "Hexanyx",
   "version": "0.5.0",
