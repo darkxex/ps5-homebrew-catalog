@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99421",
+  "name": "ActionSTORE PS2",
+  "kind": "app",
+  "category": "store",
+  "description": "ActionSTORE PS2: PS2 game store for PS5 that sends games straight to the PS5SX2 emulator.",
+  "license": "Unlicensed",
+  "author": "Action MAN",
+  "version": "0.3.0",
+  "source_repo": "https://github.com/DoctorXGR/ps2-store",
+  "artifact_url": "https://github.com/DoctorXGR/ps2-store/releases/download/v0.3.0/ActionStorePS2-PPSA99421-v0.3.0.zip",
+  "sha256": "0eb557869ebaa35ced0083dded7827e54042459a8f876453909694e2cfefcb0f",
+  "icon_url": "https://raw.githubusercontent.com/DoctorXGR/ps2-store/0ed7d60407b9b8662243302654099963ce608075/native/sce_sys/icon0.png"
+}
