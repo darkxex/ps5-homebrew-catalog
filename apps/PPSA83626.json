@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA83626",
+  "name": "Debrid Manager",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Debrid Manager: TorBox, Real-Debrid and Premiumize on the PS5 as a native full-screen app",
+  "license": "MIT",
+  "author": "JohninNL",
+  "version": "2.5.1",
+  "source_repo": "https://github.com/JohninNL1/Debrid-Manager",
+  "artifact_url": "https://github.com/JohninNL1/Debrid-Manager/releases/download/v2.5.1/PPSA83626.zip",
+  "sha256": "83dd8b446f27f70ac6f0e7b29d0769be09b2f3ded1513bf0ff988ebc889c4807",
+  "icon_url": "https://raw.githubusercontent.com/JohninNL1/Debrid-Manager/e8969426affb0267ceb479a8027a7cf6d2980fed/title/ps5/sce_sys/icon0.png"
+}
