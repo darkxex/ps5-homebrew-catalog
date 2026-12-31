@@ -350,6 +350,10 @@ goes stale. For each app:
 - **Content version:** the pull request says how `contentVersion` changes
   between the listed and the new release, and points out a release that
   consoles won't see as an update because the developer didn't raise it.
+- **License:** when GitHub detects a license in the repository that the listed
+  `license` doesn't cover, the record takes the detected one, even without a new
+  release. If GitHub detects none, the listed value stays. A pull request with
+  such a correction is left for a maintainer to merge.
 
 The pull request shows each app's old and new values side by side, and the
 normal submission check verifies every record in it. Merge it to publish the

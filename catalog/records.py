@@ -23,6 +23,11 @@ FIELDS = (
 RESERVATION_NULL = ("source_repo", "artifact_url", "icon_url", "sha256")
 UNLICENSED = "Unlicensed"  # shown when GitHub detects no license for the repository
 RESERVATION_NULLABLE = ("version", "license")
+
+
+def license_matches(value: str, detected: str) -> bool:
+    """True when the record's license (an SPDX identifier or expression) covers the one GitHub detects."""
+    return any(token == detected or token.startswith(detected + "-") for token in value.split())
 MAX_RESERVATIONS_PER_ACCOUNT = 5
 RESERVATION_STALE_DAYS = 180
 KINDS = ("app", "game", "tool")

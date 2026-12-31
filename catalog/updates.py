@@ -30,7 +30,7 @@ from urllib.parse import quote, unquote
 
 from . import artifacts
 from .github import GitHub
-from .records import TITLE_ID, Record, load_record, tag_version
+from .records import TITLE_ID, Record, license_matches, load_record, tag_version
 from .report import Report
 
 BUMP_FIELDS = ("version", "artifact_url", "sha256", "icon_url", "icon_member")
@@ -44,7 +44,7 @@ class Update:
     prerelease: bool
     notes: list[str] = field(default_factory=list)
     replaces: str = ""              # the listed release that is gone, when this is its replacement
-    rename_only: bool = False       # same release; only the repository's name changed
+    record_only: bool = False       # same release; only the repository's name or the license is corrected
 
 
 def by_publication(releases: list[dict]) -> list[dict]:
@@ -257,6 +257,25 @@ def follow_rename(record: Record, github: GitHub) -> tuple[Record, str]:
     if validate(record.path.name, data):
         return record, ""
     return Record(record.path, data), f"the repository is now {new} (listed as {old})"
+
+
+def follow_license(record: Record, github: GitHub) -> tuple[Record, str]:
+    """The record with the license GitHub detects in its repository, and a note when the listed one differs.
+
+    When GitHub detects no license (or cannot name it) the listed one stays: it may have been
+    taken by hand from the README.
+    """
+    if record.reserved:
+        return record, ""
+    repo = github.repo(record.owner, record.repo)
+    detected = ((repo or {}).get("license") or {}).get("spdx_id")
+    old = record.data["license"]
+    if not detected or detected == "NOASSERTION" or license_matches(old, detected):
+        return record, ""
+    data = dict(record.data, license=detected)
+    if validate(record.path.name, data):
+        return record, ""
+    return Record(record.path, data), f"license changed from {old} to {detected}, as GitHub detects it in the repository"
 
 
 def find_gone(record: Record, github: GitHub) -> str | None:

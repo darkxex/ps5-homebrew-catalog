@@ -703,7 +703,7 @@ def updates_pr_text(updates: list) -> tuple[str, str]:
         title = f"Update {len(names)} apps: {shown}"
     state = json.dumps({u.record.id: u.tag for u in updates}, sort_keys=True)
     body = "\n".join([
-        f"Automated updates from the daily release check: {len(updates)} app(s) have a newer release.",
+        f"Automated updates from the daily release check: {len(updates)} app(s) have a newer release or a corrected record.",
         "",
         *[update_section(u) + "\n" for u in updates],
         "The submission check verifies every record in this pull request. Merge it to publish the updates. "
@@ -821,7 +821,7 @@ def open_removals_pr(gone: list, repository: str, github: GitHub, report: Report
 
 
 def cmd_updates(args) -> int:
-    from .updates import Update, find_gone, find_replacement, find_update, follow_rename
+    from .updates import Update, find_gone, find_replacement, find_update, follow_license, follow_rename
     report = Report()
     records = load_catalog(APPS, report)
     wanted = _wanted(args.titleids)
@@ -834,6 +834,7 @@ def cmd_updates(args) -> int:
         name = f"apps/{record.path.name}"
         try:
             record, renamed = follow_rename(record, github)
+            record, relicensed = follow_license(record, github)
             lost = find_gone(record, github)
         except GitHubError as error:
             report.warning(name, f"could not check the source: {error}")
@@ -846,8 +847,7 @@ def cmd_updates(args) -> int:
                 report.warning(name, f"{lost}, and the other releases could not be checked: {error}")
                 continue
             if replacement:
-                if renamed:
-                    replacement.notes.append(renamed)
+                replacement.notes.extend(note for note in (renamed, relicensed) if note)
                 found.append(replacement)
                 report.warning(name, f"{lost}; proposing {replacement.tag} instead of withdrawing it")
                 continue
@@ -859,12 +859,13 @@ def cmd_updates(args) -> int:
         except GitHubError as error:
             report.warning(name, f"could not check releases: {error}")
             continue
-        if renamed:
-            report.notice(name, renamed)
-            if update:
-                update.notes.append(renamed)
-            else:
-                found.append(Update(record, record.data, record.tag, False, [renamed], rename_only=True))
+        corrections = [note for note in (renamed, relicensed) if note]
+        for note in corrections:
+            report.notice(name, note)
+        if update:
+            update.notes.extend(corrections)
+        elif corrections:
+            found.append(Update(record, record.data, record.tag, False, corrections, record_only=True))
         if update:
             found.append(update)
             report.notice(name, f"{record.tag} -> {update.tag}" + (" (pre-release)" if update.prerelease else ""))
@@ -874,7 +875,7 @@ def cmd_updates(args) -> int:
         from . import facts
         repository = os.environ["GITHUB_REPOSITORY"]
         for update in found:
-            if update.replaces or update.rename_only:
+            if update.replaces or update.record_only:
                 continue    # the listed release is gone, so there is no content version to compare with
             try:
                 old_version, _ = facts.find_content_version(update.record, github)

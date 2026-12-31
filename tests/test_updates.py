@@ -10,7 +10,7 @@ import catalog.__main__ as cli
 from catalog.policy import check_publisher
 from catalog.records import Record
 from catalog.report import Report
-from catalog.updates import find_gone, find_replacement, find_update, follow_rename, is_older, is_release_bump, new_version, pick_asset
+from catalog.updates import find_gone, find_replacement, find_update, follow_license, follow_rename, is_older, is_release_bump, new_version, pick_asset
 
 from helpers import record, reservation, write_record
 
@@ -75,6 +75,25 @@ class PickAssetTests(unittest.TestCase):
         chosen, how = pick_asset([asset("Game-Windows-1.0.4.zip"), asset("Game-PS5-1.0.4.zip")],
                                  "Game-PS5-1.0.2.zip", "v1.0.2", "1.0.2", "v1.0.4")
         self.assertEqual(chosen["name"], "Game-PS5-1.0.4.zip")
+
+
+class LicenseTests(unittest.TestCase):
+    def follow(self, listed, detected):
+        github = mock.Mock()
+        github.repo.return_value = {"license": {"spdx_id": detected} if detected else None}
+        data = dict(OLD, license=listed)
+        return follow_license(Record(Path("PPSA01234.json"), data), github)
+
+    def test_a_different_license_is_replaced_by_the_detected_one(self):
+        fixed, note = self.follow("Unlicensed", "GPL-3.0")
+        self.assertEqual(fixed.data["license"], "GPL-3.0")
+        self.assertIn("Unlicensed to GPL-3.0", note)
+
+    def test_matching_or_undetected_licenses_stay(self):
+        for listed, detected in (("GPL-3.0-or-later", "GPL-3.0"), ("MIT OR Apache-2.0", "MIT"),
+                                 ("MIT", None), ("MIT", "NOASSERTION")):
+            fixed, note = self.follow(listed, detected)
+            self.assertEqual((fixed.data["license"], note), (listed, ""))
 
 
 class VersionTests(unittest.TestCase):
