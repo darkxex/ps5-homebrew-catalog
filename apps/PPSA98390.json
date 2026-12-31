@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA98390",
+  "name": "TeW",
+  "kind": "tool",
+  "category": "utilities",
+  "description": "Remember every game you play. TeW sends the hours and trophies from your PS5 to your free tew.gg profile, next to your PSN ones, and shows what your friends are playing, finishing and rating.",
+  "license": "GPL-3.0",
+  "author": "TeW",
+  "version": "0.4.2",
+  "source_repo": "https://github.com/theendwiki/tew-ps5",
+  "artifact_url": "https://github.com/theendwiki/tew-ps5/releases/download/v0.4.2/PPSA98390.zip",
+  "sha256": "323cafde8107f80ecc21d6f66ea0f89f1880ce132abb2d0644d703a273fc18ae",
+  "icon_url": "https://raw.githubusercontent.com/theendwiki/tew-ps5/v0.4.2/sce_sys/icon0.png"
+}
