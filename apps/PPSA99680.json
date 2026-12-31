@@ -5,10 +5,10 @@
   "description": "Native PS5 port of Naruto: Rise of a Ninja. Requires game files prepared from your own Xbox 360 disc.",
   "license": "MIT",
   "author": "mshivam019",
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "source_repo": "https://github.com/mshivam019/naruto-ps5",
-  "artifact_url": "https://github.com/mshivam019/naruto-ps5/releases/download/v0.1.0/PPSA99680.zip",
-  "sha256": "e37e3c543d62efa6e2de5146244c6f63129efd5658974134fd0cfea1f04b3bff",
-  "icon_url": "https://raw.githubusercontent.com/mshivam019/naruto-ps5/v0.1.0/ps5/sce_sys/icon0.png",
+  "artifact_url": "https://github.com/mshivam019/naruto-ps5/releases/download/v0.1.1/PPSA99680.zip",
+  "sha256": "448c3d262d1afc0f55a26917bb0a8c99f81825c599e0e146b76d4f46d12155bc",
+  "icon_url": "https://raw.githubusercontent.com/mshivam019/naruto-ps5/v0.1.1/ps5/sce_sys/icon0.png",
   "category": "console-ports"
 }

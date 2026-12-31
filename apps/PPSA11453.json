@@ -6,10 +6,10 @@
   "description": "BlackBox is a homebrew storefront and download manager developed for PS5 consoles.",
   "license": "GPL-3.0",
   "author": "D3ATHLY",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "source_repo": "https://github.com/D3ATHLY/blackbox",
-  "artifact_url": "https://github.com/D3ATHLY/blackbox/releases/download/2.2.0/PPSA11453.zip",
-  "sha256": "a1e6ac21f708702dc2061aa9773c59d37b71c82047fc518530424763b3981855",
+  "artifact_url": "https://github.com/D3ATHLY/blackbox/releases/download/2.3.0/PPSA11453.zip",
+  "sha256": "53a8e2945e0a2d1344336ba233ae43617e11d1d5641f13ccb86b7fe7e0d1b53e",
   "icon_url": null,
   "icon_member": "PPSA11453/sce_sys/icon0.png"
 }

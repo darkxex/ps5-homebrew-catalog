@@ -6,9 +6,9 @@
   "description": "ActionSTORE PS3: PS3 PSN store for PS5.",
   "license": "Unlicensed",
   "author": "Action MAN",
-  "version": "0.3.18",
+  "version": "0.3.21",
   "source_repo": "https://github.com/DoctorXGR/ps3-store",
-  "artifact_url": "https://github.com/DoctorXGR/ps3-store/releases/download/v0.3.18/ActionStorePS3-PPSA99424-v0.3.18.zip",
-  "sha256": "275f9bf3ffedcd6d596b5eaeac2f6ef2ae4cf47d81e21d7287625aaf7cafaf0a",
+  "artifact_url": "https://github.com/DoctorXGR/ps3-store/releases/download/v0.3.21/ActionStorePS3-PPSA99424-v0.3.21.zip",
+  "sha256": "c535c607278240d75f49ffe30bed118ce705ee07a23f8ee484b7c967abf5aa01",
   "icon_url": "https://raw.githubusercontent.com/DoctorXGR/ps3-store/bccb7e8857c7a3ded9fbf02c50fe948cf76135e3/native/sce_sys/icon0.png"
 }
