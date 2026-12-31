@@ -6,9 +6,9 @@
   "description": "PartyLink — Native PS5 homebrew app & background daemon for PSN Voice Parties, Friends, Messaging & HD Video Clips.",
   "license": "MIT",
   "author": "PXVLO",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "source_repo": "https://github.com/PXVLOMUSIC/partylink-ps5",
-  "artifact_url": "https://github.com/PXVLOMUSIC/partylink-ps5/releases/download/v1.1.0/PartyLink-v1.1.0-PPSA99501.zip",
-  "sha256": "ce30e9ce1a42d7ff474e94dab25865f38ce94e4e564104c4b6a9214b26acd143",
+  "artifact_url": "https://github.com/PXVLOMUSIC/partylink-ps5/releases/download/v1.1.1/PartyLink-v1.1.1-PPSA99501.zip",
+  "sha256": "9a7fc3385449ccd6cc6d3cd0c1e1b15e41ea3b9510579262b633c6bda9601fc0",
   "icon_url": "https://raw.githubusercontent.com/PXVLOMUSIC/partylink-ps5/c294ba04b39fa1ab2bf037c070a1ef74bf09e5df/ps5-bigapp/sce_sys/icon0.png"
 }
