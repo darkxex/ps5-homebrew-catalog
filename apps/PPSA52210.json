@@ -6,9 +6,9 @@
   "description": "unauthorized port of the codename engine for ps5 and maybe ps4 later on. based on haxelfixel. Very buggy",
   "license": "GPL-3.0",
   "author": "Richie133",
-  "version": "0.1.8-beta",
+  "version": "0.2.0-beta",
   "source_repo": "https://github.com/Richie133/Friday-Night-Funkin-Codename-Ps5-port",
-  "artifact_url": "https://github.com/Richie133/Friday-Night-Funkin-Codename-Ps5-port/releases/download/v0.1.8-beta/PPSA52210.zip",
-  "sha256": "311b76196be6c0ffcc98899d425e0184fed09d53567ac03bf0fc3bb4f869469f",
+  "artifact_url": "https://github.com/Richie133/Friday-Night-Funkin-Codename-Ps5-port/releases/download/v0.2.0-beta/PPSA52210.zip",
+  "sha256": "30d9dec0461c172b257454745c997e030d0043fee7f71474aa2944a00cf4b042",
   "icon_url": "https://raw.githubusercontent.com/Richie133/Friday-Night-Funkin-Codename-Ps5-port/ea20f771af678a6599b3b69254e2721b5218740e/sce_sys/icon0.png"
 }
