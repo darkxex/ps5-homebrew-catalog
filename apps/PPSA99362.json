@@ -6,9 +6,9 @@
   "description": "PS5 Guard: home-screen tile that starts the bundled payload itself, then opens its tamper-detection dashboard in the browser on port 8081 (needs the payload loader on 9021; no separate install).",
   "license": "GPL-3.0",
   "author": "m7md301",
-  "version": "1.000.062",
+  "version": "1.000.063",
   "source_repo": "https://github.com/m7md301/PS5-Guard-App",
-  "artifact_url": "https://github.com/m7md301/PS5-Guard-App/releases/download/1.000.062/PPSA99362.zip",
-  "sha256": "d87c6219353fb17318b14a7811a9bb4e9e38c1968cb589c97e34a52759584718",
-  "icon_url": "https://raw.githubusercontent.com/m7md301/PS5-Guard-App/1.000.062/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/m7md301/PS5-Guard-App/releases/download/1.000.063/PPSA99362.zip",
+  "sha256": "0e571e4602d8d37bebc756667839fefb6734983fbbd534afb755573a49821c1a",
+  "icon_url": "https://raw.githubusercontent.com/m7md301/PS5-Guard-App/1.000.063/sce_sys/icon0.png"
 }
