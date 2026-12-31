@@ -3,7 +3,7 @@
   "name": "ActionSTORE PS2",
   "kind": "app",
   "category": "store",
-  "description": "ActionSTORE PS2: PS2 game store for PS5 that sends games straight to the PS5SX2 emulator.",
+  "description": "ActionSTORE PS2: PS2 game store for PS5.",
   "license": "Unlicensed",
   "author": "Action MAN",
   "version": "0.3.0",
