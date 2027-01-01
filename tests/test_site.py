@@ -368,6 +368,8 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn('data-i18n="n.downloads" data-v-n="1234">1234 downloads</li>', page)
         self.assertIn('<dt data-i18n="d.downloads">Downloads</dt><dd>1234</dd>', page)
         self.assertIn('<a href="/dev/example/">Example Dev</a>', page)
+        self.assertIn('<meta property="og:image" content="https://avatars.githubusercontent.com/example?size=460">',
+                      (self.out / "dev/example/index.html").read_text(encoding="utf-8"))
         self.assertIn('src="https://avatars.githubusercontent.com/example?size=460"',
                       (self.out / "dev/example/index.html").read_text(encoding="utf-8"))
         # The top bar's "Submit app" opens the submit page, which reads the repository in the browser.

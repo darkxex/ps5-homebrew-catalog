@@ -1164,6 +1164,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
             write_page(root / "dev" / key / "index.html", title=f"{owner} — PS5 Homebrew Store",
                        description=f"{len(group)} native PS5 app(s) by {owner} in the PS5 Homebrew Store.",
                        canonical=f"{site_url}{base}dev/{key}/", page_class="page-dev",
+                       og_image=f"https://avatars.githubusercontent.com/{owner}?size=460",
                        body=dev_template.substitute(
                            shared, owner=e(owner), owner_url=e(f"https://github.com/{owner}"), credit_line=credit,
                           avatar_url=e(f"https://avatars.githubusercontent.com/{owner}?size=460"),
