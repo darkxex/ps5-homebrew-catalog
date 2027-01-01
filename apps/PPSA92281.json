@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA92281",
+  "name": "J2Play",
+  "kind": "app",
+  "category": "emulators",
+  "description": "A fork of Capy Mobile. Java phone games (J2ME) on the PS5.",
+  "license": "GPL-3.0",
+  "author": "Lesego",
+  "version": "1.0",
+  "source_repo": "https://github.com/Lesego-ai/PS5-J2Play",
+  "artifact_url": "https://github.com/Lesego-ai/PS5-J2Play/releases/download/1.0/J2Play-00.010.000.zip",
+  "sha256": "7e91b23d079f8c88d593c441d090a0a54c11ee69d9db9ad8b3abd89515c5094f",
+  "icon_url": null,
+  "icon_member": "PPSA92281/sce_sys/icon0.png"
+}
