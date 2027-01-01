@@ -6,9 +6,9 @@
   "description": "Native PS5 port of Ship of Harkinian for Ocarina of Time; requires your own game assets.",
   "license": "GPL-3.0",
   "author": "mshivam019",
-  "version": "v1.2.2",
+  "version": "v1.3.0",
   "source_repo": "https://github.com/mshivam019/oot64-ps5",
-  "artifact_url": "https://github.com/mshivam019/oot64-ps5/releases/download/v1.2.2/PPSA99620.zip",
-  "sha256": "b257ee96b993afd6b9e536468489675e231d8c29999490f494153d00d2ca7817",
-  "icon_url": "https://raw.githubusercontent.com/mshivam019/oot64-ps5/v1.2.2/ps5/art/icon0.png"
+  "artifact_url": "https://github.com/mshivam019/oot64-ps5/releases/download/v1.3.0/PPSA99620.zip",
+  "sha256": "23f0fe181de870113dd4254d8fcd67859ad48fc2ee1fa5464e8992c403be580b",
+  "icon_url": "https://raw.githubusercontent.com/mshivam019/oot64-ps5/v1.3.0/ps5/art/icon0.png"
 }

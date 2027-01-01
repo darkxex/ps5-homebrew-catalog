@@ -6,9 +6,9 @@
   "description": "Bilibili client for PS5 with 1080P/4K playback, danmaku and DLNA casting.",
   "license": "GPL-3.0",
   "author": "xfangfang, carlchina",
-  "version": "1.6.0.8",
+  "version": "1.6.0.9",
   "source_repo": "https://github.com/carlchina/wiliwili",
-  "artifact_url": "https://github.com/carlchina/wiliwili/releases/download/v1.6.0.8/wiliwili-PS5-v1.6.0.8.zip",
-  "sha256": "d00eee1db2d1a5a855deb6ae6db9a701413e3cb7b927fc0719a2aee6c5ee306b",
-  "icon_url": "https://raw.githubusercontent.com/carlchina/wiliwili/v1.6.0.8/scripts/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/carlchina/wiliwili/releases/download/v1.6.0.9/wiliwili-PS5-v1.6.0.9.zip",
+  "sha256": "0367959affcb58a97fc56280f0c9ae77d9d65f80f76e762f78ac70d019d48ea3",
+  "icon_url": "https://raw.githubusercontent.com/carlchina/wiliwili/v1.6.0.9/scripts/ps5/sce_sys/icon0.png"
 }
