@@ -10,6 +10,7 @@
   "source_repo": "https://github.com/luvmyrice/FruityStation",
   "artifact_url": "https://github.com/luvmyrice/FruityStation/releases/download/v0.7.0-beta/FAKE20260.zip",
   "sha256": "baa45cc0bdff539dbeda010b5858b387ef01defcf1e70683bfd928ca246c257d",
-  "icon_url": "https://raw.githubusercontent.com/luvmyrice/FruityStation/v0.7.0-beta/app/icon0.png",
+  "icon_url": null,
+"icon_member": "FAKE20260/sce_sys/icon0.png",
   "internalOnly": true
 }
