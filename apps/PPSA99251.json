@@ -6,9 +6,9 @@
   "description": "XBOX emulator for PS5",
   "license": "GPL-3.0",
   "author": "Press5elect",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "source_repo": "https://github.com/Press5elect/OGBox",
-  "artifact_url": "https://github.com/Press5elect/OGBox/releases/download/v1.1.8/OGBox-v1.1.8.zip",
-  "sha256": "ea1e5c3edd2a6c3f14b9eedf9f098b65f63b8602f5d60c17d74d3d15030835d2",
-  "icon_url": "https://raw.githubusercontent.com/Press5elect/OGBox/v1.1.8/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/Press5elect/OGBox/releases/download/v1.1.9/OGBox-v1.1.9.zip",
+  "sha256": "abc6be9efc1fc68eb437645c27fc36f6e40b2b9d9657bd58a2a1979e073ef091",
+  "icon_url": "https://raw.githubusercontent.com/Press5elect/OGBox/v1.1.9/ps5/sce_sys/icon0.png"
 }
