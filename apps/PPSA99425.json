@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99425",
+  "name": "ActionSTORE",
+  "kind": "app",
+  "category": "store",
+  "description": "ActionSTORE Unified - one PS5 homebrew app for PS1, PS2, PS3 and Switch.",
+  "license": "Unlicensed",
+  "author": "Action MAN",
+  "version": "1.0.66",
+  "source_repo": "https://github.com/DoctorXGR/actionstore",
+  "artifact_url": "https://github.com/DoctorXGR/actionstore/releases/download/v1.0.66/ActionStore-PPSA99425-v1.0.66.zip",
+  "sha256": "a34cc168db94e17945cff768a6cfade9192742ae22d2e9d9668de743b2a3c210",
+  "icon_url": null,
+  "icon_member": "PPSA99425/sce_sys/icon0.png"
+}
