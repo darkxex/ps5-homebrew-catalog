@@ -6,9 +6,9 @@
   "description": "Low-latency game and desktop streaming from a Punktfunk host, up to 4K at 120 Hz with HDR10 and DualSense rumble and adaptive triggers.",
   "license": "MIT OR Apache-2.0",
   "author": "Punktfunk",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "source_repo": "https://github.com/punktfunk/client-ps5",
-  "artifact_url": "https://github.com/punktfunk/client-ps5/releases/download/v0.3.1/PPSA99724.zip",
-  "sha256": "2605b0a89a4849679beb0e551af8f4ec5f88f73667f4942b5373959806d61a28",
-  "icon_url": "https://raw.githubusercontent.com/punktfunk/client-ps5/v0.3.1/packaging/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/punktfunk/client-ps5/releases/download/v0.4.0/PPSA99724.zip",
+  "sha256": "71a82eefbf8f376ab5f0d5ac191f930014002bc89906ea088d294270adc5e089",
+  "icon_url": "https://raw.githubusercontent.com/punktfunk/client-ps5/v0.4.0/packaging/sce_sys/icon0.png"
 }

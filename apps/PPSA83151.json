@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA83151",
+  "name": "Zelda: Ocarina of Time 3D Recompiled",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Unofficial PS5 port of Ocarina of Time 3D, based on TriAevum (Echoes of Time), with DualSense controls and one-screen play. Requires your own American or European copy of the game and a Windows PC.",
+  "license": "GPL-3.0",
+  "author": "Aykoth",
+  "version": "v0.9.0",
+  "source_repo": "https://github.com/Aykoth/ocarina-of-time-3d-recompiled-ps5",
+  "artifact_url": "https://github.com/Aykoth/ocarina-of-time-3d-recompiled-ps5/releases/download/v0.9.0/Ocarina-of-Time-3D-Recompiled-PS5-v0.9.0.zip",
+  "sha256": "45bcb95792d71dafaf54b9af9c0c0933790065596256c7ce5532de8d4f60eb26",
+  "icon_url": null,
+  "icon_member": "PPSA83151/sce_sys/icon0.png"
+}
