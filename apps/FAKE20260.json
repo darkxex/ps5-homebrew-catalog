@@ -6,11 +6,11 @@
   "description": "Runs the official Windows version of FL Studio 2026: free trial or your own license. Guided setup and controller wheels. Unofficial, not affiliated with Image-Line or Sony.",
   "license": "GPL-3.0",
   "author": "luvmyrice",
-  "version": "0.7.0-beta",
+  "version": "0.7.1-beta",
   "source_repo": "https://github.com/luvmyrice/FruityStation",
-  "artifact_url": "https://github.com/luvmyrice/FruityStation/releases/download/v0.7.0-beta/FAKE20260.zip",
-  "sha256": "baa45cc0bdff539dbeda010b5858b387ef01defcf1e70683bfd928ca246c257d",
+  "artifact_url": "https://github.com/luvmyrice/FruityStation/releases/download/v0.7.1-beta/FAKE20260.zip",
+  "sha256": "9149eadcdf5f2a79a11a3e9e74e3389c5d78017bdcf92681dbe1d509a41e4324",
   "icon_url": null,
-"icon_member": "FAKE20260/sce_sys/icon0.png",
+  "icon_member": "FAKE20260/sce_sys/icon0.png",
   "internalOnly": true
 }

@@ -6,9 +6,9 @@
   "description": "Kamtape is a retro YouTube clone. Now on ps5",
   "license": "GPL-3.0",
   "author": "Richie133",
-  "version": "0.4.0-beta",
+  "version": "0.5.0-beta",
   "source_repo": "https://github.com/Richie133/Kamtape-PS5",
-  "artifact_url": "https://github.com/Richie133/Kamtape-PS5/releases/download/v0.4.0-beta/PPSA52005.zip",
-  "sha256": "44cb4942a6180bd3cc195a35afc9502bd807e2836aabb4e195eadc03cf21dfec",
+  "artifact_url": "https://github.com/Richie133/Kamtape-PS5/releases/download/v0.5.0-beta/PPSA52005.zip",
+  "sha256": "416cbe58e286f4981fde7058e6460ac3c00b12f006db424f25775f6c6dd38f40",
   "icon_url": "https://raw.githubusercontent.com/Richie133/Kamtape-PS5/de88e2438e1deefa43f0130f05d067d9a4ad1640/sce_sys/icon0.png"
 }

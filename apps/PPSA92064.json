@@ -6,9 +6,9 @@
   "description": "Native recompilation of Conker’s Bad Fur Day for PS5, with widescreen, online multiplayer, and more. Requires your own ROM.",
   "license": "MIT",
   "author": "DevOldSchool",
-  "version": "00.001.005",
+  "version": "00.001.006",
   "source_repo": "https://github.com/DevOldSchool/conkers-bfd-recomp-ps",
-  "artifact_url": "https://github.com/DevOldSchool/conkers-bfd-recomp-ps/releases/download/00.001.005/PPSA92064.zip",
-  "sha256": "e04fd29fe1c4907f80d1f60da4950823448df20205b7f822d53215c57f6d0010",
+  "artifact_url": "https://github.com/DevOldSchool/conkers-bfd-recomp-ps/releases/download/00.001.006/PPSA92064.zip",
+  "sha256": "a3a9301fe8898e30469d5f93d04d45dab6238657763c5be3ccbe5bcc0e13d7a0",
   "icon_url": "https://raw.githubusercontent.com/DevOldSchool/conkers-bfd-recomp-ps/f4d9d24269998c71701e5b5368a8287f9d8f04c6/tools/ps5/sce_sys/icon0.png"
 }
