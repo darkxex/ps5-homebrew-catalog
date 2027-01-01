@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA99879",
+  "name": "Exiled Kingdoms Recompiled",
+  "kind": "game",
+  "category": "pc-ports",
+  "description": "Unofficial PS5 port of the role-playing game Exiled Kingdoms, with controller support, 4K and optional enhanced art. Beta. Requires your own Steam copy and a PC.",
+  "license": "GPL-3.0",
+  "author": "Aykoth",
+  "version": "v0.9.0",
+  "source_repo": "https://github.com/Aykoth/Exiled-Kingdoms-Recompiled",
+  "artifact_url": "https://github.com/Aykoth/Exiled-Kingdoms-Recompiled/releases/download/v0.9.0/Exiled-Kingdoms-Recompiled-v0.9.0-PS5.zip",
+  "sha256": "dfc57d7d7cc57bccb0b916d7d069901504ecdce0dab21f8c98f2acc553435bfa",
+  "icon_url": null,
+  "icon_member": "PPSA99879/sce_sys/icon0.png"
+}
