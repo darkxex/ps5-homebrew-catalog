@@ -1,15 +1,15 @@
 {
-  "titleid": "PPSA99471",
+  "titleid": "PPSA83150",
   "name": "Zelda: Majora's Mask 3D Recompiled",
   "kind": "game",
   "category": "console-ports",
   "description": "Unofficial PS5 port of Majora's Mask 3D, based on TriAevum (Moonfall Curse), with DualSense controls and one-screen play. Requires your own European copy of the game and a Windows PC.",
   "license": "GPL-3.0",
   "author": "Aykoth",
-  "version": "v0.9.0",
+  "version": "v0.9.1",
   "source_repo": "https://github.com/Aykoth/majoras-mask-3d-recompiled-ps5",
-  "artifact_url": "https://github.com/Aykoth/majoras-mask-3d-recompiled-ps5/releases/download/v0.9.0/Majoras-Mask-3D-Recompiled-PS5-v0.9.0.zip",
-  "sha256": "27c513a9a82fc3a454532034a0fecb4309122af1072654ee20508cf093487f4e",
+  "artifact_url": "https://github.com/Aykoth/majoras-mask-3d-recompiled-ps5/releases/download/v0.9.1/Majoras-Mask-3D-Recompiled-PS5-v0.9.1.zip",
+  "sha256": "aa04295fada6c7aab499f0be74515c9281aa96a57c7c24e303a38108542b6e7a",
   "icon_url": null,
-  "icon_member": "PPSA99471/sce_sys/icon0.png"
+  "icon_member": "PPSA83150/sce_sys/icon0.png"
 }
