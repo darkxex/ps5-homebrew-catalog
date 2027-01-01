@@ -4,7 +4,7 @@
   "kind": "tool",
   "category": "utilities",
   "description": "Use your Android phone's apps on the PS5 with the DualSense, over USB or Wi-Fi: apps on the TV, screen mirroring, files both ways, and the phone's notifications and sound on the TV.",
-  "license": "Unlicensed",
+  "license": "GPL-3.0",
   "author": "InsideMatrixDEV",
   "version": "0.1-test35",
   "source_repo": "https://github.com/MounirHero/droid-station-5",
