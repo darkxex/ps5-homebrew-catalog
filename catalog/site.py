@@ -1063,10 +1063,10 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
     base_tpl = theme_obj.template("base.html")
 
     def write_page(path: Path, *, title: str, description: str, canonical: str, body: str,
-                   og_image: str | None = None, page_class: str = "") -> None:
+                   og_image: str | None = None, page_class: str = "", og_title: str | None = None) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(base_tpl.substitute(
-            shared, title=e(title), description=e(description), canonical=e(canonical),
+            shared, title=e(title), og_title=e(og_title or title), description=e(description), canonical=e(canonical),
             og_image=e(og_image or site_url + base + "favicon.svg"), body=body, page_class=page_class,
         ), encoding="utf-8")
 
@@ -1117,6 +1117,7 @@ def build_site(out: Path, apps_dir: Path, report: Report, base: str = DEFAULT_BA
             values["steps"] = _install_steps(record)
         write_page(root / "app" / record.id / "index.html",
                    title=_app_title(record), description=_app_description(record),
+                   og_title=f"{record.data['name']} — {record.data['description'].strip()}",
                    canonical=site_url + page_url(record),
                    body=theme_obj.render("app-soon.html" if record.reserved else "app.html", values)
                    + _structured_data(record, site_url + base, site_url + page_url(record), site_url + icons[record.id]),
