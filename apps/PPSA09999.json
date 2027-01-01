@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA09999",
+  "name": "PadChat",
+  "kind": "app",
+  "category": "video",
+  "description": "Unofficial Discord client for jailbroken PlayStation 5 consoles.",
+  "license": "Unlicensed",
+  "author": "RoughZero",
+  "version": "1.1.1",
+  "source_repo": "https://github.com/roughzzero/PadChat",
+  "artifact_url": "https://github.com/roughzzero/PadChat/releases/download/v1.1.1/PPSA09999.ffpfsc",
+  "sha256": "6cb985615ca0c46116dfcecdd0dd715b5d7a0db14aea3ffad0fbf90650eb769e",
+  "icon_url": "https://raw.githubusercontent.com/roughzzero/PadChat/ae819d47cb27461675cd44b0fa119ca8953ecbab/pkg/sce_sys/icon0.png"
+}
