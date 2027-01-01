@@ -1,0 +1,15 @@
+{
+  "titleid": "MUSC00001",
+  "name": "Music Player",
+  "kind": "app",
+  "category": "music",
+  "description": "Listen to the music from your own Navidrome server, on your PS5. Keeps playing in the background while you play games, with controls in the PS menu.",
+  "license": "GPL-3.0",
+  "author": "spacealtctrl",
+  "version": "1.0.1",
+  "source_repo": "https://github.com/spacealtctrl/music-player-ps5",
+  "artifact_url": "https://github.com/spacealtctrl/music-player-ps5/releases/download/v1.0.1/MusicPlayer-1.0.1.zip",
+  "sha256": "d2f23977d7b480b18cde3eb5f739e768305cc654d3d4f03cb3a558cd69738396",
+  "icon_url": null,
+  "icon_member": "MUSC00001/sce_sys/icon0.png"
+}
