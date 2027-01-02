@@ -6,10 +6,10 @@
   "description": "Red Dead Redemption 2 built for PS5: 60 fps, adaptive triggers and a story mode menu. Free, unofficial mod for your own copy of Red Dead Redemption 2 (PS4)",
   "license": "GPL-3.0",
   "author": "theghostonline",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "source_repo": "https://github.com/theghostonline1/RDR2-PS5-PORT",
-  "artifact_url": "https://github.com/theghostonline1/RDR2-PS5-PORT/releases/download/v1.1.4/RDR2-PS5-PORT-PPSA91899.zip",
-  "sha256": "f2047236a5ef1be0d694b5977e7e41fe20ec2c0a385ca63851a4de47326a81f4",
+  "artifact_url": "https://github.com/theghostonline1/RDR2-PS5-PORT/releases/download/v1.1.5/RDR2-PS5-PORT-PPSA91899.zip",
+  "sha256": "5d3226cec9458608729788a5c6ae5a497906d0a811c8601f507099d408169221",
   "icon_url": null,
   "icon_member": "PPSA91899/sce_sys/icon0.png"
 }
