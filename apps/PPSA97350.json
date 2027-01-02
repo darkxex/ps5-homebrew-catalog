@@ -6,10 +6,10 @@
   "description": "A VR video player for PS VR2: 180, 360, 3D and up to 8K.",
   "license": "GPL-3.0",
   "author": "theghostonline",
-  "version": "1.3.42",
+  "version": "1.4.0",
   "source_repo": "https://github.com/theghostonline1/PS5VR",
-  "artifact_url": "https://github.com/theghostonline1/PS5VR/releases/download/v1.3.42/PPSA97350.zip",
-  "sha256": "f4522b31de356e196ce50bd3f56c1fa4f84b4f3e5f3ce6155f3a87951088205a",
+  "artifact_url": "https://github.com/theghostonline1/PS5VR/releases/download/v1.4.0/PPSA97350.zip",
+  "sha256": "ce6f33d986bbcc176241b9cc8f98f50dfed8e054d2ffec75c8a1133fd75c4d5b",
   "icon_url": null,
   "icon_member": "PPSA97350/sce_sys/icon0.png"
 }
