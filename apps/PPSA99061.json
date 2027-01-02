@@ -3,12 +3,12 @@
   "name": "Spot5",
   "kind": "app",
   "category": "music",
-  "description": "Unofficial native Spotify player, not affiliated with Spotify: Home, Your Library, playlists, artists, Now Playing and more, with Spotify Connect. Needs Premium.",
+  "description": "Unofficial native Spotify player, not affiliated with Spotify: Home, Your Library, playlists, artists, Now Playing and more, with Spotify Connect. Works with Spotify Free and Premium.",
   "license": "GPL-3.0-or-later",
   "author": "abhi245y",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "source_repo": "https://github.com/abhi245y/spot5",
-  "artifact_url": "https://github.com/abhi245y/spot5/releases/download/v1.2.0/PPSA99061.zip",
-  "sha256": "2dac3c4f9a3510166afd2d3a2dda1595bb60bb2c827ae2969980ff4cbe383528",
-  "icon_url": "https://raw.githubusercontent.com/abhi245y/spot5/v1.2.0/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/abhi245y/spot5/releases/download/v1.3.0/PPSA99061.zip",
+  "sha256": "7f53dcaacda9c6c06ddab895271bb41a50c472592340bf538fcc6ead431a6ca4",
+  "icon_url": "https://raw.githubusercontent.com/abhi245y/spot5/v1.3.0/sce_sys/icon0.png"
 }
