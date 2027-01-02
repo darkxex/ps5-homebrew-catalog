@@ -1,0 +1,15 @@
+{
+  "titleid": "PPSA98135",
+  "name": "Relay",
+  "kind": "app",
+  "category": "store",
+  "description": "Find, download and install games on a jailbroken PS5, from the console, your phone or a computer.",
+  "license": "GPL-3.0",
+  "author": "grift-exe",
+  "version": "2.0.0",
+  "source_repo": "https://github.com/grift-exe/relay",
+  "artifact_url": "https://github.com/grift-exe/relay/releases/download/v2.0.0/Relay-PS5-app.zip",
+  "sha256": "4787640817b86aa6e2684c86b622a6992abb5a03d4385d2e58beb7fcce2dc131",
+  "icon_url": null,
+  "icon_member": "PPSA98135/sce_sys/icon0.png"
+}
