@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99796",
+  "name": "Project Ura",
+  "kind": "game",
+  "category": "console-ports",
+  "description": "Ocarina of Time (Switch 2 remake) on PS5, based on PS5 Longshot Plus. Builds itself on the console from your own dump, no PC needed. No game files included.",
+  "license": "GPL-3.0",
+  "author": "Project Ura, based on Longshot by MagicBeanDev",
+  "version": "1.0.0",
+  "source_repo": "https://github.com/ProjectUra/PS5_ProjectUra",
+  "artifact_url": "https://github.com/ProjectUra/PS5_ProjectUra/releases/download/v1.0.0/PPSA99796.zip",
+  "sha256": "deec3b46e0a2ae492fc563733da01e00c0acefbc253094d5b0611823a97b010a",
+  "icon_url": "https://raw.githubusercontent.com/ProjectUra/PS5_ProjectUra/v1.0.0/sce_sys/icon0.png"
+}
