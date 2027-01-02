@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA99582",
+  "name": "PS5LM Strata",
+  "kind": "tool",
+  "category": "ai",
+  "description": "Runs local GGUF LLMs (Qwen4, Gemma 4, Inkling 2, Qwen3.6/3.8) on PS5 GPU with Strata NVMe MoE & disk PLE, :8082 web dashboard, Headless Boot, benchmarks, and 12-conn downloads.",
+  "license": "GPL-3.0-or-later",
+  "author": "drix93",
+  "version": "0.10.14",
+  "source_repo": "https://github.com/drix93/ps5-strata-lm",
+  "artifact_url": "https://github.com/drix93/ps5-strata-lm/releases/download/v0.10.14/ps5lm-strata-v0.10.14.zip",
+  "sha256": "02619d6e2dfa546f43149d8cddbdb0b5fc089b275b8f4493bc41cc02d07f96df",
+  "icon_url": "https://raw.githubusercontent.com/drix93/ps5-strata-lm/v0.10.14/ps5/app/sce_sys/icon0.png"
+}
