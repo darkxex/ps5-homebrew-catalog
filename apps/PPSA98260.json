@@ -6,9 +6,9 @@
   "description": "YouTube client in the style of SmartTube, built on ytps5, with SponsorBlock, channel pages, multiple accounts, shuffle and casting from the YouTube phone app.",
   "license": "GPL-3.0",
   "author": "animatian112",
-  "version": "01.000.221",
+  "version": "01.000.222",
   "source_repo": "https://github.com/animatian112/ytps5-sponsorblock",
-  "artifact_url": "https://github.com/animatian112/ytps5-sponsorblock/releases/download/01.000.221/SmartTube-PPSA98260.zip",
-  "sha256": "e66db9dc695d9e027b0261565c51f7545376a5ba9ad1fb861e87d45c7c23878e",
-  "icon_url": "https://raw.githubusercontent.com/animatian112/ytps5-sponsorblock/01.000.221/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/animatian112/ytps5-sponsorblock/releases/download/01.000.222/SmartTube-PPSA98260.zip",
+  "sha256": "8da228253ae2b87d654a4585854d137fed83061819119d11de988f8d464d54ab",
+  "icon_url": "https://raw.githubusercontent.com/animatian112/ytps5-sponsorblock/01.000.222/sce_sys/icon0.png"
 }
