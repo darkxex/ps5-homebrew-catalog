@@ -6,9 +6,9 @@
   "description": "Unofficial launcher for your own copy of Minecraft Dungeons II (01.100.100): starts the mcd2-server community multiplayer payload, then the game. Needs a payload loader on port 9021.",
   "license": "GPL-3.0",
   "author": "bizkut",
-  "version": "01.000.000",
+  "version": "01.000.001",
   "source_repo": "https://github.com/bizkut/mcd2-launcher",
-  "artifact_url": "https://github.com/bizkut/mcd2-launcher/releases/download/01.000.000/PPSA99164.zip",
-  "sha256": "c728377d7650ecc023fb1825d994da3cc077ee3e38d2e2672c3a683709db76d0",
-  "icon_url": "https://raw.githubusercontent.com/bizkut/mcd2-launcher/01.000.000/ps5/sce_sys/icon0.png"
+  "artifact_url": "https://github.com/bizkut/mcd2-launcher/releases/download/01.000.001/PPSA99164.zip",
+  "sha256": "4a10f53e6b9516886164e5b0ad970195575246e27611f1ded07777e9c3abe73e",
+  "icon_url": "https://raw.githubusercontent.com/bizkut/mcd2-launcher/01.000.001/ps5/sce_sys/icon0.png"
 }

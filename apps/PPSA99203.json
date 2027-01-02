@@ -6,9 +6,9 @@
   "description": "PCSX2 port for PS5 that runs PS2 games natively with a Vulkan renderer, up to 6x resolution and settings from your phone. Bring your own BIOS and games.",
   "license": "GPL-3.0",
   "author": "Swordpdf",
-  "version": "vk-285-355",
+  "version": "vk-285-356",
   "source_repo": "https://github.com/Swordpdf/PS5SX2",
-  "artifact_url": "https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2-vk-285-355.zip",
-  "sha256": "ebd1eec529c7ea2fe846c880e7f2edcd189efc22d8b1318f226a4cc047d8eab5",
+  "artifact_url": "https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-356/PS5SX2-vk-285-356.zip",
+  "sha256": "3ac9eb338c46b9905ea9a3945b2d6a39c3acd715107d353175362ed50be52216",
   "icon_url": "https://raw.githubusercontent.com/Swordpdf/PS5SX2/main/ps5/sce_sys/icon0.png"
 }
