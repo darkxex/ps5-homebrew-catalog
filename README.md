@@ -288,6 +288,9 @@ can verify it is genuine before installing from it.
 
 ## Trust and safety
 
+**We reserve the right to remove any app from the catalog, and to edit the name
+or description of any app, when we consider it not allowed.**
+
 Listing means the automated checks passed; apps submitted by their own developer
 are merged without a maintainer's review. It is **not** a security audit of the
 app's code. See the **[review policy](docs/review-policy.md)** for how listings,
