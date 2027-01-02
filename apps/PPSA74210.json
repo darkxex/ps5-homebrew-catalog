@@ -1,0 +1,14 @@
+{
+  "titleid": "PPSA74210",
+  "name": "Lmkg TV",
+  "kind": "app",
+  "category": "video",
+  "description": "IPTV player for your own Xtream and M3U lists: live TV, movies, series, TV guide and subtitles. No channels or lists included.",
+  "license": "GPL-3.0",
+  "author": "cptlamarca",
+  "version": "v1.2.1",
+  "source_repo": "https://github.com/cptlamarca/lmkg-tv",
+  "artifact_url": "https://github.com/cptlamarca/lmkg-tv/releases/download/v1.2.1/PPSA74210.zip",
+  "sha256": "07255b48cd466554daa6c613d9e6700609290144a0bba0c5f2511f01e2961320",
+  "icon_url": "https://raw.githubusercontent.com/cptlamarca/lmkg-tv/v1.2.1/sce_sys/icon0.png"
+}
