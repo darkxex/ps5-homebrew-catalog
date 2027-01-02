@@ -38,7 +38,7 @@ flowchart TB
     end
 
     checks["Automated checks<br/>format · publisher · release and tag · sha256 from GitHub's digest · icon"]
-    review["Maintainer reviews and merges"]
+    review["Bot merges the developer's own app, or a maintainer reviews it"]
     build["Build from main, published to GitHub Pages"]
 
     subgraph out["What the build publishes"]
@@ -76,7 +76,8 @@ flowchart TB
    one pull request).
 3. Automation verifies the record, the publisher, the release and its tag, the
    exact bytes (sha256, from GitHub's digest; nothing is downloaded), and the icon.
-4. A maintainer reviews and merges; nothing is listed automatically. The website
+4. The bot merges an app from its developer's own repository; anything else waits
+   for a maintainer. The website
    (store front, app pages and TV mode) and the signed [store API](docs/api.md)
    are rebuilt from `main`.
 5. People browse the website; [ProsperoStore](https://github.com/darkxex/ProsperoStore)
@@ -287,8 +288,8 @@ can verify it is genuine before installing from it.
 
 ## Trust and safety
 
-Listing means the automated checks passed and a maintainer reviewed the
-submission's publisher and provenance. It is **not** a security audit of the
+Listing means the automated checks passed; apps submitted by their own developer
+are merged without a maintainer's review. It is **not** a security audit of the
 app's code. See the **[review policy](docs/review-policy.md)** for how listings,
 updates, title ID disputes and withdrawals are handled. Forks are welcome as
 long as they are distinct apps: a fork that only renames or re-themes a listed

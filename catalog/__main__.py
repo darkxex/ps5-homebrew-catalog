@@ -450,7 +450,7 @@ def cmd_pr(args) -> int:
 
 def cmd_automerge(args) -> int:
     """CI: merge a pull request that moves the author's own app to its newest release, releases
-    the title ID they reserved, or adds another app of theirs or reserves a title ID when they already have an app in the catalog.
+    the title ID they reserved, or adds a new app of theirs or reserves a title ID.
 
     Base-branch code; the pull request's files are read only as data. It runs after the submission
     check and the release scan passed; their warnings don't hold it back. Whatever it
@@ -503,7 +503,7 @@ def cmd_automerge(args) -> int:
         if len(changes) == 1:
             old, new = read_pair(changes[0], adds)
         if adds:
-            reasons += new_app_reasons(author, changes, new, load_catalog(APPS, Report()), GitHub())
+            reasons += new_app_reasons(author, changes, new, GitHub())
         else:
             hub = GitHub()
             holder = reservation_holder(changes[0].path, hub) if old and old.reserved else None
@@ -534,9 +534,9 @@ def cmd_automerge(args) -> int:
         # author); the repository's ruleset lets the app merge it through a pull request instead.
         if not by_bot:
             bot.approve_pull(repository, number, sha,
-                             (("A reservation by a developer who already has an app in the catalog; it carries "
+                             (("A reservation; it carries "
                                "no download, and the submission check passed." if reserving else
-                               "A new app by a developer who already has one in the catalog, from their own "
+                               "A new app by its own developer, from their own "
                                "repository; the submission check and the release scan passed.")
                               if adds else
                               "A release bump by the app's developer: only the version, file, sha256, icon and "

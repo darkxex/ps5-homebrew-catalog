@@ -1,8 +1,8 @@
 """Which pull requests are merged without a maintainer.
 
 Five kinds are: a developer moving their own app to its newest release, a developer releasing
-the title ID they reserved, a developer who already has an app in the catalog adding another one
-of their own or reserving a title ID, and the catalog bot's own
+the title ID they reserved, a developer adding a new app of their own or
+reserving a title ID, and the catalog bot's own
 pull request that moves apps to their newest release (every record in it checked like a
 developer's own bump).
 
@@ -44,25 +44,13 @@ def in_repository(url: str, record: Record) -> bool:
     return url.casefold().startswith(tuple(prefix.casefold() for prefix in prefixes))
 
 
-def has_listed_app(author: str, listed: list[Record], github: GitHub) -> bool:
-    """True when the author owns, as owner or public organization member, an app that is already listed."""
-    owners = {}
-    for record in listed:
-        if not record.reserved:
-            owners.setdefault(record.owner.casefold(), record)
-    if author.casefold() in owners:
-        return True
-    return any(owns(author, record, github) for record in owners.values())
-
-
-def new_app_reasons(author: str, changes: list[Change], new: Record | None, listed: list[Record],
-                    github: GitHub) -> list[str]:
+def new_app_reasons(author: str, changes: list[Change], new: Record | None, github: GitHub) -> list[str]:
     """Why a pull request that adds an app or a reservation is left for a maintainer; an empty list means it may be merged.
 
-    new is the proposed record, for a pull request whose only change is one added record; listed is
-    the catalog on the base branch. A reservation has no repository to own, so it is merged when
-    the author already has an app in the catalog; the submission check has already limited how
-    many title IDs one account may hold.
+    new is the proposed record, for a pull request whose only change is one added record. A developer
+    with nothing listed yet is merged like any other (the daily newcomers report tells the maintainer).
+    A reservation has no repository to own; the submission check has already limited how many title
+    IDs one account may hold.
     """
     if len(changes) != 1:
         return [f"it changes {len(changes)} files; a new app is one record"]
@@ -76,19 +64,12 @@ def new_app_reasons(author: str, changes: list[Change], new: Record | None, list
     if new is None:
         return ["the proposed record could not be read"]
     if new.reserved:
-        try:
-            if not has_listed_app(author, listed, github):
-                return [f"@{author} has no app in the catalog yet, so the reservation waits for a maintainer"]
-        except GitHubError as error:
-            return [f"GitHub could not be asked: {error}"]
         return []
 
     reasons = []
     try:
         if not owns(author, new, github):
             return [f"@{author} does not own {new.owner}/{new.repo}"]
-        if not has_listed_app(author, listed, github):
-            reasons.append(f"@{author} has no app in the catalog yet")
     except GitHubError as error:
         return [f"GitHub could not be asked: {error}"]
     if not new.data["artifact_url"].startswith(new.data["source_repo"].rstrip("/") + "/releases/download/"):

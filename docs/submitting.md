@@ -163,8 +163,8 @@ maintainer), changing only your one record.
 The **Validate submission** check reports every problem it finds in the job
 summary. Push fixes to the same branch; the check reruns automatically.
 
-When it passes, a maintainer reviews the listing against the
-[review policy](review-policy.md) and merges it. The website updates after the
+When it passes, the bot merges an app from your own repository; anything else waits for a maintainer, who reviews it against the
+[review policy](review-policy.md). The website updates after the
 merge.
 
 ## Reserving a title ID

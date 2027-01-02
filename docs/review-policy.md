@@ -7,7 +7,9 @@ How maintainers decide what is listed and how listings change over time.
 An app is listed when:
 
 1. every automated check passes (see [Automation](automation.md)), and
-2. a maintainer has reviewed the submission as described below.
+2. a maintainer has reviewed the submission as described below, or the bot merged it
+   ([which ones](automation.md#automatic-merge-of-a-developers-pull-request), new apps of
+   their own developer included).
 
 A listing is **not** a security audit of the app's code, and it doesn't
 make the maintainers responsible for the app. Each developer alone is
@@ -18,7 +20,7 @@ under the stated title ID and publisher.
 
 ## Maintainer review
 
-Before merging a submission, a maintainer confirms:
+When reviewing a submission, before or after the merge, a maintainer confirms:
 
 - **Publisher.** The submitter owns the source repository (automated). When they
   don't, the check passes with a warning and the pull request is never merged
@@ -83,8 +85,7 @@ A reservation (a record whose `artifact_url`, `source_repo` and `icon_url` are
   history. Only that account can update or release it (automated); maintainers
   handle transfers.
 - Each account can hold up to 5 reservations (automated).
-- A new reservation from an account that already has an app in the catalog is merged by the
-  bot; from any other account it waits for a maintainer, who also reviews it as below.
+- A new reservation is merged by the bot.
 - Releasing it also requires owning the new `source_repo` (automated).
 - A reservation that hasn't changed for 180 days is flagged by the
   health check. Maintainers ask the holder in an issue and release the title ID
